@@ -1,4 +1,6 @@
-/* Neo-Industrial Futurism — dark navy command-center surfaces, electric blue intelligence signals, crisp technical borders, asymmetric engineered layouts, restrained glow, and calibrated motion. */
+/*
+MakZeon design directive: Neo-Industrial Futurism. This stylesheet must reinforce a dark command-centre interface with electric-blue intelligence signals, technical grid textures, hard-edged premium panels, and restrained high-confidence motion.
+*/
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -28,31 +30,55 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-heading: "Manrope", sans-serif;
-  --font-sans: "Source Sans 3", sans-serif;
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
   --radius: 0.15rem;
-  --background: oklch(0.145 0.035 260);
-  --foreground: oklch(0.95 0.006 250);
-  --card: oklch(0.205 0.045 259);
-  --card-foreground: oklch(0.95 0.006 250);
-  --popover: oklch(0.18 0.04 259);
-  --popover-foreground: oklch(0.95 0.006 250);
-  --primary: oklch(0.58 0.23 260);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.25 0.05 259);
-  --secondary-foreground: oklch(0.90 0.02 250);
-  --muted: oklch(0.24 0.035 259);
-  --muted-foreground: oklch(0.68 0.03 250);
-  --accent: oklch(0.52 0.22 260);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.60 0.23 29);
+  --background: oklch(0.145 0.032 260);
+  --foreground: oklch(0.94 0.018 250);
+  --card: oklch(0.19 0.044 259);
+  --card-foreground: oklch(0.94 0.018 250);
+  --popover: oklch(0.16 0.038 259);
+  --popover-foreground: oklch(0.94 0.018 250);
+  --primary: oklch(0.62 0.22 260);
+  --primary-foreground: oklch(0.99 0.01 250);
+  --secondary: oklch(0.24 0.058 258);
+  --secondary-foreground: oklch(0.88 0.025 250);
+  --muted: oklch(0.24 0.038 258);
+  --muted-foreground: oklch(0.69 0.035 250);
+  --accent: oklch(0.66 0.19 229);
+  --accent-foreground: oklch(0.985 0.01 235);
+  --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 11%);
-  --input: oklch(1 0 0 / 13%);
-  --ring: oklch(0.65 0.21 260);
+  --border: oklch(0.42 0.075 253 / 42%);
+  --input: oklch(0.32 0.06 253 / 60%);
+  --ring: oklch(0.71 0.19 244);
+  --chart-1: oklch(0.68 0.19 252);
+  --chart-2: oklch(0.73 0.16 205);
+  --chart-3: oklch(0.58 0.22 266);
+  --chart-4: oklch(0.82 0.14 190);
+  --chart-5: oklch(0.52 0.18 245);
+  --sidebar: oklch(0.17 0.04 259);
+  --sidebar-foreground: oklch(0.92 0.02 250);
+  --sidebar-primary: oklch(0.62 0.22 260);
+  --sidebar-primary-foreground: oklch(0.98 0.01 250);
+  --sidebar-accent: oklch(0.24 0.058 258);
+  --sidebar-accent-foreground: oklch(0.92 0.02 250);
+  --sidebar-border: oklch(0.42 0.075 253 / 40%);
+  --sidebar-ring: oklch(0.71 0.19 244);
 }
 
 .dark { color-scheme: dark; }
@@ -60,31 +86,37 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; }
-  body { @apply bg-background text-foreground font-sans antialiased; }
-  button:not(:disabled), a[href], [role="button"]:not([aria-disabled="true"]), input, textarea { @apply cursor-pointer; }
-  input, textarea { cursor: text; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Manrope", system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.25), transparent 34rem),
+      radial-gradient(circle at 85% 5%, rgba(14, 165, 233, 0.14), transparent 32rem),
+      linear-gradient(180deg, #06101f 0%, #081326 42%, #06101f 100%);
+  }
+  h1, h2, h3, h4, .font-heading { font-family: "Sora", "Manrope", system-ui, sans-serif; }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [type="button"]:not(:disabled), [type="submit"]:not(:disabled), [type="reset"]:not(:disabled), a[href], select:not(:disabled), input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled) { @apply cursor-pointer; }
 }
 
 @layer components {
-  .container { width: 100%; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+  .container { width: 100%; margin-inline: auto; padding-inline: 1rem; }
   .flex { min-height: 0; min-width: 0; }
-  @media (min-width: 640px) { .container { padding-left: 1.5rem; padding-right: 1.5rem; } }
-  @media (min-width: 1024px) { .container { padding-left: 2rem; padding-right: 2rem; max-width: 1280px; } }
+  @media (min-width: 640px) { .container { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .container { max-width: 1240px; padding-inline: 2rem; } }
+
   .section { @apply container py-20 md:py-28; }
-  .section-tight { @apply container py-16 md:py-20; }
-  .section-title { @apply mt-3 max-w-4xl font-heading text-3xl font-extrabold tracking-[-0.04em] text-white md:text-5xl; }
-  .section-copy { @apply mt-5 max-w-2xl text-lg leading-8 text-slate-300; }
-  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.22em] text-blue-300; }
-  .btn-primary { @apply inline-flex items-center justify-center gap-2 bg-blue-600 px-6 py-3 font-bold text-white shadow-[0_0_28px_rgba(26,111,255,.28)] transition duration-300 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_0_42px_rgba(59,130,246,.42)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300; }
-  .btn-outline { @apply inline-flex items-center justify-center border border-blue-400/55 px-6 py-3 font-bold text-blue-100 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-500/10 hover:text-white hover:shadow-[0_0_30px_rgba(26,111,255,.16)]; }
-  .card-panel { @apply relative overflow-hidden border border-white/10 bg-[#07172f]/90 shadow-[0_16px_60px_rgba(0,0,0,.18)] transition duration-300 hover:border-blue-400/55; }
-  .card-panel::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(59,130,246,.13), transparent 35%); opacity: .75; }
-  .card-panel > * { position: relative; }
-  .image-panel { @apply relative overflow-hidden border border-white/10 bg-[#07172f] shadow-[0_18px_80px_rgba(0,0,0,.25)]; }
-  .image-panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(5,13,31,.28)), linear-gradient(90deg, rgba(59,130,246,.18), transparent 45%); }
-  .technical-grid { background-image: linear-gradient(rgba(59,130,246,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,.12) 1px, transparent 1px), radial-gradient(circle at 20% 20%, rgba(59,130,246,.22), transparent 30%); background-size: 54px 54px, 54px 54px, auto; }
-  .nav-link { position: relative; }
-  .nav-link::after { content: ""; position: absolute; left: 0; bottom: -8px; height: 2px; width: 0; background: #3b82f6; box-shadow: 0 0 16px rgba(59,130,246,.8); transition: width .25s ease; }
-  .nav-link:hover::after { width: 100%; }
-  .form-input { @apply w-full border border-white/10 bg-[#050d1f]/70 px-4 py-3 text-slate-100 placeholder:text-slate-500 transition focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/25; }
+  .section-tight { @apply container py-14 md:py-20; }
+  .eyebrow { @apply inline-flex items-center gap-2 border border-blue-300/30 bg-blue-400/10 px-3 py-1.5 text-[0.68rem] font-extrabold uppercase tracking-[0.24em] text-blue-200; }
+  .kicker-dot { @apply h-1.5 w-1.5 bg-cyan-300 shadow-[0_0_18px_rgba(125,211,252,.9)]; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 border border-blue-300/30 bg-blue-600 px-6 py-3 text-sm font-extrabold text-white shadow-[0_0_34px_rgba(37,99,235,.38)] transition duration-300 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-[0_0_46px_rgba(59,130,246,.55)] focus-visible:ring-2 focus-visible:ring-blue-300; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 border border-white/15 bg-white/5 px-6 py-3 text-sm font-extrabold text-slate-100 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-blue-300/50 hover:bg-blue-300/10; }
+  .card-panel { @apply relative overflow-hidden border border-white/10 bg-slate-950/58 shadow-[0_24px_90px_rgba(0,0,0,.28)] backdrop-blur-xl; }
+  .card-panel::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(96,165,250,.12), transparent 34%, rgba(14,165,233,.07)); opacity: .85; }
+  .card-content { @apply relative z-10; }
+  .tech-grid { background-image: linear-gradient(rgba(96,165,250,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,.09) 1px, transparent 1px); background-size: 54px 54px; }
+  .micro-grid { background-image: linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px); background-size: 22px 22px; }
+  .glow-line { @apply h-px w-full bg-gradient-to-r from-transparent via-blue-300/70 to-transparent; }
+  .form-input { @apply w-full border border-white/10 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-blue-300/70 focus:ring-2 focus:ring-blue-400/20; }
+  .stat-tile { @apply border border-white/10 bg-white/[0.035] p-5; }
+  .orbital-ring { @apply pointer-events-none absolute rounded-full border border-blue-300/15; box-shadow: 0 0 80px rgba(37,99,235,.15) inset; }
 }

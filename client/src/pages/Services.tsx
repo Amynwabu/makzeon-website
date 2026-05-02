@@ -1,12 +1,16 @@
+/* Neo-Industrial Futurism: services page must read like an integrated capability architecture, not isolated offerings. */
+import { ArrowRight, CheckCircle2, Layers3, Radar, Sparkles } from "lucide-react";
+import { Link } from "wouter";
 import SectionHero from "@/components/ui/SectionHero";
 import ServiceSection from "@/components/ui/ServiceSection";
 import CTABanner from "@/components/ui/CTABanner";
-import { services, assets } from "@/lib/data";
+import { Reveal } from "@/components/ui/Motion";
+import { assets, faqs, services } from "@/lib/data";
 
 export default function Services() {
-  return <>
-    <SectionHero title="Our Services" subtitle="Integrated solutions across energy, AI, and project delivery." image={assets.hero} compact />
-    <section className="section space-y-14">{services.map((service, index) => <ServiceSection key={service.title} {...service} reverse={index % 2 === 1} />)}</section>
-    <CTABanner />
-  </>;
+  return <><SectionHero title="Our Services" subtitle="Integrated solutions across energy, artificial intelligence, project delivery, and organisational capability — designed for measurable operational progress." image={assets.hero} label="Capability Architecture" />
+  <section className="section-tight"><Reveal className="card-panel p-8 md:p-10"><div className="card-content grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><div><span className="eyebrow"><span className="kicker-dot" />Service Philosophy</span><h2 className="mt-5 font-heading text-4xl font-extrabold text-white">One integrated model for technical transformation.</h2></div><div className="grid gap-5 md:grid-cols-3"><div><Radar className="h-7 w-7 text-blue-300" /><h3 className="mt-4 font-heading font-bold text-white">Diagnose Reality</h3><p className="mt-2 text-sm leading-7 text-slate-400">We clarify business priorities, operational constraints, delivery risks, and capability gaps.</p></div><div><Layers3 className="h-7 w-7 text-blue-300" /><h3 className="mt-4 font-heading font-bold text-white">Design Systems</h3><p className="mt-2 text-sm leading-7 text-slate-400">We build solutions around people, process, technology, governance, and measurable outcomes.</p></div><div><Sparkles className="h-7 w-7 text-blue-300" /><h3 className="mt-4 font-heading font-bold text-white">Enable Adoption</h3><p className="mt-2 text-sm leading-7 text-slate-400">We help organisations embed new ways of working through training, assurance, and delivery support.</p></div></div></div></Reveal></section>
+  <section className="section grid gap-12">{services.map((service, index) => <ServiceSection key={service.title} {...service} reverse={index % 2 === 1} />)}</section>
+  <section className="section-tight"><Reveal className="max-w-3xl"><span className="eyebrow"><span className="kicker-dot" />Engagement Models</span><h2 className="mt-5 font-heading text-4xl font-extrabold text-white">Flexible support for advisory, implementation, and capability transfer.</h2></Reveal><div className="mt-10 grid gap-5 lg:grid-cols-3">{["Strategic Diagnostic", "Delivery Partnership", "Capability Programme"].map((model, i) => <Reveal key={model} className="card-panel p-7"><div className="card-content"><p className="font-heading text-5xl font-extrabold text-blue-500/40">0{i+1}</p><h3 className="mt-4 font-heading text-2xl font-bold text-white">{model}</h3><p className="mt-4 leading-7 text-slate-400">{i === 0 ? "A focused assessment to identify opportunities, risks, readiness gaps, and a practical transformation roadmap." : i === 1 ? "Embedded support for project governance, technical delivery, digital workflows, and stakeholder reporting." : "Training and adoption programmes that build confidence, technical fluency, and repeatable internal capability."}</p><Link href="/contact" className="mt-6 inline-flex items-center gap-2 font-extrabold text-blue-200">Start Discussion <ArrowRight className="h-4 w-4" /></Link></div></Reveal>)}</div></section>
+  <section className="section-tight"><Reveal className="max-w-3xl"><span className="eyebrow"><span className="kicker-dot" />FAQs</span><h2 className="mt-5 font-heading text-4xl font-extrabold text-white">Questions clients often ask.</h2></Reveal><div className="mt-8 grid gap-4">{faqs.map((faq) => <Reveal key={faq.q} className="card-panel p-6"><div className="card-content"><h3 className="flex gap-3 font-heading text-xl font-bold text-white"><CheckCircle2 className="h-6 w-6 text-blue-300" />{faq.q}</h3><p className="mt-3 leading-7 text-slate-400">{faq.a}</p></div></Reveal>)}</div></section><CTABanner /></>;
 }

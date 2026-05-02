@@ -1,5 +1,8 @@
-import { ArrowLeft } from "lucide-react";
+/* Neo-Industrial Futurism: 404 page should preserve brand confidence and provide a clean recovery route. */
+import { ArrowLeft, Radar } from "lucide-react";
+import { Link } from "wouter";
+import { assets } from "@/lib/data";
 
 export default function NotFound() {
-  return <section className="relative grid min-h-screen place-items-center overflow-hidden bg-[#050d1f] px-6 pt-24 text-center"><div className="absolute inset-0 technical-grid opacity-70" /><div className="absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/20 blur-3xl" /><div className="relative"><p className="font-heading text-[9rem] font-extrabold leading-none tracking-[-.08em] text-white drop-shadow-[0_0_34px_rgba(59,130,246,.6)] md:text-[14rem]">404</p><h1 className="mt-4 font-heading text-4xl font-extrabold text-white">Page Not Found</h1><p className="mx-auto mt-4 max-w-md text-slate-400">The page you're looking for doesn't exist or has been moved.</p><a href="/" className="btn-primary mx-auto mt-8 w-fit"><ArrowLeft className="h-4 w-4" /> Back to Home</a></div></section>;
+  return <section className="relative grid min-h-[calc(100vh-5rem)] place-items-center overflow-hidden py-24"><img src={assets.command} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" /><div className="absolute inset-0 bg-[#06101f]/86 tech-grid" /><div className="container relative text-center"><div className="mx-auto grid h-20 w-20 place-items-center border border-blue-300/35 bg-blue-500/10"><Radar className="h-9 w-9 text-blue-200" /></div><h1 className="mt-8 font-heading text-8xl font-extrabold tracking-[-0.08em] text-white md:text-9xl">404</h1><h2 className="mt-4 font-heading text-3xl font-bold text-white">Signal Not Found</h2><p className="mx-auto mt-4 max-w-xl leading-8 text-slate-400">The page you are looking for may have moved, been renamed, or does not exist in the current MakZeon command map.</p><Link href="/" className="btn-primary mt-8"><ArrowLeft className="h-4 w-4" />Back to Home</Link></div></section>;
 }
