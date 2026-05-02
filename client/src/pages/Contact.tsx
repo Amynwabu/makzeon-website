@@ -1,0 +1,11 @@
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import SectionHero from "@/components/ui/SectionHero";
+import { Reveal } from "@/components/ui/Motion";
+import { assets } from "@/lib/data";
+
+export default function Contact() {
+  return <>
+    <SectionHero title="Contact Us" subtitle="We'd love to hear from you. Let's start a conversation." image={assets.hero} compact />
+    <section className="section"><div className="grid gap-8 lg:grid-cols-[1.25fr_.75fr]"><Reveal className="card-panel p-7 md:p-9"><p className="eyebrow">Get In Touch</p><h2 className="mt-3 font-heading text-3xl font-extrabold text-white">Tell us about your project.</h2><form className="mt-8 grid gap-4"><div className="grid gap-4 md:grid-cols-2"><input placeholder="Full Name" className="form-input" /><input placeholder="Email Address" className="form-input" /></div><div className="grid gap-4 md:grid-cols-2"><input placeholder="Company" className="form-input" /><input placeholder="Phone (optional)" className="form-input" /></div><textarea placeholder="Your Message" rows={7} className="form-input resize-none" /><button type="button" className="btn-primary w-fit">Send Message</button></form></Reveal><aside className="space-y-6"><Reveal className="card-panel p-7"><h3 className="font-heading text-2xl font-bold text-white">Contact Information</h3><ul className="mt-6 space-y-5 text-slate-300"><li className="flex gap-4"><Mail className="h-5 w-5 text-blue-300" /> info@makzeon.com</li><li className="flex gap-4"><Phone className="h-5 w-5 text-blue-300" /> +44 1234 567890</li><li className="flex gap-4"><MapPin className="h-5 w-5 text-blue-300" /> London, United Kingdom</li><li className="flex gap-4"><Clock className="h-5 w-5 text-blue-300" /> Monday–Friday, 9:00AM–6:00PM</li></ul></Reveal><Reveal className="relative overflow-hidden border border-blue-400/25 bg-[#0d2150] p-7"><div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,rgba(59,130,246,.35),transparent_40%)]" /><div className="relative"><p className="eyebrow">Book a Consultation</p><h3 className="mt-3 font-heading text-2xl font-bold text-white">Schedule a call with our team.</h3><p className="mt-3 text-slate-300">Discuss how MakZeon can support your goals.</p><a href="mailto:info@makzeon.com" className="btn-primary mt-6">Book Now</a></div></Reveal></aside></div></section>
+  </>;
+}
