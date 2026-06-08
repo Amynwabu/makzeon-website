@@ -1,11 +1,10 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
 import { contactInfo } from "@/lib/data";
-import { useState } from "react";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -35,16 +34,36 @@ function FadeUp({ children, delay = 0, className = "" }: { children: React.React
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
-  const onSubmit = async (_data: FormData) => {
-    await new Promise((r) => setTimeout(r, 800));
-    setSubmitted(true);
+  const onSubmit = async (data: FormData) => {
+    setSubmitError(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, source: "makzeon-website", submittedAt: new Date().toISOString() }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(result?.message || "We could not send your message. Please email info@makzeon.com directly.");
+      }
+
+      reset();
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "We could not send your message. Please email info@makzeon.com directly.");
+    }
   };
 
   return (
@@ -89,7 +108,10 @@ export default function Contact() {
                       </p>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                    <form
+                      onSubmit={handleSubmit(onSubmit, () => setSubmitError(null))}
+                      className="space-y-5"
+                    >
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
                           <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
@@ -152,6 +174,12 @@ export default function Contact() {
                         {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message.message}</p>}
                       </div>
 
+                      {submitError && (
+                        <div className="border border-red-400/30 bg-red-950/30 px-4 py-3 text-sm text-red-200">
+                          {submitError}
+                        </div>
+                      )}
+
                       <button
                         type="submit"
                         disabled={isSubmitting}
@@ -201,12 +229,12 @@ export default function Contact() {
                 <div className="bg-[#0c1220] border border-[#0ea5e9]/20 p-7 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-20 h-20 border-l border-b border-[#0ea5e9]/10" />
                   <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.2em] mb-3">Quick Enquiry</div>
-                  <h3 className="text-white font-bold text-lg mb-3">Book a Consultation</h3>
+                  <h3 className="text-white font-bold text-lg mb-3">Book a Delivery Diagnostic</h3>
                   <p className="text-slate-400 text-sm leading-relaxed mb-5">
-                    Prefer to reach us directly? Email us and a member of our team will respond within one business day.
+                    Prefer to reach us directly? Email us about your Delivery Diagnostic and a member of our team will respond within one business day.
                   </p>
                   <a
-                    href={`mailto:${contactInfo.email}?subject=Consultation Request`}
+                    href={`mailto:${contactInfo.email}?subject=Delivery Diagnostic Request`}
                     className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0ea5e9] text-[#060b17] font-semibold text-xs uppercase tracking-wide hover:bg-[#38bdf8] transition-all"
                   >
                     <Mail size={13} /> Email Us Directly

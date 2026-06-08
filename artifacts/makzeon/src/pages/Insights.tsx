@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { ArrowRight, Clock, Calendar, ChevronRight } from "lucide-react";
 import { insightsArticles } from "@/lib/data";
 
-const categories = ["All", "Energy", "AI", "Infrastructure", "Consulting", "Training"];
+const categories = ["All", ...Array.from(new Set(insightsArticles.map((article) => article.category)))];
 
 function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const ref = useRef(null);
@@ -24,8 +24,10 @@ function FadeUp({ children, delay = 0, className = "" }: { children: React.React
 
 export default function Insights() {
   const [activeCategory, setActiveCategory] = useState("All");
-  const featured = insightsArticles.find((a) => a.featured)!;
-  const secondary = insightsArticles.filter((a) => !a.featured);
+  const filteredArticles =
+    activeCategory === "All" ? insightsArticles : insightsArticles.filter((article) => article.category === activeCategory);
+  const featured = filteredArticles.find((a) => a.featured) ?? filteredArticles[0];
+  const secondary = filteredArticles.filter((a) => a.id !== featured?.id);
 
   return (
     <div className="bg-[#080d1a]">
@@ -61,15 +63,17 @@ export default function Insights() {
                   <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.2em] mb-5">Featured Article</div>
                   <div className="bg-[#0c1220] border border-[#0ea5e9]/10 overflow-hidden">
                     <div className="relative h-60 overflow-hidden">
-                      <img
-                        src={featured.image}
-                        alt={featured.title}
-                        className="w-full h-full object-cover"
-                      />
+                      {featured && (
+                        <img
+                          src={featured.image}
+                          alt={featured.title}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0c1220] to-transparent" />
                       <div className="absolute top-4 left-4">
                         <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#0ea5e9] bg-[#060b17]/90 border border-[#0ea5e9]/30 px-2.5 py-1">
-                          {featured.category}
+                          {featured?.category}
                         </span>
                       </div>
                     </div>
@@ -84,12 +88,12 @@ export default function Insights() {
                         </span>
                       </div>
 
-                      <h2 className="text-white font-bold text-2xl mb-4 leading-tight">{featured.title}</h2>
-                      <p className="text-slate-400 leading-relaxed mb-6">{featured.excerpt}</p>
+                      <h2 className="text-white font-bold text-2xl mb-4 leading-tight">{featured?.title}</h2>
+                      <p className="text-slate-400 leading-relaxed mb-6">{featured?.excerpt}</p>
 
                       {/* Article body preview */}
                       <div className="border-t border-[#0ea5e9]/10 pt-6 space-y-4">
-                        {featured.body.split("\n\n").slice(0, 3).map((para, i) => {
+                        {featured?.body.split("\n\n").slice(0, 3).map((para, i) => {
                           if (para.startsWith("**") && para.endsWith("**")) {
                             return (
                               <h3 key={i} className="text-white font-semibold text-base">
@@ -218,15 +222,15 @@ export default function Insights() {
                 <div className="bg-[#0c1220] border border-[#0ea5e9]/20 p-6 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-24 h-24 border-l border-b border-[#0ea5e9]/10" />
                   <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.15em] mb-3">Talk to Us</div>
-                  <h3 className="text-white font-bold text-lg mb-3">Have a project?</h3>
+                  <h3 className="text-white font-bold text-lg mb-3">Need delivery confidence?</h3>
                   <p className="text-slate-400 text-sm mb-5 leading-relaxed">
-                    Discuss how MakZeon can support your goals.
+                    Start with a Delivery Diagnostic to expose control gaps, risk exposure, and practical recovery priorities.
                   </p>
                   <Link
                     href="/contact"
                     className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0ea5e9] text-[#060b17] font-semibold text-xs uppercase tracking-wide hover:bg-[#38bdf8] transition-all"
                   >
-                    Book Consultation <ArrowRight size={13} />
+                    Book a Delivery Diagnostic <ArrowRight size={13} />
                   </Link>
                 </div>
               </FadeUp>
