@@ -3,6 +3,7 @@ type ContactPayload = {
   email?: string;
   company?: string;
   phone?: string;
+  interest?: string;
   message?: string;
   source?: string;
   submittedAt?: string;
@@ -65,6 +66,7 @@ function textBody(payload: Required<Pick<ContactPayload, "name" | "email" | "mes
     `Email: ${payload.email}`,
     `Company: ${payload.company || "Not supplied"}`,
     `Phone: ${payload.phone || "Not supplied"}`,
+    `Interested in: ${payload.interest || "Not supplied"}`,
     `Source: ${payload.source || "makzeon-website"}`,
     `Submitted: ${payload.submittedAt || new Date().toISOString()}`,
     "",

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight, Clock, Calendar, ChevronRight } from "lucide-react";
+import { ArrowRight, Clock, Calendar, ChevronRight, Sparkles } from "lucide-react";
 import { insightsArticles } from "@/lib/data";
 
 const categories = ["All", ...Array.from(new Set(insightsArticles.map((article) => article.category)))];
@@ -22,6 +22,19 @@ function FadeUp({ children, delay = 0, className = "" }: { children: React.React
   );
 }
 
+function ArticleVisual({ label, large = false, tiny = false }: { label: string; large?: boolean; tiny?: boolean }) {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#050d1a]">
+      <div className="absolute inset-0 grid-bg opacity-70" />
+      <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-[#0ea5e9]/20 blur-3xl" />
+      <Sparkles size={tiny ? 18 : large ? 44 : 28} className="relative text-[#38bdf8]/70" />
+      {!tiny && (
+        <span className="font-command absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.2em] text-slate-500">{label}</span>
+      )}
+    </div>
+  );
+}
+
 export default function Insights() {
   const [activeCategory, setActiveCategory] = useState("All");
   const filteredArticles =
@@ -35,7 +48,7 @@ export default function Insights() {
       <section className="relative pt-32 pb-20 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1600&q=80')" }}
+          style={{ backgroundImage: "url('https://d2xsxph8kpxj0f.cloudfront.net/93064684/35MjLzcC2BmoEYM5pz8t7z/makzeon-hero-bg-LxgBC7SBpE9CScakGLu5Nf.webp')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#060b17]/97 via-[#060b17]/85 to-[#060b17]/50" />
         <div className="absolute inset-0 hero-grid-bg" />
@@ -46,7 +59,7 @@ export default function Insights() {
             <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.2em] mb-4">Thought Leadership</div>
             <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">Insights</h1>
             <p className="text-slate-300 text-lg max-w-xl">
-              Perspectives on engineering, energy transition, AI transformation, and the future of project delivery.
+              Practical perspectives on learning, adopting and building with AI — for individuals, professionals and small businesses.
             </p>
           </motion.div>
         </div>
@@ -63,13 +76,7 @@ export default function Insights() {
                   <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.2em] mb-5">Featured Article</div>
                   <div className="bg-[#0c1220] border border-[#0ea5e9]/10 overflow-hidden">
                     <div className="relative h-60 overflow-hidden">
-                      {featured && (
-                        <img
-                          src={featured.image}
-                          alt={featured.title}
-                          className="w-full h-full object-cover"
-                        />
-                      )}
+                      <ArticleVisual label={featured?.category ?? ""} large />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0c1220] to-transparent" />
                       <div className="absolute top-4 left-4">
                         <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#0ea5e9] bg-[#060b17]/90 border border-[#0ea5e9]/30 px-2.5 py-1">
@@ -133,11 +140,7 @@ export default function Insights() {
                     <div className="bg-[#0c1220] border border-[#0ea5e9]/10 overflow-hidden card-hover">
                       <div className="grid sm:grid-cols-3 gap-0">
                         <div className="relative overflow-hidden h-40 sm:h-auto">
-                          <img
-                            src={article.image}
-                            alt={article.title}
-                            className="w-full h-full object-cover"
-                          />
+                          <ArticleVisual label={article.category} />
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0c1220]/30" />
                         </div>
                         <div className="sm:col-span-2 p-6">
@@ -175,11 +178,7 @@ export default function Insights() {
                     {insightsArticles.map((article) => (
                       <div key={article.id} className="flex gap-3 group cursor-pointer">
                         <div className="w-14 h-14 shrink-0 overflow-hidden">
-                          <img
-                            src={article.image}
-                            alt={article.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          />
+                          <ArticleVisual label={article.category} tiny />
                         </div>
                         <div>
                           <p className="text-slate-300 text-xs font-medium leading-snug group-hover:text-[#0ea5e9] transition-colors line-clamp-2">
@@ -222,15 +221,15 @@ export default function Insights() {
                 <div className="bg-[#0c1220] border border-[#0ea5e9]/20 p-6 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-24 h-24 border-l border-b border-[#0ea5e9]/10" />
                   <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.15em] mb-3">Talk to Us</div>
-                  <h3 className="text-white font-bold text-lg mb-3">Need delivery confidence?</h3>
+                  <h3 className="text-white font-bold text-lg mb-3">Ready to start with AI?</h3>
                   <p className="text-slate-400 text-sm mb-5 leading-relaxed">
-                    Start with a Delivery Diagnostic to expose control gaps, risk exposure, and practical recovery priorities.
+                    Book a short discovery call and we'll point you to the right programme, workshop or solution.
                   </p>
                   <Link
                     href="/contact"
                     className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0ea5e9] text-[#060b17] font-semibold text-xs uppercase tracking-wide hover:bg-[#38bdf8] transition-all"
                   >
-                    Book a Delivery Diagnostic <ArrowRight size={13} />
+                    Book a Discovery Call <ArrowRight size={13} />
                   </Link>
                 </div>
               </FadeUp>

@@ -4,13 +4,14 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
-import { contactInfo } from "@/lib/data";
+import { contactInfo, enquiryTypes } from "@/lib/data";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email"),
   company: z.string().optional(),
   phone: z.string().optional(),
+  interest: z.string().min(1, "Please choose what you're interested in"),
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
@@ -83,7 +84,7 @@ export default function Contact() {
             <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.2em] mb-4">Get In Touch</div>
             <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4 max-w-2xl">Contact Us</h1>
             <p className="text-slate-300 text-lg max-w-xl">
-              We're ready to discuss how MakZeon can support your next project. Send us a message and we'll be in touch within one business day.
+              Whether you want to learn AI, train your team, or build an AI-powered solution, tell us a little about where you are and we'll be in touch within one business day.
             </p>
           </motion.div>
         </div>
@@ -96,7 +97,7 @@ export default function Contact() {
             <div className="lg:col-span-2">
               <FadeUp>
                 <div className="bg-[#0c1220] border border-[#0ea5e9]/10 p-8 lg:p-10">
-                  <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.2em] mb-2">Project Enquiry</div>
+                  <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.2em] mb-2">Enquiry</div>
                   <h2 className="text-white font-bold text-2xl mb-8">Send us a message</h2>
 
                   {submitted ? (
@@ -131,7 +132,7 @@ export default function Contact() {
                           <input
                             {...register("email")}
                             type="email"
-                            placeholder="you@company.com"
+                            placeholder="you@example.com"
                             className="w-full bg-[#080d1a] border border-[#0ea5e9]/15 text-white placeholder-slate-600 px-4 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]/50 transition-colors"
                           />
                           {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>}
@@ -141,7 +142,7 @@ export default function Contact() {
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
                           <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
-                            Company / Organisation
+                            Business / Organisation (optional)
                           </label>
                           <input
                             {...register("company")}
@@ -163,12 +164,33 @@ export default function Contact() {
 
                       <div>
                         <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
+                          I'm interested in <span className="text-[#0ea5e9]">*</span>
+                        </label>
+                        <select
+                          {...register("interest")}
+                          defaultValue=""
+                          className="w-full bg-[#080d1a] border border-[#0ea5e9]/15 text-white px-4 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]/50 transition-colors"
+                        >
+                          <option value="" disabled>
+                            Choose one...
+                          </option>
+                          {enquiryTypes.map((t) => (
+                            <option key={t} value={t}>
+                              {t}
+                            </option>
+                          ))}
+                        </select>
+                        {errors.interest && <p className="text-red-400 text-xs mt-1">{errors.interest.message}</p>}
+                      </div>
+
+                      <div>
+                        <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
                           Message <span className="text-[#0ea5e9]">*</span>
                         </label>
                         <textarea
                           {...register("message")}
                           rows={6}
-                          placeholder="Tell us about your project, challenge, or how we can help..."
+                          placeholder="Tell us what you'd like AI to help you or your business do..."
                           className="w-full bg-[#080d1a] border border-[#0ea5e9]/15 text-white placeholder-slate-600 px-4 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]/50 transition-colors resize-none"
                         />
                         {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message.message}</p>}
@@ -229,12 +251,12 @@ export default function Contact() {
                 <div className="bg-[#0c1220] border border-[#0ea5e9]/20 p-7 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-20 h-20 border-l border-b border-[#0ea5e9]/10" />
                   <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.2em] mb-3">Quick Enquiry</div>
-                  <h3 className="text-white font-bold text-lg mb-3">Book a Delivery Diagnostic</h3>
+                  <h3 className="text-white font-bold text-lg mb-3">Book a Discovery Call</h3>
                   <p className="text-slate-400 text-sm leading-relaxed mb-5">
-                    Prefer to reach us directly? Email us about your Delivery Diagnostic and a member of our team will respond within one business day.
+                    Prefer email? Tell us whether you're interested in training, a workshop or a solution, and we'll suggest the best starting point.
                   </p>
                   <a
-                    href={`mailto:${contactInfo.email}?subject=Delivery Diagnostic Request`}
+                    href={`mailto:${contactInfo.email}?subject=Discovery Call Request`}
                     className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0ea5e9] text-[#060b17] font-semibold text-xs uppercase tracking-wide hover:bg-[#38bdf8] transition-all"
                   >
                     <Mail size={13} /> Email Us Directly

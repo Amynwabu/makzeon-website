@@ -34,12 +34,12 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-200 ${
+                className={`px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-200 ${
                   location === item.href
                     ? "text-[#0ea5e9]"
                     : "text-slate-300 hover:text-white"
@@ -51,19 +51,19 @@ export default function Navbar() {
           </div>
 
           {/* CTA */}
-          <div className="hidden md:flex items-center">
+          <div className="hidden lg:flex items-center">
             <Link
               href="/contact"
               className="px-5 py-2 bg-[#0ea5e9] text-[#080d1a] text-sm font-semibold tracking-wide uppercase hover:bg-[#38bdf8] transition-all duration-200 blue-glow-hover"
             >
-              Book Diagnostic
+              Book a Call
             </Link>
           </div>
 
           {/* Mobile toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-slate-300 hover:text-white p-2"
+            className="lg:hidden text-slate-300 hover:text-white p-2"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
@@ -73,7 +73,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden bg-[#080d1a]/98 border-t border-[#0ea5e9]/20">
+        <div className="lg:hidden bg-[#080d1a]/98 border-t border-[#0ea5e9]/20">
           <div className="px-4 py-4 space-y-1">
             {navItems.map((item) => (
               <Link
@@ -93,7 +93,7 @@ export default function Navbar() {
                 href="/contact"
                 className="block w-full text-center px-5 py-3 bg-[#0ea5e9] text-[#080d1a] text-sm font-semibold tracking-wide uppercase hover:bg-[#38bdf8] transition-colors"
               >
-                Book Diagnostic
+                Book a Call
               </Link>
             </div>
           </div>
