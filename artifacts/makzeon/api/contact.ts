@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import nodemailer from "nodemailer";
 
 type ContactPayload = {
+  website?: string;
   name?: string;
   email?: string;
   company?: string;
@@ -77,6 +78,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const payload = (req.body || {}) as ContactPayload;
+
+  // Honeypot: real visitors never see or fill the "website" field, so bots get a silent success.
+  if (payload.website) return res.status(200).json({ ok: true });
+
   const error = validate(payload);
   if (error) return res.status(400).json({ message: error });
 

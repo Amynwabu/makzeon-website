@@ -1,4 +1,7 @@
+import nodemailer from "nodemailer";
+
 type ContactPayload = {
+  website?: string;
   name?: string;
   email?: string;
   company?: string;
@@ -87,6 +90,9 @@ export const handler = async (event: { httpMethod: string; body: string | null }
     return json(400, { message: "Invalid JSON payload." });
   }
 
+  // Honeypot: real visitors never see or fill the "website" field, so bots get a silent success.
+  if (payload.website) return json(200, { ok: true });
+
   const error = validate(payload);
   if (error) return json(400, { message: error });
 
@@ -103,7 +109,7 @@ export const handler = async (event: { httpMethod: string; body: string | null }
   try {
     if (hasSmtpConfig()) {
       await sendViaSmtp(safePayload);
-      return { statusCode: 200, body: JSON.stringify({ ok: true }) };
+      return json(200, { ok: true });
     }
 
     if (RESEND_API_KEY) {

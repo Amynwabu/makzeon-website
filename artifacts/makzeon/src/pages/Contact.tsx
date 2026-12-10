@@ -13,6 +13,8 @@ const schema = z.object({
   phone: z.string().optional(),
   interest: z.string().min(1, "Please choose what you're interested in"),
   message: z.string().min(10, "Message must be at least 10 characters"),
+  // Honeypot: hidden from people, so anything typed here comes from a bot.
+  website: z.string().optional(),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -112,50 +114,59 @@ export default function Contact() {
                     <form
                       onSubmit={handleSubmit(onSubmit, () => setSubmitError(null))}
                       className="space-y-5"
+                      noValidate
                     >
+                      <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                        <label htmlFor="contact-website">Website</label>
+                        <input id="contact-website" {...register("website")} type="text" tabIndex={-1} autoComplete="off" />
+                      </div>
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
+                          <label htmlFor="contact-name" className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
                             Full Name <span className="text-[#0ea5e9]">*</span>
                           </label>
                           <input
                             {...register("name")}
+                            id="contact-name" aria-invalid={errors.name ? "true" : "false"} aria-describedby={errors.name ? "contact-name-error" : undefined} autoComplete="name"
                             placeholder="Your full name"
                             className="w-full bg-[#080d1a] border border-[#0ea5e9]/15 text-white placeholder-slate-600 px-4 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]/50 transition-colors"
                           />
-                          {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name.message}</p>}
+                          {errors.name && <p id="contact-name-error" role="alert" className="text-red-400 text-xs mt-1">{errors.name.message}</p>}
                         </div>
                         <div>
-                          <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
+                          <label htmlFor="contact-email" className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
                             Email Address <span className="text-[#0ea5e9]">*</span>
                           </label>
                           <input
                             {...register("email")}
+                            id="contact-email" aria-invalid={errors.email ? "true" : "false"} aria-describedby={errors.email ? "contact-email-error" : undefined} autoComplete="email"
                             type="email"
                             placeholder="you@example.com"
                             className="w-full bg-[#080d1a] border border-[#0ea5e9]/15 text-white placeholder-slate-600 px-4 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]/50 transition-colors"
                           />
-                          {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email.message}</p>}
+                          {errors.email && <p id="contact-email-error" role="alert" className="text-red-400 text-xs mt-1">{errors.email.message}</p>}
                         </div>
                       </div>
 
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
+                          <label htmlFor="contact-company" className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
                             Business / Organisation (optional)
                           </label>
                           <input
                             {...register("company")}
+                            id="contact-company" autoComplete="organization"
                             placeholder="Your organisation"
                             className="w-full bg-[#080d1a] border border-[#0ea5e9]/15 text-white placeholder-slate-600 px-4 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]/50 transition-colors"
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
+                          <label htmlFor="contact-phone" className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
                             Phone Number
                           </label>
                           <input
                             {...register("phone")}
+                            id="contact-phone" type="tel" autoComplete="tel"
                             placeholder="+44 ..."
                             className="w-full bg-[#080d1a] border border-[#0ea5e9]/15 text-white placeholder-slate-600 px-4 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]/50 transition-colors"
                           />
@@ -163,11 +174,12 @@ export default function Contact() {
                       </div>
 
                       <div>
-                        <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
+                        <label htmlFor="contact-interest" className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
                           I'm interested in <span className="text-[#0ea5e9]">*</span>
                         </label>
                         <select
                           {...register("interest")}
+                          id="contact-interest" aria-invalid={errors.interest ? "true" : "false"} aria-describedby={errors.interest ? "contact-interest-error" : undefined}
                           defaultValue=""
                           className="w-full bg-[#080d1a] border border-[#0ea5e9]/15 text-white px-4 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]/50 transition-colors"
                         >
@@ -180,24 +192,25 @@ export default function Contact() {
                             </option>
                           ))}
                         </select>
-                        {errors.interest && <p className="text-red-400 text-xs mt-1">{errors.interest.message}</p>}
+                        {errors.interest && <p id="contact-interest-error" role="alert" className="text-red-400 text-xs mt-1">{errors.interest.message}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
+                        <label htmlFor="contact-message" className="block text-slate-300 text-xs font-medium uppercase tracking-[0.1em] mb-2">
                           Message <span className="text-[#0ea5e9]">*</span>
                         </label>
                         <textarea
                           {...register("message")}
+                            id="contact-message" aria-invalid={errors.message ? "true" : "false"} aria-describedby={errors.message ? "contact-message-error" : undefined}
                           rows={6}
                           placeholder="Tell us what you'd like AI to help you or your business do..."
                           className="w-full bg-[#080d1a] border border-[#0ea5e9]/15 text-white placeholder-slate-600 px-4 py-3 text-sm focus:outline-none focus:border-[#0ea5e9]/50 transition-colors resize-none"
                         />
-                        {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message.message}</p>}
+                        {errors.message && <p id="contact-message-error" role="alert" className="text-red-400 text-xs mt-1">{errors.message.message}</p>}
                       </div>
 
                       {submitError && (
-                        <div className="border border-red-400/30 bg-red-950/30 px-4 py-3 text-sm text-red-200">
+                        <div role="alert" className="border border-red-400/30 bg-red-950/30 px-4 py-3 text-sm text-red-200">
                           {submitError}
                         </div>
                       )}
