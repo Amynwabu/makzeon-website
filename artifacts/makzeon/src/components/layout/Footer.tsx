@@ -12,7 +12,7 @@ export default function Footer() {
               <span className="text-white font-bold text-lg tracking-[0.15em] uppercase">MAKZEON</span>
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed max-w-xs mb-6">
-Specialist PMO-as-a-Service, project controls, reporting, risk, assurance, and contract management support for complex energy, utilities, and infrastructure programmes.
+Intelligence. Innovation. Impact. Helping individuals and small businesses learn, adopt and build with AI through practical education, expert guidance and intelligent solutions.
             </p>
             <div className="flex gap-3">
               {[
@@ -41,9 +41,9 @@ Specialist PMO-as-a-Service, project controls, reporting, risk, assurance, and c
               {[
                 { label: "Home", href: "/" },
                 { label: "About", href: "/about" },
-                { label: "Projects", href: "/projects" },
+                { label: "Training", href: "/training" },
+                { label: "Workshops", href: "/workshops" },
                 { label: "Insights", href: "/insights" },
-                { label: "Careers", href: "/contact" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
@@ -59,15 +59,14 @@ Specialist PMO-as-a-Service, project controls, reporting, risk, assurance, and c
 
           {/* Services */}
           <div>
-            <h4 className="text-white text-xs font-semibold uppercase tracking-[0.15em] mb-4">Services</h4>
+            <h4 className="text-white text-xs font-semibold uppercase tracking-[0.15em] mb-4">What We Do</h4>
             <ul className="space-y-2">
               {[
-                "PMO-as-a-Service",
-                "Project Controls",
-                "Planning & Scheduling",
-                "Risk & Assurance",
-                "Reporting & Analytics",
-                "Contract Management",
+                "AI Education & Training",
+                "AI Adoption & Consulting",
+                "Build with AI",
+                "AI Automation & Solutions",
+                "AI Products & Platforms",
               ].map((s) => (
                 <li key={s}>
                   <Link
