@@ -17,19 +17,7 @@ export default function Services() {
           </>
         }
         intro="Five connected services that take you from first steps with AI to intelligent assistants, automated workflows and products of your own."
-      >
-        <div className="mt-10 flex flex-wrap gap-2">
-          {pillars.map((p) => (
-            <a
-              key={p.id}
-              href={`#${p.id}`}
-              className="font-command border border-[#0ea5e9]/25 bg-[#0ea5e9]/5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-300 hover:border-[#0ea5e9] hover:text-[#0ea5e9] transition-colors"
-            >
-              {p.num} {p.title}
-            </a>
-          ))}
-        </div>
-      </PageHero>
+      />
 
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -49,9 +37,9 @@ export default function Services() {
                   <div className="p-7 md:p-9">
                     <h2 className="text-2xl font-extrabold text-white">{pillar.title}</h2>
                     <p className="mt-2 text-[#38bdf8] font-semibold">{pillar.short}</p>
-                    <p className="mt-5 text-sm leading-relaxed text-slate-400">{pillar.description}</p>
+                    <p className="mt-5 text-base leading-relaxed text-slate-400">{pillar.description}</p>
                     <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                      {pillar.points.map((item) => (
+                      {pillar.points.slice(0, 4).map((item) => (
                         <div key={item} className="flex items-start gap-2 text-sm text-slate-300">
                           <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#0ea5e9]" />
                           <span>{item}</span>
@@ -85,11 +73,11 @@ export default function Services() {
             {faqs.map((item, index) => (
               <FadeUp key={item.question} delay={index * 0.05}>
                 <article className="h-full bg-[#050d1a] p-7">
-                  <div className="font-command mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#0ea5e9]">
+                  <div className="font-command mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#0ea5e9]">
                     Question {String(index + 1).padStart(2, "0")}
                   </div>
                   <h3 className="text-lg font-extrabold text-white">{item.question}</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-400">{item.answer}</p>
+                  <p className="mt-4 text-base leading-relaxed text-slate-400">{item.answer}</p>
                 </article>
               </FadeUp>
             ))}

@@ -4,29 +4,7 @@ import { ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
 import FadeUp from "@/components/shared/FadeUp";
 import CtaPanel from "@/components/shared/CtaPanel";
 import { getIcon } from "@/lib/icons";
-import { audiences, brand, journey, pillars, programmes, tangibleOutcomes, workshops } from "@/lib/data";
-
-function WorkshopTicker() {
-  const repeated = [...workshops, ...workshops];
-  return (
-    <section className="overflow-hidden border-y border-[#0ea5e9]/20 bg-[#050d1a]">
-      <div className="ticker-track flex w-max gap-4 py-4">
-        {repeated.map((item, index) => {
-          const Icon = getIcon(item.icon);
-          return (
-            <div
-              key={`${item.title}-${index}`}
-              className="font-command mx-2 inline-flex items-center gap-2 border border-[#0ea5e9]/20 bg-[#071426] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-300"
-            >
-              <Icon size={14} className="text-[#0ea5e9]" />
-              {item.title}
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
+import { brand, pillars, programmes, workshops } from "@/lib/data";
 
 export default function Home() {
   const featuredProgrammes = programmes.filter((p) => p.featured);
@@ -83,31 +61,14 @@ export default function Home() {
                 Book a Discovery Call
               </Link>
             </div>
-
-            <div className="mt-14 grid gap-px bg-[#0ea5e9]/20 sm:grid-cols-2 lg:grid-cols-4">
-              {journey.map((stage) => {
-                const Icon = getIcon(stage.icon);
-                return (
-                  <div key={stage.title} className="bg-[#071426]/90 p-5 backdrop-blur-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="font-command text-2xl font-bold text-[#38bdf8]">{stage.title}</span>
-                      <Icon size={18} className="text-[#0ea5e9]" />
-                    </div>
-                    <p className="mt-2 text-sm text-slate-400 leading-relaxed">{stage.description}</p>
-                  </div>
-                );
-              })}
-            </div>
           </motion.div>
         </div>
       </section>
 
-      <WorkshopTicker />
-
       {/* Who We Are */}
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-center">
+          <div className="max-w-3xl">
             <FadeUp>
               <div>
                 <div className="font-command text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.24em] mb-3">Who We Are</div>
@@ -125,21 +86,6 @@ export default function Home() {
                 </Link>
               </div>
             </FadeUp>
-
-            <FadeUp delay={0.15}>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {audiences.map((a) => {
-                  const Icon = getIcon(a.icon);
-                  return (
-                    <div key={a.title} className="border border-[#0ea5e9]/15 bg-[#071426] p-6 card-hover h-full">
-                      <Icon size={20} className="text-[#0ea5e9] mb-4" />
-                      <h3 className="text-white font-semibold mb-2">{a.title}</h3>
-                      <p className="text-slate-400 text-sm leading-relaxed">{a.description}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </FadeUp>
           </div>
         </div>
       </section>
@@ -154,53 +100,22 @@ export default function Home() {
             </div>
           </FadeUp>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-[#0ea5e9]/10">
+          <div className="flex flex-wrap justify-center gap-6">
             {pillars.map((p, i) => {
               const Icon = getIcon(p.icon);
               return (
-                <FadeUp key={p.id} delay={i * 0.08}>
-                  <Link href="/services" className="block bg-[#050d1a] p-7 card-hover h-full group">
-                    <div className="font-command text-xs font-bold text-[#0ea5e9] mb-5">{p.num}</div>
-                    <div className="w-12 h-12 border border-[#0ea5e9]/30 flex items-center justify-center mb-5 bg-[#0ea5e9]/5">
+                <FadeUp key={p.id} delay={i * 0.08} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+                  <Link href="/services" className="block border border-[#0ea5e9]/15 bg-[#050d1a] p-8 card-hover h-full group">
+                                        <div className="w-12 h-12 border border-[#0ea5e9]/30 flex items-center justify-center mb-5 bg-[#0ea5e9]/5">
                       <Icon size={22} className="text-[#0ea5e9]" />
                     </div>
                     <h3 className="text-white font-semibold text-lg mb-3 leading-snug">{p.title}</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed">{p.short}</p>
+                    <p className="text-slate-400 text-base leading-relaxed">{p.short}</p>
                   </Link>
                 </FadeUp>
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* Tangible outcomes principle */}
-      <section className="relative overflow-hidden border-b border-[#0ea5e9]/15 bg-[#050d1a]">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <FadeUp>
-            <div className="command-panel grid gap-10 p-8 md:p-10 lg:grid-cols-[0.9fr_1.3fr] lg:items-center">
-              <div>
-                <div className="font-command mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#0ea5e9]">Our promise</div>
-                <h2 className="text-3xl md:text-4xl font-extrabold text-white leading-tight">
-                  Less theory without application. <span className="text-gradient">More learning through doing.</span>
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                  Education should be more than teaching people how to prompt ChatGPT. Every MakZeon session ends with something you can use.
-                </p>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {tangibleOutcomes.map((o) => {
-                  const Icon = getIcon(o.icon);
-                  return (
-                    <div key={o.title} className="flex items-center gap-3 border border-[#0ea5e9]/15 bg-[#071426]/70 p-4">
-                      <Icon size={18} className="shrink-0 text-[#38bdf8]" />
-                      <p className="text-sm font-semibold text-slate-200">{o.title}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </FadeUp>
         </div>
       </section>
 
@@ -229,13 +144,13 @@ export default function Home() {
                       <div className="w-11 h-11 border border-[#0ea5e9]/30 flex items-center justify-center bg-[#0ea5e9]/5">
                         <Icon size={20} className="text-[#0ea5e9]" />
                       </div>
-                      <span className="font-command text-[10px] font-semibold uppercase tracking-[0.15em] text-[#0ea5e9] bg-[#0ea5e9]/10 border border-[#0ea5e9]/30 px-2.5 py-1">
+                      <span className="font-command text-xs font-semibold uppercase tracking-[0.15em] text-[#0ea5e9] bg-[#0ea5e9]/10 border border-[#0ea5e9]/30 px-2.5 py-1">
                         {prog.audience}
                       </span>
                     </div>
                     <h3 className="text-white font-semibold text-xl mb-4">{prog.title}</h3>
                     <ul className="space-y-2 flex-1">
-                      {prog.topics.map((t) => (
+                      {prog.topics.slice(0, 3).map((t) => (
                         <li key={t} className="flex items-start gap-2 text-sm text-slate-400">
                           <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#0ea5e9]" />
                           {t}
@@ -269,14 +184,14 @@ export default function Home() {
           </FadeUp>
 
           <div className="grid gap-px bg-[#0ea5e9]/15 sm:grid-cols-2 lg:grid-cols-4">
-            {workshops.slice(0, 8).map((w, i) => {
+            {workshops.slice(0, 4).map((w, i) => {
               const Icon = getIcon(w.icon);
               return (
                 <FadeUp key={w.title} delay={i * 0.04}>
                   <div className="bg-[#050d1a] p-6 h-full card-hover">
                     <Icon size={18} className="text-[#0ea5e9] mb-4" />
                     <h3 className="text-white font-semibold mb-2">{w.title}</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed">{w.outcome}</p>
+                    <p className="text-slate-400 text-base leading-relaxed">{w.outcome}</p>
                   </div>
                 </FadeUp>
               );

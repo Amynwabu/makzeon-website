@@ -72,16 +72,16 @@ export default function Training() {
                     <span className="font-command text-3xl font-bold text-[#0ea5e9]/25">{String(prog.num).padStart(2, "0")}</span>
                   </div>
                   <div className="mb-3 flex flex-wrap gap-2">
-                    <span className="font-command border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#38bdf8]">
+                    <span className="font-command border border-[#0ea5e9]/30 bg-[#0ea5e9]/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#38bdf8]">
                       {prog.level}
                     </span>
-                    <span className="border border-[#0ea5e9]/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-slate-400">
+                    <span className="border border-[#0ea5e9]/10 px-2.5 py-1 text-xs uppercase tracking-[0.12em] text-slate-400">
                       {prog.audience}
                     </span>
                   </div>
                   <h3 className="mb-4 text-xl font-extrabold text-white">{prog.title}</h3>
                   <div className="flex flex-1 flex-wrap content-start gap-2">
-                    {prog.topics.map((t) => (
+                    {prog.topics.slice(0, 3).map((t) => (
                       <span key={t} className="bg-[#050d1a] border border-[#0ea5e9]/10 px-2.5 py-1 text-xs text-slate-300">
                         {t}
                       </span>
@@ -117,7 +117,7 @@ export default function Training() {
                 <thead>
                   <tr className="bg-[#050d1a]">
                     {["Learning format", "Purpose", "Typical duration"].map((h) => (
-                      <th key={h} className="font-command px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0ea5e9]">
+                      <th key={h} className="font-command px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#0ea5e9]">
                         {h}
                       </th>
                     ))}

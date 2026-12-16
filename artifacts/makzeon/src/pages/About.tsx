@@ -3,7 +3,7 @@ import PageHero from "@/components/shared/PageHero";
 import CtaPanel from "@/components/shared/CtaPanel";
 import { Eye, Target, CheckCircle2 } from "lucide-react";
 import { getIcon } from "@/lib/icons";
-import { brand, journey, values, whyMakzeon } from "@/lib/data";
+import { brand, values, whyMakzeon } from "@/lib/data";
 
 const founderCredentials = [
   "PhD in Robotics & Deep Learning, Cranfield University",
@@ -44,24 +44,6 @@ export default function About() {
               </FadeUp>
             ))}
           </div>
-
-          <FadeUp delay={0.2}>
-            <div className="mt-6 grid gap-px bg-[#0ea5e9]/15 sm:grid-cols-2 lg:grid-cols-4">
-              {journey.map((stage) => {
-                const Icon = getIcon(stage.icon);
-                return (
-                  <div key={stage.title} className="bg-[#071426] p-6">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="font-command text-xs font-bold text-[#0ea5e9]">{stage.step}</span>
-                      <Icon size={16} className="text-[#38bdf8]" />
-                      <span className="text-white font-semibold">{stage.title}</span>
-                    </div>
-                    <p className="text-sm leading-relaxed text-slate-400">{stage.description}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </FadeUp>
         </div>
       </section>
 
@@ -83,7 +65,7 @@ export default function About() {
                 <div className="h-full bg-[#050d1a] p-7 card-hover">
                   <div className="font-command mb-5 text-xs font-bold text-[#0ea5e9]">{item.num}</div>
                   <h3 className="text-lg font-extrabold text-white mb-3">{item.title}</h3>
-                  <p className="text-sm leading-relaxed text-slate-400">{item.desc}</p>
+                  <p className="text-base leading-relaxed text-slate-400">{item.desc}</p>
                 </div>
               </FadeUp>
             ))}
@@ -111,7 +93,7 @@ export default function About() {
                   {founderCredentials.map((c) => (
                     <div key={c} className="flex items-start gap-3 border border-[#0ea5e9]/15 bg-[#071426] p-4">
                       <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#0ea5e9]" />
-                      <span className="text-sm leading-relaxed text-slate-300">{c}</span>
+                      <span className="text-base leading-relaxed text-slate-300">{c}</span>
                     </div>
                   ))}
                 </div>
@@ -140,7 +122,7 @@ export default function About() {
                       <Icon size={20} className="text-[#0ea5e9]" />
                     </div>
                     <h3 className="text-white font-semibold text-lg mb-3">{val.title}</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed">{val.description}</p>
+                    <p className="text-slate-400 text-base leading-relaxed">{val.description}</p>
                   </div>
                 </FadeUp>
               );

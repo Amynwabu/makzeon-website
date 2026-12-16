@@ -6,7 +6,7 @@ import FadeUp from "@/components/shared/FadeUp";
 import PageHero from "@/components/shared/PageHero";
 import CtaPanel from "@/components/shared/CtaPanel";
 import { getIcon } from "@/lib/icons";
-import { tangibleOutcomes, workshops } from "@/lib/data";
+import { workshops } from "@/lib/data";
 
 const tracks = ["All", ...Array.from(new Set(workshops.map((w) => w.track)))];
 
@@ -73,13 +73,10 @@ export default function Workshops() {
                     <div className="flex h-11 w-11 items-center justify-center border border-[#0ea5e9]/30 bg-[#0ea5e9]/5">
                       <Icon size={20} className="text-[#0ea5e9]" />
                     </div>
-                    <span className="font-command text-[10px] font-semibold uppercase tracking-[0.15em] text-[#38bdf8]">{w.track}</span>
+                    <span className="font-command text-xs font-semibold uppercase tracking-[0.15em] text-[#38bdf8]">{w.track}</span>
                   </div>
                   <h3 className="mb-4 text-xl font-extrabold text-white">{w.title}</h3>
-                  <div className="flex-1 border border-[#0ea5e9]/15 bg-[#050d1a] p-4">
-                    <div className="font-command mb-2 text-[10px] uppercase tracking-[0.16em] text-[#0ea5e9]">You will</div>
-                    <p className="text-sm text-slate-300">{w.outcome}</p>
-                  </div>
+                  <p className="flex-1 text-slate-300 leading-relaxed">{w.outcome}</p>
                   <Link
                     href="/contact"
                     data-track={`workshop-${w.title.toLowerCase().replace(/\s+/g, "-")}`}
@@ -91,31 +88,6 @@ export default function Workshops() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-[#071426] border-y border-[#0ea5e9]/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeUp>
-            <div className="grid gap-10 lg:grid-cols-[0.9fr_1.3fr] lg:items-center">
-              <div>
-                <div className="font-command text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.24em] mb-3">What you leave with</div>
-                <h2 className="text-3xl font-extrabold text-white mb-4">Less theory without application.</h2>
-                <p className="text-slate-400 leading-relaxed">Every participant leaves with at least one of these.</p>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {tangibleOutcomes.map((o) => {
-                  const Icon = getIcon(o.icon);
-                  return (
-                    <div key={o.title} className="flex items-center gap-3 border border-[#0ea5e9]/15 bg-[#050d1a] p-4">
-                      <Icon size={18} className="shrink-0 text-[#38bdf8]" />
-                      <p className="text-sm font-semibold text-slate-200">{o.title}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </FadeUp>
         </div>
       </section>
 

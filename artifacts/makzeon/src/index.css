@@ -198,6 +198,13 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Larger base type: 18px on desktop, 17px on small screens. All rem-based sizes and spacing scale with it. */
+    font-size: 106.25%;
+  }
+  @media (min-width: 768px) {
+    html {
+      font-size: 112.5%;
+    }
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;

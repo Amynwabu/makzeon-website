@@ -265,7 +265,7 @@ export default function Contact() {
                   <div className="absolute top-0 right-0 w-20 h-20 border-l border-b border-[#0ea5e9]/10" />
                   <div className="text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.2em] mb-3">Quick Enquiry</div>
                   <h3 className="text-white font-bold text-lg mb-3">Book a Discovery Call</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed mb-5">
+                  <p className="text-slate-400 text-base leading-relaxed mb-5">
                     Prefer email? Tell us whether you're interested in training, a workshop or a solution, and we'll suggest the best starting point.
                   </p>
                   <a

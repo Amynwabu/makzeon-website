@@ -29,7 +29,7 @@ function ArticleVisual({ label, large = false, tiny = false }: { label: string; 
       <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-[#0ea5e9]/20 blur-3xl" />
       <Sparkles size={tiny ? 18 : large ? 44 : 28} className="relative text-[#38bdf8]/70" />
       {!tiny && (
-        <span className="font-command absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.2em] text-slate-500">{label}</span>
+        <span className="font-command absolute bottom-3 right-4 text-xs uppercase tracking-[0.2em] text-slate-500">{label}</span>
       )}
     </div>
   );
@@ -79,7 +79,7 @@ export default function Insights() {
                       <ArticleVisual label={featured?.category ?? ""} large />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0c1220] to-transparent" />
                       <div className="absolute top-4 left-4">
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#0ea5e9] bg-[#060b17]/90 border border-[#0ea5e9]/30 px-2.5 py-1">
+                        <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#0ea5e9] bg-[#060b17]/90 border border-[#0ea5e9]/30 px-2.5 py-1">
                           {featured?.category}
                         </span>
                       </div>
@@ -111,14 +111,14 @@ export default function Insights() {
                           if (para.startsWith("**")) {
                             const parts = para.split("**");
                             return (
-                              <p key={i} className="text-slate-400 text-sm leading-relaxed">
+                              <p key={i} className="text-slate-400 text-base leading-relaxed">
                                 {parts.map((part, j) =>
                                   j % 2 === 1 ? <strong key={j} className="text-slate-200">{part}</strong> : part
                                 )}
                               </p>
                             );
                           }
-                          return <p key={i} className="text-slate-400 text-sm leading-relaxed">{para}</p>;
+                          return <p key={i} className="text-slate-400 text-base leading-relaxed">{para}</p>;
                         })}
                       </div>
 
@@ -145,7 +145,7 @@ export default function Insights() {
                         </div>
                         <div className="sm:col-span-2 p-6">
                           <div className="flex items-center gap-3 mb-3">
-                            <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#0ea5e9] bg-[#0ea5e9]/10 border border-[#0ea5e9]/20 px-2 py-0.5">
+                            <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#0ea5e9] bg-[#0ea5e9]/10 border border-[#0ea5e9]/20 px-2 py-0.5">
                               {article.category}
                             </span>
                             <span className="text-slate-500 text-xs">{article.date}</span>
@@ -154,7 +154,7 @@ export default function Insights() {
                             </span>
                           </div>
                           <h3 className="text-white font-semibold text-base mb-2 leading-snug">{article.title}</h3>
-                          <p className="text-slate-400 text-sm leading-relaxed line-clamp-2">{article.excerpt}</p>
+                          <p className="text-slate-400 text-base leading-relaxed line-clamp-2">{article.excerpt}</p>
                           <button className="inline-flex items-center gap-1.5 text-[#0ea5e9] text-xs font-semibold mt-4 hover:gap-2.5 transition-all">
                             Read More <ChevronRight size={13} />
                           </button>
