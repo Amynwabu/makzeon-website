@@ -29,6 +29,13 @@ export default function Workshops() {
           <span className="inline-flex items-center gap-2 border border-[#0ea5e9]/25 px-3 py-1.5"><Monitor size={14} className="text-[#0ea5e9]" /> Online</span>
           <span className="inline-flex items-center gap-2 border border-[#0ea5e9]/25 px-3 py-1.5"><MapPin size={14} className="text-[#0ea5e9]" /> In person</span>
         </div>
+        <Link
+          href="/payment"
+          data-track="workshops-book-masterclass"
+          className="mt-8 inline-flex items-center gap-2 bg-[#0ea5e9] px-7 py-3.5 font-bold text-sm uppercase tracking-wide text-[#050d1a] blue-glow hover:bg-[#38bdf8] transition-colors"
+        >
+          Book a masterclass <ChevronRight size={16} />
+        </Link>
       </PageHero>
 
       <section className="py-20">

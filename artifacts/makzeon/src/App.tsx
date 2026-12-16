@@ -10,6 +10,8 @@ import Training from "@/pages/Training";
 import Workshops from "@/pages/Workshops";
 import Insights from "@/pages/Insights";
 import Contact from "@/pages/Contact";
+import Payment from "@/pages/Payment";
+import PaymentSuccess from "@/pages/PaymentSuccess";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -28,6 +30,8 @@ function Router() {
         </Route>
         <Route path="/insights" component={Insights} />
         <Route path="/contact" component={Contact} />
+        <Route path="/payment" component={Payment} />
+        <Route path="/payment/success" component={PaymentSuccess} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

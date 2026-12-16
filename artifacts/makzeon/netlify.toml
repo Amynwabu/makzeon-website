@@ -10,6 +10,24 @@
   force = true
 
 [[redirects]]
+  from = "/api/pay/stripe"
+  to = "/.netlify/functions/stripe-checkout"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pay/paystack"
+  to = "/.netlify/functions/paystack-checkout"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pay/verify"
+  to = "/.netlify/functions/payment-verify"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
