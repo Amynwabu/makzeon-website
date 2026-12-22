@@ -23,7 +23,7 @@ export default function Logo({
         alt=""
         aria-hidden="true"
       />
-      <span className="brand-logo__wordmark">UpskillinTech</span>
+      <span className="brand-logo__wordmark">MakZeon</span>
     </span>
   );
 
@@ -31,7 +31,7 @@ export default function Logo({
     <Link
       href={href}
       className="brand-logo__link"
-      aria-label="UpskillinTech home"
+      aria-label="MakZeon home"
     >
       {content}
     </Link>

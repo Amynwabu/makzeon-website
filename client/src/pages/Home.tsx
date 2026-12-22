@@ -55,22 +55,34 @@ const outcomes = [
 
 const services = [
   {
-    title: "AI Training",
-    copy: "Practical learning programmes that help you use AI confidently in life and work.",
-    href: "/programs",
-    cta: "Explore AI training",
+    title: "AI Education & Training",
+    copy: "Programmes, workshops, masterclasses, bootcamps, online courses and mentoring.",
+    href: "/training",
+    cta: "Explore training",
   },
   {
-    title: "AI for Business",
-    copy: "Focused support for business owners and teams adopting AI responsibly.",
-    href: "/enterprise",
-    cta: "Discover AI for business",
-  },
-  {
-    title: "AI Automation and Consultancy",
-    copy: "Expert guidance to identify, design, and implement useful AI-powered workflows.",
+    title: "AI Adoption & Consulting",
+    copy: "Find the right opportunities and tools, and bring AI into your work responsibly.",
     href: "/consult",
     cta: "Explore consultancy",
+  },
+  {
+    title: "Build with AI",
+    copy: "Turn ideas into prototypes, applications, digital products and intelligent systems.",
+    href: "/services#build",
+    cta: "Start building",
+  },
+  {
+    title: "AI Automation & Solutions",
+    copy: "Assistants, AI agents and automated workflows that do the repetitive work.",
+    href: "/services#automation",
+    cta: "Automate your work",
+  },
+  {
+    title: "AI Products & Platforms",
+    copy: "Ready-to-use AI tools and platforms built around recurring needs.",
+    href: "/services#products",
+    cta: "See our products",
   },
 ];
 
@@ -82,21 +94,21 @@ export default function Home() {
         <section className="surface-dark premium-section border-b">
           <div className="container grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
             <div className="max-w-2xl">
-              <span className="section-label">Practical AI for everyone</span>
+              <span className="section-label">Intelligence. Innovation. Impact.</span>
               <h1 className="mt-5 text-[#111111]">
-                Practical AI Skills for Life, Work and Business
+                Make AI Work for You.
               </h1>
               <p className="mt-6 max-w-xl text-lg text-[#5f6368]">
-                Learn how to use AI confidently, automate everyday tasks,
-                improve productivity, and create new opportunities—without
-                needing a technical background.
+                Empowering individuals and small businesses to learn, adopt and
+                build with AI through practical education, expert guidance,
+                intelligent products and innovative solutions.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a className="btn-primary justify-center" href="/programs">
-                  Start Your AI Journey <ArrowRight size={18} />
+                <a className="btn-primary justify-center" href="/training">
+                  Explore Training <ArrowRight size={18} />
                 </a>
-                <a className="btn-outline justify-center" href="/programs">
-                  Explore Our Programmes
+                <a className="btn-outline justify-center" href="/contact">
+                  Book a Discovery Call
                 </a>
               </div>
             </div>
@@ -122,7 +134,7 @@ export default function Home() {
               </h2>
               <p className="mt-4 text-[#5f6368]">
                 Whether you are an individual, professional, solopreneur, or
-                business owner, UpskillinTech helps you move from AI curiosity
+                business owner, MakZeon helps you move from AI curiosity
                 to confident, practical adoption.
               </p>
             </div>
@@ -175,7 +187,7 @@ export default function Home() {
                 "Apply AI to real work and life",
               ].map((step, index) => (
                 <li className="text-center" key={step}>
-                  <span className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#859d30] font-bold text-white">
+                  <span className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#0EA5E9] font-bold text-white">
                     {index + 1}
                   </span>
                   <h3>{step}</h3>
@@ -188,9 +200,9 @@ export default function Home() {
         <section className="premium-surface-section section-py">
           <div className="container">
             <div className="mb-10 max-w-2xl">
-              <span className="section-label">Our services</span>
+              <span className="section-label">What we do</span>
               <h2 className="mt-4 text-[#111111]">
-                Practical support at every stage
+                Five ways we help you succeed with AI
               </h2>
             </div>
             <div className="grid gap-6 md:grid-cols-3">
@@ -225,7 +237,7 @@ export default function Home() {
                 Guidance grounded in real work
               </h2>
               <p className="mt-4 text-[#5f6368]">
-                UpskillinTech combines practical teaching, AI and automation
+                MakZeon combines practical teaching, AI and automation
                 expertise, and business experience to support people without
                 technical backgrounds.
               </p>
@@ -240,7 +252,7 @@ export default function Home() {
                     className="flex items-center gap-3 text-[#111111]"
                     key={item}
                   >
-                    <Check className="text-[#859d30]" size={19} /> {item}
+                    <Check className="text-[#0EA5E9]" size={19} /> {item}
                   </li>
                 ))}
               </ul>
@@ -248,7 +260,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#07100b] py-16 text-white sm:py-20">
+        <section className="bg-[#050D1A] py-16 text-white sm:py-20">
           <div className="container text-center">
             <h2 className="text-white">Ready to Put AI to Work?</h2>
             <p className="mx-auto mt-4 max-w-2xl text-[#e5e7eb]">

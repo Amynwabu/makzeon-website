@@ -6,7 +6,7 @@ export default function MasterclassPromo() {
       <div className="container">
         <div
           style={{
-            background: "linear-gradient(135deg, #859D30 0%, #859D30 100%)",
+            background: "linear-gradient(135deg, #0EA5E9 0%, #0EA5E9 100%)",
             borderRadius: "1.5rem",
             padding: "3rem 2.5rem",
             display: "grid",
@@ -19,12 +19,12 @@ export default function MasterclassPromo() {
         >
           {/* Decorative blobs */}
           <div style={{ position: "absolute", top: "-60px", right: "-60px", width: 280, height: 280, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
-          <div style={{ position: "absolute", bottom: "-40px", left: "-40px", width: 180, height: 180, borderRadius: "50%", background: "rgba(133, 157, 48,0.12)", pointerEvents: "none" }} />
+          <div style={{ position: "absolute", bottom: "-40px", left: "-40px", width: 180, height: 180, borderRadius: "50%", background: "rgba(14, 165, 233,0.12)", pointerEvents: "none" }} />
 
           {/* Left: copy */}
           <div style={{ position: "relative", zIndex: 1 }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(255,255,255,0.15)", borderRadius: "99px", padding: "0.35rem 0.875rem", marginBottom: "1.25rem" }}>
-              <Sparkles size={14} style={{ color: "#859D30" }} />
+              <Sparkles size={14} style={{ color: "#0EA5E9" }} />
               <span style={{ fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: "0.8rem", color: "#ffffff", letterSpacing: "0.04em" }}>July 2025 · Limited Seats</span>
             </div>
             <h2 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: "clamp(1.5rem, 3vw, 2rem)", color: "#ffffff", lineHeight: 1.2, marginBottom: "1rem" }}>
@@ -49,7 +49,7 @@ export default function MasterclassPromo() {
                 href="/masterclass"
                 style={{
                   display: "inline-flex", alignItems: "center", gap: "0.5rem",
-                  background: "#07100B", color: "#859D30", borderRadius: "0.75rem",
+                  background: "#050D1A", color: "#0EA5E9", borderRadius: "0.75rem",
                   padding: "0.9rem 1.75rem", fontFamily: "'Sora', sans-serif",
                   fontWeight: 700, fontSize: "0.95rem", textDecoration: "none",
                   boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
@@ -85,8 +85,8 @@ export default function MasterclassPromo() {
                 <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.85rem", color: "rgba(255,255,255,0.7)", marginTop: "0.25rem" }}>{p.market}</div>
               </div>
             ))}
-            <div style={{ background: "rgba(133, 157, 48,0.15)", border: "1px solid rgba(133, 157, 48,0.35)", borderRadius: "1rem", padding: "1rem 1.5rem", display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <Gift size={18} style={{ color: "#859D30", flexShrink: 0 }} />
+            <div style={{ background: "rgba(14, 165, 233,0.15)", border: "1px solid rgba(14, 165, 233,0.35)", borderRadius: "1rem", padding: "1rem 1.5rem", display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <Gift size={18} style={{ color: "#0EA5E9", flexShrink: 0 }} />
               <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.875rem", color: "#ffffff", lineHeight: 1.5 }}>
                 <strong>Bonus:</strong> Free 1-on-1 AI Transformation Consultation for every participant
               </span>

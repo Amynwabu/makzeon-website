@@ -27,7 +27,7 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
       <div className="flex min-h-screen flex-col bg-[#F7F8FA]">
         <Navbar />
         <main className="container flex flex-1 items-center justify-center pt-[72px]">
-          <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 rounded-lg bg-[#07100B] p-8 text-center shadow-sm">
+          <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 rounded-lg bg-[#050D1A] p-8 text-center shadow-sm">
             <div>
               <h1 className="text-2xl font-semibold tracking-tight">
                 Sign in to continue

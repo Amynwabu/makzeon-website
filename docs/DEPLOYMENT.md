@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines how to deploy UpskillinTech to production on Hostinger using GitHub Actions.
+This document outlines how to deploy MakZeon to production on Hostinger using GitHub Actions.
 
 ## Prerequisites
 
@@ -14,13 +14,13 @@ This document outlines how to deploy UpskillinTech to production on Hostinger us
 
 The deployment workflow requires sensitive credentials to be stored as GitHub Secrets:
 
-1. Go to your GitHub repository: `https://github.com/Amynwabu/upskillintech`
+1. Go to your GitHub repository: `https://github.com/Amynwabu/makzeon-website`
 2. Click on **Settings** → **Secrets and variables** → **Actions**
 3. Create the following secrets:
    - `HOSTINGER_SERVER`: Your Hostinger SFTP server address (e.g., `sftp.hostinger.com`)
    - `HOSTINGER_USERNAME`: Your Hostinger FTP/SFTP username
    - `HOSTINGER_PASSWORD`: Your Hostinger FTP/SFTP password
-   - `VITE_API_URL`: Production API URL (e.g., `https://api.upskillintech.com`)
+   - `VITE_API_URL`: Production API URL (e.g., `https://api.makzeon.com`)
 
 ## Deployment Workflow
 

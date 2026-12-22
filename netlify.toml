@@ -14,6 +14,39 @@
   schedule = "*/10 * * * *"
 
 [[redirects]]
+  from = "/api/pay/stripe"
+  to = "/.netlify/functions/masterclass-stripe-checkout"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pay/paystack"
+  to = "/.netlify/functions/masterclass-paystack-checkout"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pay/verify"
+  to = "/.netlify/functions/masterclass-payment-verify"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/projects"
+  to = "/workshops"
+  status = 301
+
+[[redirects]]
+  from = "/insights"
+  to = "/resources/blog"
+  status = 301
+
+[[redirects]]
+  from = "/payment"
+  to = "/pay"
+  status = 301
+
+[[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"
   status = 200

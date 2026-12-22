@@ -27,7 +27,7 @@
 - Italic text for emphasis on key phrases
 - Clear hierarchy with different font sizes
 
-## Adaptation for UpskillinTech:
+## Adaptation for MakZeon:
 - Replace "Robotics Career" with "AI Journey" or "AI Transformation"
 - Use professional AI training images instead of robotics
 - Maintain green/teal/cyan/yellow gradient brand colors

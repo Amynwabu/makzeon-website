@@ -1,6 +1,6 @@
 # Navigation Menu (Old Structure)
 
-This is the previous navigation menu structure for UpskillinTech, saved as backup before implementing the new structure based on exported pages.
+This is the previous navigation menu structure for MakZeon, saved as backup before implementing the new structure based on exported pages.
 
 ## Main Navigation
 
@@ -26,7 +26,7 @@ This is the previous navigation menu structure for UpskillinTech, saved as backu
 
 ### About
 - Link: /about
-- Description: About UpskillinTech, mission, and team
+- Description: About MakZeon, mission, and team
 
 ### Resources
 - Link: /resources

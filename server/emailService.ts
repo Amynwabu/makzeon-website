@@ -2,9 +2,9 @@ import sgMail from '@sendgrid/mail';
 
 // Initialize SendGrid with API key
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
-const SENDER_EMAIL = process.env.SENDGRID_SENDER_EMAIL || 'noreply@upskillintech.com';
-const SENDER_NAME = 'UpskillinTech';
-const AI_TOOLKIT_URL = 'https://upskillintech.com/resources/ai-guides';
+const SENDER_EMAIL = process.env.SENDGRID_SENDER_EMAIL || 'noreply@makzeon.com';
+const SENDER_NAME = 'MakZeon';
+const AI_TOOLKIT_URL = 'https://makzeon.com/resources/ai-guides';
 
 if (SENDGRID_API_KEY) {
   sgMail.setApiKey(SENDGRID_API_KEY);
@@ -28,8 +28,8 @@ export async function sendWelcomeEmail(email: string): Promise<{ success: boolea
         email: SENDER_EMAIL,
         name: SENDER_NAME,
       },
-      subject: 'Your Free AI Toolkit from UpskillinTech',
-      text: `Welcome to UpskillinTech!
+      subject: 'Your Free AI Toolkit from MakZeon',
+      text: `Welcome to MakZeon!
 
 Thank you for subscribing. Your Free AI Toolkit is ready:
 ${AI_TOOLKIT_URL}
@@ -43,12 +43,12 @@ Here's what you can expect:
 • Special offers for premium courses
 
 Ready to start your AI journey? Visit our platform to explore our courses:
-https://upskillintech.com
+https://makzeon.com
 
 If you have any questions, feel free to reply to this email.
 
 Best regards,
-The UpskillinTech Team
+The MakZeon Team
 
 ---
 You're receiving this email because you subscribed to our newsletter. If you wish to unsubscribe, click here: [unsubscribe link]`,
@@ -58,7 +58,7 @@ You're receiving this email because you subscribed to our newsletter. If you wis
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to UpskillinTech</title>
+  <title>Welcome to MakZeon</title>
 </head>
 <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f5f5f5;">
   <table role="presentation" style="width: 100%; border-collapse: collapse;">
@@ -68,7 +68,7 @@ You're receiving this email because you subscribed to our newsletter. If you wis
           <!-- Header -->
           <tr>
             <td style="padding: 40px 40px 20px; text-align: center; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: 8px 8px 0 0;">
-              <h1 style="margin: 0; color: #10b981; font-size: 32px; font-weight: bold;">UpskillinTech</h1>
+              <h1 style="margin: 0; color: #10b981; font-size: 32px; font-weight: bold;">MakZeon</h1>
               <p style="margin: 10px 0 0; color: #94a3b8; font-size: 16px;">Transform Skills. Power Growth. Live AI.</p>
             </td>
           </tr>
@@ -119,7 +119,7 @@ You're receiving this email because you subscribed to our newsletter. If you wis
             <td style="padding: 30px 40px; background-color: #f8fafc; border-radius: 0 0 8px 8px; text-align: center;">
               <p style="margin: 0 0 10px; color: #64748b; font-size: 14px;">
                 Best regards,<br>
-                <strong>The UpskillinTech Team</strong>
+                <strong>The MakZeon Team</strong>
               </p>
               <p style="margin: 20px 0 0; color: #94a3b8; font-size: 12px;">
                 You're receiving this email because you subscribed to our newsletter.<br>
@@ -211,7 +211,7 @@ export async function sendPreferenceConfirmationEmail(
     ? selectedPreferences.map(p => `<li style="margin-bottom: 8px; color: #10b981;">✓ ${p}</li>`).join('')
     : '<li style="color: #94a3b8;">No categories selected</li>';
 
-  const preferencesUrl = `https://upskillintech.com/newsletter/preferences?token=${preferencesToken}`;
+  const preferencesUrl = `https://makzeon.com/newsletter/preferences?token=${preferencesToken}`;
 
   try {
     const msg = {
@@ -236,7 +236,7 @@ ${preferencesUrl}
 If you didn't make this change, please contact us immediately.
 
 Best regards,
-The UpskillinTech Team
+The MakZeon Team
 
 ---
 You're receiving this email because you updated your newsletter preferences.
@@ -257,7 +257,7 @@ To unsubscribe from all emails, visit: ${preferencesUrl}`,
           <!-- Header -->
           <tr>
             <td style="padding: 40px 40px 20px; text-align: center; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: 8px 8px 0 0;">
-              <h1 style="margin: 0; color: #10b981; font-size: 32px; font-weight: bold;">UpskillinTech</h1>
+              <h1 style="margin: 0; color: #10b981; font-size: 32px; font-weight: bold;">MakZeon</h1>
               <p style="margin: 10px 0 0; color: #94a3b8; font-size: 16px;">Transform Skills. Power Growth. Live AI.</p>
             </td>
           </tr>
@@ -299,7 +299,7 @@ To unsubscribe from all emails, visit: ${preferencesUrl}`,
               <div style="margin-top: 30px; padding: 16px; background-color: #fef3c7; border-radius: 6px; border-left: 4px solid #f59e0b;">
                 <p style="margin: 0; color: #92400e; font-size: 14px; line-height: 1.5;">
                   <strong>Didn't make this change?</strong><br>
-                  If you didn't update your preferences, please contact us immediately at support@upskillintech.com
+                  If you didn't update your preferences, please contact us immediately at support@makzeon.com
                 </p>
               </div>
             </td>
@@ -310,7 +310,7 @@ To unsubscribe from all emails, visit: ${preferencesUrl}`,
             <td style="padding: 30px 40px; background-color: #f8fafc; border-radius: 0 0 8px 8px; text-align: center;">
               <p style="margin: 0 0 10px; color: #64748b; font-size: 14px;">
                 Best regards,<br>
-                <strong>The UpskillinTech Team</strong>
+                <strong>The MakZeon Team</strong>
               </p>
               <p style="margin: 20px 0 0; color: #94a3b8; font-size: 12px;">
                 You're receiving this email because you updated your newsletter preferences.<br>
@@ -349,7 +349,7 @@ export function generateWelcomeEmailHtml(): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to UpskillinTech</title>
+  <title>Welcome to MakZeon</title>
 </head>
 <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f5f5f5;">
   <table role="presentation" style="width: 100%; border-collapse: collapse;">
@@ -359,7 +359,7 @@ export function generateWelcomeEmailHtml(): string {
           <!-- Header -->
           <tr>
             <td style="padding: 40px 40px 20px; text-align: center; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 12px 12px 0 0;">
-              <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700;">Welcome to UpskillinTech! 🚀</h1>
+              <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700;">Welcome to MakZeon! 🚀</h1>
             </td>
           </tr>
           <!-- Content -->
@@ -378,7 +378,7 @@ export function generateWelcomeEmailHtml(): string {
                 <li>Special offers for premium courses</li>
               </ul>
               <div style="text-align: center; margin: 30px 0;">
-                <a href="https://upskillintech.com" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
+                <a href="https://makzeon.com" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
                   Start Learning Now
                 </a>
               </div>
@@ -391,7 +391,7 @@ export function generateWelcomeEmailHtml(): string {
           <tr>
             <td style="padding: 20px 40px 30px; text-align: center; border-top: 1px solid #e5e7eb;">
               <p style="margin: 0; color: #9ca3af; font-size: 12px;">
-                © 2024 UpskillinTech. All rights reserved.
+                © 2024 MakZeon. All rights reserved.
               </p>
               <p style="margin: 10px 0 0; color: #9ca3af; font-size: 12px;">
                 <a href="#" style="color: #10b981; text-decoration: none;">Manage Preferences</a> · 
@@ -465,13 +465,13 @@ export function generatePreferenceConfirmationHtml(preferences: NewsletterPrefer
               </table>
               
               <div style="text-align: center; margin: 30px 0;">
-                <a href="https://upskillintech.com/newsletter/preferences?token=PREVIEW_TOKEN" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
+                <a href="https://makzeon.com/newsletter/preferences?token=PREVIEW_TOKEN" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
                   Manage Preferences
                 </a>
               </div>
               
               <p style="margin: 30px 0 0; color: #6b7280; font-size: 14px; line-height: 1.6; padding: 16px; background-color: #fef3c7; border-radius: 8px;">
-                <strong>Didn't make this change?</strong> If you didn't update your preferences, please contact us immediately at support@upskillintech.com
+                <strong>Didn't make this change?</strong> If you didn't update your preferences, please contact us immediately at support@makzeon.com
               </p>
             </td>
           </tr>
@@ -479,7 +479,7 @@ export function generatePreferenceConfirmationHtml(preferences: NewsletterPrefer
           <tr>
             <td style="padding: 20px 40px 30px; text-align: center; border-top: 1px solid #e5e7eb;">
               <p style="margin: 0; color: #9ca3af; font-size: 12px;">
-                © 2024 UpskillinTech. All rights reserved.
+                © 2024 MakZeon. All rights reserved.
               </p>
             </td>
           </tr>
@@ -496,7 +496,7 @@ export function generatePreferenceConfirmationHtml(preferences: NewsletterPrefer
  * Generate password reset email HTML template for preview
  */
 export function generatePasswordResetEmailHtml(resetLink?: string): string {
-  const link = resetLink || "https://upskillintech.com/reset-password?token=PREVIEW_TOKEN";
+  const link = resetLink || "https://makzeon.com/reset-password?token=PREVIEW_TOKEN";
   
   return `
 <!DOCTYPE html>
@@ -524,7 +524,7 @@ export function generatePasswordResetEmailHtml(resetLink?: string): string {
           <tr>
             <td style="padding: 40px;">
               <p style="margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
-                We received a request to reset your password for your UpskillinTech account. If you made this request, click the button below to create a new password.
+                We received a request to reset your password for your MakZeon account. If you made this request, click the button below to create a new password.
               </p>
               
               <div style="text-align: center; margin: 30px 0;">
@@ -556,7 +556,7 @@ export function generatePasswordResetEmailHtml(resetLink?: string): string {
           <tr>
             <td style="padding: 20px 40px 30px; text-align: center; border-top: 1px solid #e5e7eb;">
               <p style="margin: 0; color: #9ca3af; font-size: 12px;">
-                © 2024 UpskillinTech. All rights reserved.
+                © 2024 MakZeon. All rights reserved.
               </p>
               <p style="margin: 10px 0 0; color: #9ca3af; font-size: 12px;">
                 This is an automated message. Please do not reply to this email.
@@ -583,7 +583,7 @@ export async function sendPasswordResetEmail(
     return { success: false, error: 'Email service not configured' };
   }
 
-  const resetLink = `https://upskillintech.com/reset-password?token=${resetToken}`;
+  const resetLink = `https://makzeon.com/reset-password?token=${resetToken}`;
   const html = generatePasswordResetEmailHtml(resetLink);
 
   try {
@@ -593,10 +593,10 @@ export async function sendPasswordResetEmail(
         email: SENDER_EMAIL,
         name: SENDER_NAME,
       },
-      subject: 'Reset Your UpskillinTech Password',
+      subject: 'Reset Your MakZeon Password',
       text: `Password Reset Request
 
-We received a request to reset your password for your UpskillinTech account.
+We received a request to reset your password for your MakZeon account.
 
 Click the link below to create a new password:
 ${resetLink}
@@ -606,7 +606,7 @@ This link will expire in 1 hour for security reasons.
 If you didn't request a password reset, you can safely ignore this email. Your password will remain unchanged.
 
 ---
-© 2024 UpskillinTech. All rights reserved.
+© 2024 MakZeon. All rights reserved.
 This is an automated message. Please do not reply to this email.`,
       html,
     };
@@ -651,11 +651,11 @@ export function generateICSCalendarInvite(event: EventDetails): string {
     return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
   };
   
-  const uid = event.registrationId || `event-${Date.now()}@upskillintech.com`;
+  const uid = event.registrationId || `event-${Date.now()}@makzeon.com`;
   
   return `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//UpskillinTech//Event Registration//EN
+PRODID:-//MakZeon//Event Registration//EN
 CALSCALE:GREGORIAN
 METHOD:REQUEST
 BEGIN:VEVENT
@@ -666,7 +666,7 @@ DTEND:${formatICSDate(endDate)}
 SUMMARY:${event.title}
 DESCRIPTION:${event.description.replace(/\n/g, '\\n')}
 LOCATION:${event.location}
-ORGANIZER;CN=${event.hostName}:mailto:${event.hostEmail || 'events@upskillintech.com'}
+ORGANIZER;CN=${event.hostName}:mailto:${event.hostEmail || 'events@makzeon.com'}
 STATUS:CONFIRMED
 SEQUENCE:0
 BEGIN:VALARM
@@ -689,7 +689,7 @@ export function generateEventRegistrationEmailHtml(event?: EventDetails): string
     duration: 120,
     location: "Online via Zoom",
     hostName: "Dr. Sarah Chen",
-    hostEmail: "sarah@upskillintech.com",
+    hostEmail: "sarah@makzeon.com",
     eventType: "workshop",
     registrationId: "REG-PREVIEW-001",
   };
@@ -825,7 +825,7 @@ export function generateEventRegistrationEmailHtml(event?: EventDetails): string
               <p style="margin: 0 0 16px; color: #64748b; font-size: 14px;">
                 📎 A calendar invite (.ics file) is attached to this email
               </p>
-              <a href="https://upskillintech.com/events" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px;">
+              <a href="https://makzeon.com/events" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px;">
                 View All Events
               </a>
             </td>
@@ -855,10 +855,10 @@ export function generateEventRegistrationEmailHtml(event?: EventDetails): string
           <tr>
             <td style="padding: 20px 40px 30px; text-align: center; border-top: 1px solid #e5e7eb;">
               <p style="margin: 0; color: #9ca3af; font-size: 12px;">
-                © 2024 UpskillinTech. All rights reserved.
+                © 2024 MakZeon. All rights reserved.
               </p>
               <p style="margin: 10px 0 0; color: #9ca3af; font-size: 12px;">
-                Need to cancel? <a href="https://upskillintech.com/events/cancel" style="color: #8b5cf6;">Manage your registration</a>
+                Need to cancel? <a href="https://makzeon.com/events/cancel" style="color: #8b5cf6;">Manage your registration</a>
               </p>
             </td>
           </tr>
@@ -920,7 +920,7 @@ Registration ID: ${event.registrationId || 'N/A'}
 A calendar invite is attached to this email.
 
 ---
-© 2024 UpskillinTech. All rights reserved.`,
+© 2024 MakZeon. All rights reserved.`,
       html,
       attachments: [
         {
@@ -994,10 +994,10 @@ If you have any questions before the webinar, feel free to reply to this email.
 
 Best regards,
 Dr. Amaka Adiuku
-UpskillinTech
+MakZeon
 
 ---
-© 2026 UpskillinTech. All rights reserved.`,
+© 2026 MakZeon. All rights reserved.`,
       html: `
 <!DOCTYPE html>
 <html>
@@ -1076,7 +1076,7 @@ UpskillinTech
               <p style="margin: 24px 0 0; color: #e2e8f0; font-size: 16px;">
                 Best regards,<br>
                 <strong style="color: #10b981;">Dr. Amaka Adiuku</strong><br>
-                <span style="color: #94a3b8;">UpskillinTech</span>
+                <span style="color: #94a3b8;">MakZeon</span>
               </p>
             </td>
           </tr>
@@ -1085,7 +1085,7 @@ UpskillinTech
           <tr>
             <td style="padding: 32px; text-align: center; background-color: #0f172a; border-top: 1px solid #334155;">
               <p style="margin: 0; color: #64748b; font-size: 13px;">
-                © 2026 UpskillinTech. All rights reserved.
+                © 2026 MakZeon. All rights reserved.
               </p>
             </td>
           </tr>
@@ -1161,10 +1161,10 @@ Registration Details:
   })}
 
 View all registrations in your admin dashboard:
-https://upskillintech.com/admin/webinar-registrations
+https://makzeon.com/admin/webinar-registrations
 
 ---
-© 2026 UpskillinTech. All rights reserved.`,
+© 2026 MakZeon. All rights reserved.`,
       html: `
 <!DOCTYPE html>
 <html>
@@ -1260,7 +1260,7 @@ https://upskillintech.com/admin/webinar-registrations
               </table>
               
               <div style="text-align: center; margin: 32px 0;">
-                <a href="https://upskillintech.com/admin/webinar-registrations" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%); color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: 600; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
+                <a href="https://makzeon.com/admin/webinar-registrations" style="display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%); color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: 600; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
                   View All Registrations
                 </a>
               </div>
@@ -1271,7 +1271,7 @@ https://upskillintech.com/admin/webinar-registrations
           <tr>
             <td style="padding: 24px; text-align: center; background-color: #f8fafc; border-top: 1px solid #e2e8f0;">
               <p style="margin: 0; color: #64748b; font-size: 13px;">
-                © 2026 UpskillinTech. All rights reserved.
+                © 2026 MakZeon. All rights reserved.
               </p>
             </td>
           </tr>

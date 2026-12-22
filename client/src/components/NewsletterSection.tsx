@@ -1,5 +1,5 @@
 /**
- * NewsletterSection — UpskillinTech v3
+ * NewsletterSection — MakZeon v3
  * Green → golden green → yellow gradient, dark text, larger form inputs
  */
 import { useState } from "react";
@@ -34,7 +34,7 @@ export default function NewsletterSection() {
   };
 
   return (
-    <section id="lead-magnet" className="section-py" style={{ background: "linear-gradient(135deg, #859D30 0%, #859D30 50%, #859D30 100%)" }}>
+    <section id="lead-magnet" className="section-py" style={{ background: "linear-gradient(135deg, #0EA5E9 0%, #0EA5E9 50%, #0EA5E9 100%)" }}>
       <div className="container">
         <div className="max-w-3xl mx-auto">
           {/* Header */}

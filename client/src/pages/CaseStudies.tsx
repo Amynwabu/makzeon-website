@@ -1,7 +1,7 @@
 /**
- * Case Studies Page — UpskillinTech
+ * Case Studies Page — MakZeon
  * URL: /resources/case-studies
- * Design: Green (#859D30) + Golden Green (#859D30) + Yellow (#859D30)
+ * Design: Green (#0EA5E9) + Golden Green (#0EA5E9) + Yellow (#0EA5E9)
  */
 import { useState } from "react";
 import { Link } from "wouter";
@@ -21,7 +21,7 @@ const CASE_STUDIES = [
     id: 1,
     category: "professional",
     categoryLabel: "Professional",
-    icon: <Briefcase size={20} style={{ color: "#859D30" }} />,
+    icon: <Briefcase size={20} style={{ color: "#0EA5E9" }} />,
     name: "Sarah O.",
     role: "Senior Project Manager",
     industry: "Financial Services",
@@ -37,13 +37,13 @@ const CASE_STUDIES = [
     ],
     quote: "I used to feel like I was always behind. Now I'm always ahead. AI didn't replace my thinking — it gave me time to actually think.",
     timeToResult: "6 weeks",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
   {
     id: 2,
     category: "professional",
     categoryLabel: "Professional",
-    icon: <Briefcase size={20} style={{ color: "#859D30" }} />,
+    icon: <Briefcase size={20} style={{ color: "#0EA5E9" }} />,
     name: "James A.",
     role: "Independent Consultant",
     industry: "Management Consulting",
@@ -59,13 +59,13 @@ const CASE_STUDIES = [
     ],
     quote: "I thought AI was for tech companies. Now I can't imagine running my consulting practice without it. It's like having a brilliant junior analyst available 24/7.",
     timeToResult: "8 weeks",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
   {
     id: 3,
     category: "professional",
     categoryLabel: "Professional",
-    icon: <Briefcase size={20} style={{ color: "#859D30" }} />,
+    icon: <Briefcase size={20} style={{ color: "#0EA5E9" }} />,
     name: "Dr. Priya M.",
     role: "University Lecturer",
     industry: "Higher Education",
@@ -81,42 +81,42 @@ const CASE_STUDIES = [
     ],
     quote: "My students get better feedback faster, and I have time to actually research again. AI gave me back my academic identity.",
     timeToResult: "4 weeks",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
   {
     id: 4,
     category: "organisation",
     categoryLabel: "Organisation",
-    icon: <Users size={20} style={{ color: "#859D30" }} />,
+    icon: <Users size={20} style={{ color: "#0EA5E9" }} />,
     name: "TechBridge Solutions",
     role: "50-person IT Services Company",
     industry: "Technology",
     location: "Nairobi, Kenya",
     headline: "How a 50-Person Tech Company Built an AI-First Culture in 90 Days",
     challenge: "TechBridge's leadership recognised that AI was transforming their industry but had no structured approach to adoption. Teams were experimenting individually with inconsistent results, and there was no shared framework or governance.",
-    solution: "UpskillinTech delivered a company-wide AI integration programme over 12 weeks. This included AI literacy training for all staff, workflow design workshops for each department, and an AI governance framework for leadership.",
+    solution: "MakZeon delivered a company-wide AI integration programme over 12 weeks. This included AI literacy training for all staff, workflow design workshops for each department, and an AI governance framework for leadership.",
     results: [
       "85% of staff using AI tools consistently within 90 days",
       "Customer proposal turnaround reduced from 5 days to 1 day",
       "Internal reporting time reduced by 40% across departments",
       "Launched 2 new AI-enhanced service offerings within 6 months",
     ],
-    quote: "We went from scattered AI experiments to a coherent AI strategy. UpskillinTech didn't just train our team — they helped us think differently about how we work.",
+    quote: "We went from scattered AI experiments to a coherent AI strategy. MakZeon didn't just train our team — they helped us think differently about how we work.",
     timeToResult: "90 days",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
   {
     id: 5,
     category: "organisation",
     categoryLabel: "Organisation",
-    icon: <Users size={20} style={{ color: "#859D30" }} />,
+    icon: <Users size={20} style={{ color: "#0EA5E9" }} />,
     name: "Meridian HR Group",
     role: "HR Consultancy",
     industry: "Human Resources",
     location: "Manchester, UK",
     headline: "How an HR Firm Used AI to Reduce Hiring Time by Half",
     challenge: "Meridian's recruiters were spending 70% of their time on CV screening, interview scheduling, and writing job descriptions — leaving little time for relationship-building and strategic advisory work.",
-    solution: "UpskillinTech worked with Meridian to design AI-powered recruitment workflows. This included AI-assisted CV screening prompts, automated interview question generation, and AI-drafted job descriptions that reduced writing time from 2 hours to 20 minutes.",
+    solution: "MakZeon worked with Meridian to design AI-powered recruitment workflows. This included AI-assisted CV screening prompts, automated interview question generation, and AI-drafted job descriptions that reduced writing time from 2 hours to 20 minutes.",
     results: [
       "Time-to-hire reduced from 28 days to 14 days on average",
       "CV screening time reduced by 65%",
@@ -125,13 +125,13 @@ const CASE_STUDIES = [
     ],
     quote: "Our consultants now spend their time on what actually matters — understanding clients and candidates. The AI handles the paperwork.",
     timeToResult: "6 weeks",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
   {
     id: 6,
     category: "ministry",
     categoryLabel: "Ministry & Education",
-    icon: <Star size={20} style={{ color: "#859D30" }} />,
+    icon: <Star size={20} style={{ color: "#0EA5E9" }} />,
     name: "Pastor David K.",
     role: "Senior Pastor",
     industry: "Faith Community",
@@ -147,20 +147,20 @@ const CASE_STUDIES = [
     ],
     quote: "I was sceptical at first — I thought AI would make my sermons feel less personal. The opposite happened. I have more time to pray, study, and listen to my congregation.",
     timeToResult: "3 weeks",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
   {
     id: 7,
     category: "ministry",
     categoryLabel: "Ministry & Education",
-    icon: <Star size={20} style={{ color: "#859D30" }} />,
+    icon: <Star size={20} style={{ color: "#0EA5E9" }} />,
     name: "Bright Futures Academy",
     role: "Independent School",
     industry: "K-12 Education",
     location: "Accra, Ghana",
     headline: "How a School Used AI to Improve Student Outcomes and Teacher Wellbeing",
     challenge: "Teachers at Bright Futures were overwhelmed with lesson planning, marking, and parent communications. Teacher burnout was rising, and the school needed a sustainable solution that didn't require hiring more staff.",
-    solution: "UpskillinTech delivered an AI integration workshop for all teaching staff. Teachers learned to use AI for lesson plan generation, differentiated learning materials, parent communication templates, and formative assessment design.",
+    solution: "MakZeon delivered an AI integration workshop for all teaching staff. Teachers learned to use AI for lesson plan generation, differentiated learning materials, parent communication templates, and formative assessment design.",
     results: [
       "Lesson planning time reduced by 50% across all departments",
       "Teacher-reported stress levels decreased significantly",
@@ -169,7 +169,7 @@ const CASE_STUDIES = [
     ],
     quote: "Our teachers are energised again. They're spending time teaching and connecting with students — not drowning in paperwork. AI changed the culture of our school.",
     timeToResult: "4 weeks",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
 ];
 
@@ -191,10 +191,10 @@ export default function CaseStudies() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative overflow-hidden pt-16" style={{ background: "linear-gradient(135deg, #07100B 0%, #07100B 40%, #07100B 100%)" }}>
+      <section className="relative overflow-hidden pt-16" style={{ background: "linear-gradient(135deg, #050D1A 0%, #050D1A 40%, #050D1A 100%)" }}>
         <div className="container relative z-10 py-20">
           <div className="max-w-2xl">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4" style={{ background: "rgba(133, 157, 48,0.10)", color: "#F3F4F6", border: "1px solid rgba(255,255,255,0.35)" }}>Case Studies</span>
+            <span className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4" style={{ background: "rgba(14, 165, 233,0.10)", color: "#F3F4F6", border: "1px solid rgba(255,255,255,0.35)" }}>Case Studies</span>
             <h1 className="text-4xl lg:text-5xl font-bold leading-tight mb-5" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>
               Real People. Real Results. Real AI Integration.
             </h1>
@@ -204,7 +204,7 @@ export default function CaseStudies() {
           </div>
         </div>
         {/* Metrics bar */}
-        <div style={{ background: "linear-gradient(90deg, #859D30 0%, #859D30 100%)" }}>
+        <div style={{ background: "linear-gradient(90deg, #0EA5E9 0%, #0EA5E9 100%)" }}>
           <div className="container py-4">
             <div className="flex flex-wrap gap-8 justify-center text-center">
               {METRICS.map(m => (
@@ -219,7 +219,7 @@ export default function CaseStudies() {
       </section>
 
       {/* Filter + Case Studies */}
-      <section className="section-py" style={{ background: "#07100B" }}>
+      <section className="section-py" style={{ background: "#050D1A" }}>
         <div className="container">
           {/* Filter */}
           <div className="flex flex-wrap gap-2 mb-12 justify-center">
@@ -229,7 +229,7 @@ export default function CaseStudies() {
                 onClick={() => setActiveCategory(cat.id)}
                 className="text-sm font-semibold px-5 py-2 rounded-full transition-all"
                 style={{
-                  background: activeCategory === cat.id ? "#859D30" : "#fff",
+                  background: activeCategory === cat.id ? "#0EA5E9" : "#fff",
                   color: activeCategory === cat.id ? "#fff" : "#4B5563",
                   border: activeCategory === cat.id ? "none" : "1px solid #1F2937",
                   fontFamily: "'Sora', sans-serif",
@@ -242,7 +242,7 @@ export default function CaseStudies() {
 
           <div className="space-y-8">
             {filtered.map((cs) => (
-              <div key={cs.id} className="rounded-2xl overflow-hidden bg-[#07100B]" style={{ border: "1px solid #1F2937", boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}>
+              <div key={cs.id} className="rounded-2xl overflow-hidden bg-[#050D1A]" style={{ border: "1px solid #1F2937", boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}>
                 <div className="h-1.5" style={{ background: cs.color }} />
                 <div className="p-8">
                   <div className="flex flex-col lg:flex-row lg:items-start gap-6">
@@ -336,7 +336,7 @@ export default function CaseStudies() {
             Join the professionals and organisations already transforming how they work with AI. The AI-Enabled Professional Program gives you the skills, frameworks, and support to get real results.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/#programs" className="inline-flex items-center gap-2 font-semibold px-7 py-3 rounded-lg" style={{ background: "#859D30", color: "#F3F4F6", fontFamily: "'Sora', sans-serif" }}>
+            <Link href="/#programs" className="inline-flex items-center gap-2 font-semibold px-7 py-3 rounded-lg" style={{ background: "#0EA5E9", color: "#F3F4F6", fontFamily: "'Sora', sans-serif" }}>
               <ArrowRight size={18} /> Join the Program
             </Link>
             <Link href="/resources" className="inline-flex items-center gap-2 font-semibold px-7 py-3 rounded-lg border-2" style={{ borderColor: "rgba(255,255,255,0.30)", color: "#fff", fontFamily: "'Sora', sans-serif" }}>

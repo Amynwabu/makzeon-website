@@ -38,7 +38,7 @@ app.use(
 );
 
 app.get("/api/health", (_req, res) => {
-  res.status(200).json({ ok: true, service: "upskillintech-netlify-api" });
+  res.status(200).json({ ok: true, service: "makzeon-netlify-api" });
 });
 
 export const handler = serverless(app);

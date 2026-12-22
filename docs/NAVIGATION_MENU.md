@@ -1,4 +1,4 @@
-# UpskillinTech Navigation Menu
+# MakZeon Navigation Menu
 
 **Status:** ACTIVE - New Structure
 
@@ -128,7 +128,7 @@ Home  |  Programs  |  Enterprise  |  Community  |  About  |  Resources ▼  |  [
 - AI Workflow Library → `/resources/workflows`
 
 #### Column 4: About
-- About UpskillinTech → `/about`
+- About MakZeon → `/about`
 - Our Approach → `/#solution` or `/about#approach`
 - Contact Us → `/contact`
 - Careers → `/#careers` or `/about#careers`

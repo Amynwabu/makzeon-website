@@ -106,7 +106,7 @@ describe("webinar timing and calendar", () => {
     const event = { ...AI_EMPLOYEE_WEBINAR_PLACEHOLDER, ...webinar() };
     const ics = generateWebinarIcs(event);
     expect(ics).toContain("DTSTART:20260910T170000Z");
-    expect(ics).toContain(`UID:webinar-${event.slug}@upskillintech.com`);
+    expect(ics).toContain(`UID:webinar-${event.slug}@makzeon.com`);
     expect(ics).toContain("BEGIN:VALARM");
   });
 });

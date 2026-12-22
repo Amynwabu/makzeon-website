@@ -1,6 +1,6 @@
 /**
  * Forms Router — handles all form submissions and sends email notifications
- * to info@upskillintech.com via the notifyOwner helper.
+ * to info@makzeon.com via the notifyOwner helper.
  */
 import { z } from "zod";
 import { publicProcedure, router } from "../_core/trpc";
@@ -22,7 +22,7 @@ export const formsRouter = router({
 
       await notifyOwner({
         title: `📧 New Newsletter Subscriber — ${input.email}`,
-        content: `A new subscriber has joined the UpskillinTech newsletter.\n\nName: ${name}\nEmail: ${input.email}${role}\n\nPlease add them to the mailing list at info@upskillintech.com.`,
+        content: `A new subscriber has joined the MakZeon newsletter.\n\nName: ${name}\nEmail: ${input.email}${role}\n\nPlease add them to the mailing list at info@makzeon.com.`,
       });
 
       return { success: true };
@@ -43,7 +43,7 @@ export const formsRouter = router({
     )
     .mutation(async ({ input }) => {
       const lines = [
-        `New contact form submission from the UpskillinTech website.`,
+        `New contact form submission from the MakZeon website.`,
         ``,
         `Name: ${input.name}`,
         `Email: ${input.email}`,
@@ -80,7 +80,7 @@ export const formsRouter = router({
 
       await notifyOwner({
         title: `📥 Free Guide Download — ${input.email}`,
-        content: `Someone downloaded the "${guide}" from the UpskillinTech website.\n\nName: ${input.name || "Not provided"}\nEmail: ${input.email}\nGuide: ${guide}\n\nPlease send the guide to: ${input.email}`,
+        content: `Someone downloaded the "${guide}" from the MakZeon website.\n\nName: ${input.name || "Not provided"}\nEmail: ${input.email}\nGuide: ${guide}\n\nPlease send the guide to: ${input.email}`,
       });
 
       return { success: true };
@@ -102,7 +102,7 @@ export const formsRouter = router({
     )
     .mutation(async ({ input }) => {
       const lines = [
-        `New enterprise consultation request from the UpskillinTech website.`,
+        `New enterprise consultation request from the MakZeon website.`,
         ``,
         `Name: ${input.name}`,
         `Email: ${input.email}`,
@@ -138,7 +138,7 @@ export const formsRouter = router({
     .mutation(async ({ input }) => {
       await notifyOwner({
         title: `🎓 Program Enrollment Interest — ${input.name} → ${input.program}`,
-        content: `New program enrollment interest from the UpskillinTech website.\n\nName: ${input.name}\nEmail: ${input.email}\nProgram: ${input.program}\n${input.phone ? `Phone: ${input.phone}\n` : ""}${input.message ? `\nMessage:\n${input.message}` : ""}\n\nPlease follow up with: ${input.email}`,
+        content: `New program enrollment interest from the MakZeon website.\n\nName: ${input.name}\nEmail: ${input.email}\nProgram: ${input.program}\n${input.phone ? `Phone: ${input.phone}\n` : ""}${input.message ? `\nMessage:\n${input.message}` : ""}\n\nPlease follow up with: ${input.email}`,
       });
 
       return { success: true };
@@ -157,7 +157,7 @@ export const formsRouter = router({
     .mutation(async ({ input }) => {
       await notifyOwner({
         title: `🌍 New Community Join Request — ${input.email}`,
-        content: `Someone wants to join the UpskillinTech community.\n\nName: ${input.name || "Not provided"}\nEmail: ${input.email}\n${input.role ? `Role: ${input.role}\n` : ""}${input.industry ? `Industry: ${input.industry}\n` : ""}\n\nPlease add them to the community at info@upskillintech.com.`,
+        content: `Someone wants to join the MakZeon community.\n\nName: ${input.name || "Not provided"}\nEmail: ${input.email}\n${input.role ? `Role: ${input.role}\n` : ""}${input.industry ? `Industry: ${input.industry}\n` : ""}\n\nPlease add them to the community at info@makzeon.com.`,
       });
 
       return { success: true };

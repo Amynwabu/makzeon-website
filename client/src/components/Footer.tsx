@@ -1,12 +1,13 @@
-import { Instagram, Linkedin, Music2, Youtube } from "lucide-react";
+import { Linkedin } from "lucide-react";
 import Logo from "@/components/Logo";
 
 const groups = [
   {
     title: "Learn",
     links: [
-      ["AI Training", "/programs"],
-      ["AI for Business", "/enterprise"],
+      ["Training Programmes", "/training"],
+      ["Workshops", "/workshops"],
+      ["Book a Masterclass", "/pay"],
       ["Webinars", "/resources/webinars"],
     ],
   },
@@ -22,6 +23,7 @@ const groups = [
     title: "Company",
     links: [
       ["About", "/about"],
+      ["What We Do", "/services"],
       ["Consultancy", "/consult"],
       ["Contact", "/contact"],
     ],
@@ -29,22 +31,19 @@ const groups = [
 ];
 
 const socials = [
-  [Linkedin, "LinkedIn", "https://www.linkedin.com/company/upskillintech"],
-  [Music2, "TikTok", "https://www.tiktok.com/@upskillintech"],
-  [Youtube, "YouTube", "https://www.youtube.com/@upskillintech"],
-  [Instagram, "Instagram", "https://www.instagram.com/upskillintech"],
+  [Linkedin, "LinkedIn", "https://www.linkedin.com/company/makzeon/"],
 ] as const;
 
 export default function Footer() {
   return (
-    <footer className="bg-[#07100b] text-white">
+    <footer className="bg-[#050D1A] text-white">
       <div className="container py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Logo variant="dark-background" size="lg" />
             <p className="mt-5 max-w-md text-[#d7ddd9]">
-              Practical AI learning and consultancy for individuals,
-              professionals, solopreneurs, and business owners.
+              Intelligence. Innovation. Impact. Helping individuals and small
+              businesses learn, adopt and build with AI.
             </p>
             <div className="mt-6 flex gap-3">
               {socials.map(([Icon, label, href]) => (
@@ -54,7 +53,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:border-[#859d30] hover:bg-[#859d30]"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:border-[#0EA5E9] hover:bg-[#0EA5E9]"
                 >
                   <Icon size={18} />
                 </a>
@@ -68,7 +67,7 @@ export default function Footer() {
                 {group.links.map(([label, href]) => (
                   <li key={label}>
                     <a
-                      className="text-[#d7ddd9] hover:text-[#859d30]"
+                      className="text-[#d7ddd9] hover:text-[#0EA5E9]"
                       href={href}
                     >
                       {label}
@@ -81,7 +80,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-[#d7ddd9] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} UpskillinTech. All rights reserved.
+            © {new Date().getFullYear()} MakZeon. All rights reserved.
           </p>
           <div className="flex gap-5">
             <a href="/privacy">Privacy</a>

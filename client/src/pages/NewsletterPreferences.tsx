@@ -164,7 +164,7 @@ export default function NewsletterPreferences() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
       {/* Header */}
-      <div className="bg-[#07100B] border-b">
+      <div className="bg-[#050D1A] border-b">
         <div className="container py-4">
           <Link href="/" className="inline-flex items-center gap-2 text-gray-600 hover:text-[#F3F4F6] transition-colors">
             <ArrowLeft className="h-4 w-4" />
@@ -181,7 +181,7 @@ export default function NewsletterPreferences() {
           </div>
           <h1 className="text-3xl font-bold text-[#F3F4F6] mb-3">Newsletter Preferences</h1>
           <p className="text-gray-600 max-w-md mx-auto">
-            Customize your email experience. Choose the content categories you'd like to receive from UpskillinTech.
+            Customize your email experience. Choose the content categories you'd like to receive from MakZeon.
           </p>
         </div>
 

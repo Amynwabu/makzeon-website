@@ -43,11 +43,11 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Buf
       doc.rect(40, 40, pageWidth - 80, pageHeight - 80).stroke();
       doc.restore();
 
-      // Header - UpskillinTech
+      // Header - MakZeon
       doc.fontSize(32)
         .fillColor("#10b981")
         .font("Helvetica-Bold")
-        .text("UpskillinTech", 0, 80, {
+        .text("MakZeon", 0, 80, {
           align: "center",
           width: pageWidth,
         });
@@ -175,7 +175,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Buf
       doc.fontSize(8)
         .fillColor("#d1d5db")
         .font("Helvetica")
-        .text("Verify this certificate at upskillintech.com/verify", 0, pageHeight - 40, {
+        .text("Verify this certificate at makzeon.com/verify", 0, pageHeight - 40, {
           align: "center",
           width: pageWidth,
         });

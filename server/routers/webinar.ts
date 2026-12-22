@@ -140,7 +140,7 @@ export const webinarRouter = router({
         ics: webinar.eventStartAt && webinar.eventEndAt
           ? generateWebinarIcs(webinar)
           : null,
-        filename: `upskillintech-${webinar.slug}.ics`,
+        filename: `makzeon-${webinar.slug}.ics`,
       };
     }),
 
@@ -232,7 +232,7 @@ export const webinarRouter = router({
       ].map(csvCell).join(","));
       const date = new Date().toISOString().slice(0, 10);
       return {
-        filename: `upskillintech-ai-employee-webinar-registrations-${date}.csv`,
+        filename: `makzeon-ai-employee-webinar-registrations-${date}.csv`,
         csv: [headers.map(csvCell).join(","), ...lines].join("\r\n"),
       };
     }),

@@ -18,7 +18,7 @@ export default function WebinarRegistered({ params }: { params?: { slug?: string
   );
   const [copied, setCopied] = useState(false);
   const canonical = `${window.location.origin}/webinars/${slug}`;
-  const share = "I’ve registered for the free UpskillinTech webinar: Build Your First AI Employee That Works 24/7—Without Coding. Join me and learn practical AI automation without traditional coding.";
+  const share = "I’ve registered for the free MakZeon webinar: Build Your First AI Employee That Works 24/7—Without Coding. Join me and learn practical AI automation without traditional coding.";
 
   if (isLoading) return <div className="webinar-utility-state">Loading your registration…</div>;
   return (
@@ -52,7 +52,7 @@ export default function WebinarRegistered({ params }: { params?: { slug?: string
               <button onClick={async () => { await navigator.clipboard.writeText(canonical); setCopied(true); }}><Copy size={18} /> {copied ? "Copied" : "Copy link"}</button>
             </div>
           </div>
-          <Link href="/" className="webinar-back-link">Back to UpskillinTech</Link>
+          <Link href="/" className="webinar-back-link">Back to MakZeon</Link>
         </div>
       </main>
       <Footer />

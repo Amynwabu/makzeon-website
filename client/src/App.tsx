@@ -5,6 +5,12 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import MzLayout from "./components/makzeon/MzLayout";
+import MzServices from "./pages/makzeon/Services";
+import MzTraining from "./pages/makzeon/Training";
+import MzWorkshops from "./pages/makzeon/Workshops";
+import MzPay from "./pages/makzeon/Pay";
+import MzPaySuccess from "./pages/makzeon/PaySuccess";
 import Resources from "./pages/Resources";
 import Blog from "./pages/Blog";
 import AIGuides from "./pages/AIGuides";
@@ -58,6 +64,11 @@ function Router() {
       {/* Core */}
       <Route path={"/"} component={Home} />
       <Route path={"/about"} component={About} />
+      <Route path={"/services"}>{() => <MzLayout><MzServices /></MzLayout>}</Route>
+      <Route path={"/training"}>{() => <MzLayout><MzTraining /></MzLayout>}</Route>
+      <Route path={"/workshops"}>{() => <MzLayout><MzWorkshops /></MzLayout>}</Route>
+      <Route path={"/pay"}>{() => <MzLayout><MzPay /></MzLayout>}</Route>
+      <Route path={"/pay/success"}>{() => <MzLayout><MzPaySuccess /></MzLayout>}</Route>
       <Route path={"/contact"} component={Contact} />
 
       {/* Resources & Content */}

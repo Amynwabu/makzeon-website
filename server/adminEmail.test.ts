@@ -8,7 +8,7 @@ describe('Admin Email Panel - Template Generation', () => {
     expect(html).toBeDefined();
     expect(typeof html).toBe('string');
     expect(html.length).toBeGreaterThan(0);
-    expect(html).toContain('Welcome to UpskillinTech');
+    expect(html).toContain('Welcome to MakZeon');
     expect(html).toContain('Start Learning Now');
     expect(html).toContain('1,000+ learners');
   });
@@ -88,7 +88,7 @@ describe('Admin Email Panel - Template Generation', () => {
     const html = generatePreferenceConfirmationHtml(preferences);
     
     expect(html).toContain("Didn't make this change?");
-    expect(html).toContain('support@upskillintech.com');
+    expect(html).toContain('support@makzeon.com');
   });
 });
 

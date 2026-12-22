@@ -84,7 +84,7 @@ You can trigger sync when the source repo updates:
 
 1. In the source repository, go to Settings → Webhooks
 2. Add webhook:
-   - Payload URL: `https://api.github.com/repos/Amynwabu/upskillintech/dispatches`
+   - Payload URL: `https://api.github.com/repos/Amynwabu/makzeon-website/dispatches`
    - Content type: `application/json`
    - Secret: (optional)
    - Events: "Just the push event"
@@ -95,7 +95,7 @@ You can trigger sync when the source repo updates:
        curl -X POST \
          -H "Accept: application/vnd.github+json" \
          -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-         https://api.github.com/repos/Amynwabu/upskillintech/dispatches \
+         https://api.github.com/repos/Amynwabu/makzeon-website/dispatches \
          -d '{"event_type":"sync-request"}'
    ```
 

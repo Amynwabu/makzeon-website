@@ -5,9 +5,9 @@
   --muted: #9a9aa5;
   --navy: #06263c;
   --teal: var(--brand-primary);
-  --mint: #8de6d8;
-  --gold: #859d30;
-  --cream: #f4f7ea;
+  --mint: #7DD3FC;
+  --gold: #0EA5E9;
+  --cream: #E0F2FE;
   --line: var(--color-border);
   color: var(--ink);
   background: var(--color-bg);
@@ -55,7 +55,7 @@
   align-items: center;
 }
 .webinar-simple-kicker {
-  color: #8de6d8;
+  color: #7DD3FC;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -95,7 +95,7 @@
 }
 .webinar-simple-benefits svg {
   flex: 0 0 auto;
-  color: #8de6d8;
+  color: #7DD3FC;
 }
 .webinar-simple-event {
   display: flex;
@@ -104,7 +104,7 @@
   margin-top: 26px;
 }
 .webinar-simple-event svg {
-  color: #8de6d8;
+  color: #7DD3FC;
 }
 .webinar-simple-event div {
   display: flex;
@@ -136,7 +136,7 @@
   color: #fff;
 }
 .webinar-simple-visual > span {
-  color: #8de6d8;
+  color: #7DD3FC;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -166,8 +166,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(133, 157, 48, 0.2);
-  color: #8de6d8;
+  background: rgba(14, 165, 233, 0.2);
+  color: #7DD3FC;
   font-size: 0.75rem;
 }
 .webinar-simple-section {
@@ -381,7 +381,7 @@
   align-items: center;
   justify-content: center;
   padding: 8px 18px;
-  background: #859d30;
+  background: #0EA5E9;
   color: #102234;
   font-size: 12px;
   font-weight: 700;
@@ -405,7 +405,7 @@
 }
 .webinar-hero {
   position: relative;
-  background: #07100b;
+  background: #050D1A;
   color: #fff;
   padding: 86px 0 100px;
 }
@@ -538,14 +538,14 @@
 .webinar-page input:focus-visible,
 .webinar-page textarea:focus-visible,
 .webinar-page summary:focus-visible {
-  outline: 3px solid #859d30;
+  outline: 3px solid #0EA5E9;
   outline-offset: 3px;
 }
 .webinar-button--primary {
   background: var(--brand-primary);
   color: #ffffff;
   font-size: 1.1rem;
-  box-shadow: 0 12px 30px rgba(133, 157, 48, 0.28);
+  box-shadow: 0 12px 30px rgba(14, 165, 233, 0.28);
 }
 .webinar-button--primary:hover {
   background: var(--brand-primary-hover);
@@ -635,7 +635,7 @@
   width: 66px;
   height: 66px;
   border-radius: 18px;
-  background: #859d30;
+  background: #0EA5E9;
   color: #fff;
 }
 .webinar-ai-card__core strong {
@@ -862,7 +862,7 @@
   margin-top: 22px;
   padding: 20px 24px;
   border-radius: 13px;
-  background: #07100b;
+  background: #050D1A;
   color: #fff;
 }
 .webinar-demo-callout svg {
@@ -922,7 +922,7 @@
   justify-content: center;
   margin-bottom: 22px;
   border-radius: 12px;
-  background: #f4f7ea;
+  background: #E0F2FE;
   color: #4b7a7d;
 }
 .webinar-speaker-card > small {
@@ -962,7 +962,7 @@
   background:
     radial-gradient(
       circle at 15% 15%,
-      rgba(133, 157, 48, 0.22),
+      rgba(14, 165, 233, 0.22),
       transparent 32%
     ),
     #061f31;
@@ -1106,11 +1106,11 @@
   font-size: 13px;
 }
 .webinar-form__error {
-  background: #f4f7ea;
+  background: #E0F2FE;
   color: #912018;
 }
 .webinar-form__notice {
-  background: #f4f7ea;
+  background: #E0F2FE;
   color: #704d00;
 }
 .webinar-form__secure {
@@ -1136,7 +1136,7 @@
   }
 }
 .webinar-section--masterclass {
-  background: #07100b;
+  background: #050D1A;
   color: #fff;
 }
 .webinar-masterclass {
@@ -1399,7 +1399,7 @@
 .webinar-preferences {
   min-height: 75vh;
   padding: 90px 20px;
-  background: #f4f7ea;
+  background: #E0F2FE;
   display: grid;
   place-items: center;
 }
@@ -1436,7 +1436,7 @@
   font-weight: 800;
 }
 .webinar-registered__card .webinar-countdown__unit {
-  background: #f4f7ea;
+  background: #E0F2FE;
   border-color: #d2e7e5;
 }
 .webinar-registered__card .webinar-countdown__unit span {
@@ -1448,7 +1448,7 @@
   margin: 28px 0;
   padding: 20px;
   border-radius: 12px;
-  background: #f4f7ea;
+  background: #E0F2FE;
 }
 .webinar-prep svg {
   color: #c9890c;

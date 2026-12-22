@@ -24,7 +24,7 @@ Before you can send emails, you must verify a sender email address:
 2. Go to **Settings → Sender Authentication**
 3. Click **Verify a Single Sender**
 4. Fill in the form with your details:
-   - From Name: `UpskillinTech Hub` (or your preferred name)
+   - From Name: `MakZeon Hub` (or your preferred name)
    - From Email Address: Your email (e.g., `noreply@yourdomain.com`)
    - Reply To: Your support email
    - Company details (required by SendGrid)
@@ -35,7 +35,7 @@ Before you can send emails, you must verify a sender email address:
 
 1. In SendGrid dashboard, go to **Settings → API Keys**
 2. Click **Create API Key**
-3. Give it a name (e.g., "UpskillinTech Newsletter")
+3. Give it a name (e.g., "MakZeon Newsletter")
 4. Choose **Full Access** or at minimum select **Mail Send** permission
 5. Click **Create & View**
 6. **IMPORTANT:** Copy the API key immediately (you'll only see it once!)
@@ -60,7 +60,7 @@ SENDGRID_API_KEY=SG.your_actual_api_key_here
 
 ### Step 5: Configure Sender Email (Optional)
 
-By default, emails are sent from `noreply@upskillintech.com`. To use a different sender email:
+By default, emails are sent from `noreply@makzeon.com`. To use a different sender email:
 
 1. Add `SENDGRID_SENDER_EMAIL` environment variable:
    ```
@@ -80,7 +80,7 @@ By default, emails are sent from `noreply@upskillintech.com`. To use a different
 ## Email Template
 
 The welcome email includes:
-- Branded header with UpskillinTech Hub logo
+- Branded header with MakZeon Hub logo
 - Personalized welcome message
 - List of benefits (course updates, resources, events, offers)
 - Call-to-action button to explore courses

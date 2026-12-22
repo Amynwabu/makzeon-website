@@ -1,7 +1,7 @@
-# UpskillinTech Homepage Redesign
+# MakZeon Homepage Redesign
 
 ## Overview
-This document outlines the complete redesign of the UpskillinTech homepage, organized into 11 strategic sections that guide visitors from awareness to action.
+This document outlines the complete redesign of the MakZeon homepage, organized into 11 strategic sections that guide visitors from awareness to action.
 
 ---
 
@@ -48,10 +48,10 @@ Add 3–4 simple icons:
 
 ---
 
-## 3. UpskillinTech Solution
+## 3. MakZeon Solution
 
 ### Section Title
-**The UpskillinTech Approach**
+**The MakZeon Approach**
 
 ### Intro
 We don't just teach AI tools. We help you integrate AI into the real work you do every day.
@@ -70,7 +70,7 @@ Vertical or horizontal step graphic showing the four stages.
 ## 4. Audience Segments
 
 ### Section Title
-**Who UpskillinTech Is For**
+**Who MakZeon Is For**
 
 ### Intro
 One ecosystem, tailored for different journeys.
@@ -102,13 +102,13 @@ A practical flagship program designed to help professionals integrate AI into th
 
 ### Before / After Comparison
 
-#### Before UpskillinTech
+#### Before MakZeon
 - Overwhelmed by AI tools
 - Experimenting randomly with prompts
 - Wasting time on manual, repetitive tasks
 - Unsure which AI skills actually matter
 
-#### After UpskillinTech
+#### After MakZeon
 - Using AI daily for research, writing, and planning
 - Saving hours every week with repeatable workflows
 - Confidently applying AI to real projects and decisions
@@ -149,7 +149,7 @@ Client Data → AI Analysis → Draft Report → Refined Final Version
 **What Participants Are Saying**
 
 ### Testimonial 1
-"Before UpskillinTech I was overwhelmed by AI. Now I use AI daily in my workflow and save several hours every week."
+"Before MakZeon I was overwhelmed by AI. Now I use AI daily in my workflow and save several hours every week."
 
 ### Testimonial 2
 "This program helped our team design simple AI workflows that cut meeting prep and reporting time dramatically."
@@ -165,13 +165,13 @@ Client Data → AI Analysis → Draft Report → Refined Final Version
 
 ---
 
-## 8. UpskillinTech Ecosystem
+## 8. MakZeon Ecosystem
 
 ### Section Title
-**The UpskillinTech Ecosystem**
+**The MakZeon Ecosystem**
 
 ### Intro
-UpskillinTech is more than a course. It's a connected ecosystem that takes you from first contact with AI to real‑world transformation.
+MakZeon is more than a course. It's a connected ecosystem that takes you from first contact with AI to real‑world transformation.
 
 ### Four Pillars
 
@@ -225,7 +225,7 @@ Join the next cohort and begin integrating AI into your daily work with guided w
 ## 11. Footer
 
 ### Logo
-UpskillinTech logo
+MakZeon logo
 
 ### Navigation Links
 - Programs
@@ -240,7 +240,7 @@ UpskillinTech logo
 - Instagram
 
 ### Copyright
-© UpskillinTech — All rights reserved.
+© MakZeon — All rights reserved.
 
 ---
 
@@ -277,4 +277,4 @@ UpskillinTech logo
 
 **Document Version:** 1.0  
 **Last Updated:** March 11, 2026  
-**Author:** UpskillinTech Team
+**Author:** MakZeon Team

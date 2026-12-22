@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 
 export default function Terms() {
   return (
-    <div className="surface-dark min-h-screen bg-[#07100B]">
+    <div className="surface-dark min-h-screen bg-[#050D1A]">
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <h1 className="mb-2" style={{ fontFamily: "'Sora', sans-serif" }}>Terms of Service</h1>
@@ -13,10 +13,10 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-[#F3F4F6] mb-4">1. Acceptance of Terms</h2>
             <p>
-              By accessing and using upskillintech.com ("Website") and our services ("Services"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not access or use our Website or Services.
+              By accessing and using makzeon.com ("Website") and our services ("Services"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not access or use our Website or Services.
             </p>
             <p className="mt-4">
-              UpskillinTech reserves the right to modify these Terms at any time. Your continued use of the Website following any changes constitutes your acceptance of the new Terms.
+              MakZeon reserves the right to modify these Terms at any time. Your continued use of the Website following any changes constitutes your acceptance of the new Terms.
             </p>
           </section>
 
@@ -49,10 +49,10 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-[#F3F4F6] mb-4">4. Intellectual Property Rights</h2>
             <p>
-              All content on the Website, including text, graphics, logos, images, audio, video, and software, is the property of UpskillinTech or its content suppliers and is protected by UK and international copyright laws.
+              All content on the Website, including text, graphics, logos, images, audio, video, and software, is the property of MakZeon or its content suppliers and is protected by UK and international copyright laws.
             </p>
             <p className="mt-4">
-              You retain ownership of any content you submit to our Services. However, by submitting content, you grant UpskillinTech a worldwide, royalty-free, perpetual license to use, copy, modify, and distribute your content for our business purposes.
+              You retain ownership of any content you submit to our Services. However, by submitting content, you grant MakZeon a worldwide, royalty-free, perpetual license to use, copy, modify, and distribute your content for our business purposes.
             </p>
           </section>
 
@@ -77,7 +77,7 @@ export default function Terms() {
               We offer a 14-day refund period for most Services as required by UK Consumer Rights legislation, provided the Service has not been substantially used.
             </p>
             <p className="mt-4">
-              To request a refund, contact support@upskillintech.com within 14 days of purchase with your order details. Approved refunds will be processed to your original payment method within 5-10 business days.
+              To request a refund, contact support@makzeon.com within 14 days of purchase with your order details. Approved refunds will be processed to your original payment method within 5-10 business days.
             </p>
             <p className="mt-4">
               Certain Services may have different refund terms. Custom or personalized services are non-refundable once delivery has commenced.
@@ -90,7 +90,7 @@ export default function Terms() {
               The Website and Services are provided on an "AS IS" and "AS AVAILABLE" basis without any warranties, express or implied.
             </p>
             <p className="mt-4">
-              UpskillinTech disclaims all warranties, including but not limited to:
+              MakZeon disclaims all warranties, including but not limited to:
             </p>
             <ul className="list-disc list-inside mt-2 ml-2">
               <li>Merchantability</li>
@@ -106,7 +106,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-[#F3F4F6] mb-4">8. Limitation of Liability</h2>
             <p>
-              To the fullest extent permitted by law, UpskillinTech shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including lost profits, loss of data, or business interruption, arising from your use of the Website or Services.
+              To the fullest extent permitted by law, MakZeon shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including lost profits, loss of data, or business interruption, arising from your use of the Website or Services.
             </p>
             <p className="mt-4">
               Our total liability for any claims arising from these Terms shall not exceed the amount paid by you for the Services that are the subject of the claim, or £100, whichever is greater.
@@ -116,7 +116,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-[#F3F4F6] mb-4">9. Indemnification</h2>
             <p>
-              You agree to indemnify, defend, and hold harmless UpskillinTech, its officers, directors, employees, and agents from any claims, damages, losses, or expenses (including legal fees) arising from:
+              You agree to indemnify, defend, and hold harmless MakZeon, its officers, directors, employees, and agents from any claims, damages, losses, or expenses (including legal fees) arising from:
             </p>
             <ul className="list-disc list-inside mt-2 ml-2">
               <li>Your use of the Website or Services</li>
@@ -137,7 +137,7 @@ export default function Terms() {
               <li>Posting spam, unsolicited promotions, or advertisements</li>
               <li>Attempting to gain unauthorized access to the Website</li>
               <li>Uploading malware, viruses, or harmful code</li>
-              <li>Impersonating other users or UpskillinTech staff</li>
+              <li>Impersonating other users or MakZeon staff</li>
               <li>Engaging in any unlawful or fraudulent activity</li>
               <li>Violating any third-party intellectual property rights</li>
             </ul>
@@ -179,7 +179,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-[#F3F4F6] mb-4">14. Dispute Resolution</h2>
             <p>
-              Before initiating legal proceedings, we encourage you to contact us at support@upskillintech.com to attempt to resolve any disputes. We will attempt to resolve complaints within 30 days of receipt.
+              Before initiating legal proceedings, we encourage you to contact us at support@makzeon.com to attempt to resolve any disputes. We will attempt to resolve complaints within 30 days of receipt.
             </p>
             <p className="mt-4">
               If informal resolution fails, disputes may be escalated to mediation or arbitration before proceeding to litigation.
@@ -196,7 +196,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-bold text-[#F3F4F6] mb-4">16. Entire Agreement</h2>
             <p>
-              These Terms, together with our Privacy Policy and any other agreements referenced herein, constitute the entire agreement between you and UpskillinTech regarding the use of the Website and Services, and supersede all prior agreements and understandings.
+              These Terms, together with our Privacy Policy and any other agreements referenced herein, constitute the entire agreement between you and MakZeon regarding the use of the Website and Services, and supersede all prior agreements and understandings.
             </p>
           </section>
 
@@ -205,10 +205,10 @@ export default function Terms() {
             <p>
               If you have any questions about these Terms of Service, please contact us at:
             </p>
-            <div className="mt-4 bg-[#07100B] p-4 rounded">
-              <p><strong>UpskillinTech</strong></p>
-              <p>Email: support@upskillintech.com</p>
-              <p>Website: upskillintech.com</p>
+            <div className="mt-4 bg-[#050D1A] p-4 rounded">
+              <p><strong>MakZeon</strong></p>
+              <p>Email: support@makzeon.com</p>
+              <p>Website: makzeon.com</p>
             </div>
           </section>
         </div>

@@ -11,27 +11,27 @@ async function updateBlogContent() {
   const articles = [
     {
       slug: "getting-started-with-ai",
-      file: "/home/ubuntu/upskillintech-hub/blog-articles/getting-started-with-ai.md",
+      file: "./content/blog-articles/getting-started-with-ai.md",
       readTime: 15
     },
     {
       slug: "ai-revolutionizing-business",
-      file: "/home/ubuntu/upskillintech-hub/blog-articles/ai-revolutionizing-business.md",
+      file: "./content/blog-articles/ai-revolutionizing-business.md",
       readTime: 18
     },
     {
       slug: "top-10-ai-tools",
-      file: "/home/ubuntu/upskillintech-hub/blog-articles/top-10-ai-tools.md",
+      file: "./content/blog-articles/top-10-ai-tools.md",
       readTime: 20
     },
     {
       slug: "future-ai-education",
-      file: "/home/ubuntu/upskillintech-hub/blog-articles/future-ai-education.md",
+      file: "./content/blog-articles/future-ai-education.md",
       readTime: 17
     },
     {
       slug: "building-first-ai-app",
-      file: "/home/ubuntu/upskillintech-hub/blog-articles/building-first-ai-app.md",
+      file: "./content/blog-articles/building-first-ai-app.md",
       readTime: 18
     }
   ];

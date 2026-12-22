@@ -19,29 +19,29 @@ export function generateWebinarIcs(
   if (!webinar.eventStartAt || !webinar.eventEndAt) {
     throw new Error("WEBINAR_DATE_NOT_SET");
   }
-  const siteUrl = process.env.SITE_URL ?? "https://upskillintech.com";
+  const siteUrl = process.env.SITE_URL ?? "https://makzeon.com";
   const canonicalUrl = `${siteUrl}/webinars/${webinar.slug}`;
   const location = meetingUrl ?? "Online — joining details are sent to registered participants";
   const now = new Date();
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//UpskillinTech//Webinar//EN",
+    "PRODID:-//MakZeon//Webinar//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:webinar-${webinar.slug}@upskillintech.com`,
+    `UID:webinar-${webinar.slug}@makzeon.com`,
     `DTSTAMP:${icsDate(now)}`,
     `DTSTART:${icsDate(new Date(webinar.eventStartAt))}`,
     `DTEND:${icsDate(new Date(webinar.eventEndAt))}`,
     `SUMMARY:${escapeIcs(webinar.title)}`,
     `DESCRIPTION:${escapeIcs(`${webinar.description ?? ""}\n\n${canonicalUrl}`)}`,
     `LOCATION:${escapeIcs(location)}`,
-    "ORGANIZER;CN=UpskillinTech:mailto:hello@upskillintech.com",
+    "ORGANIZER;CN=MakZeon:mailto:info@makzeon.com",
     "BEGIN:VALARM",
     "TRIGGER:-PT30M",
     "ACTION:DISPLAY",
-    "DESCRIPTION:UpskillinTech webinar starts in 30 minutes",
+    "DESCRIPTION:MakZeon webinar starts in 30 minutes",
     "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR",
@@ -53,7 +53,7 @@ export function calendarLinks(webinar: PublicWebinar) {
   if (!webinar.eventStartAt || !webinar.eventEndAt) return null;
   const start = icsDate(new Date(webinar.eventStartAt));
   const end = icsDate(new Date(webinar.eventEndAt));
-  const siteUrl = process.env.SITE_URL ?? "https://upskillintech.com";
+  const siteUrl = process.env.SITE_URL ?? "https://makzeon.com";
   const details = `${webinar.description ?? ""}\n\n${siteUrl}/webinars/${webinar.slug}`;
   const google = new URL("https://calendar.google.com/calendar/render");
   google.searchParams.set("action", "TEMPLATE");

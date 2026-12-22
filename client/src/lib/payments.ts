@@ -1,8 +1,8 @@
 export const PAYMENT_BRAND = {
   black: "#0b0d0c",
   charcoal: "#171a18",
-  green: "#859d30",
-  greenDark: "#6f8528",
+  green: "#0EA5E9",
+  greenDark: "#0284C7",
   white: "#ffffff",
   border: "#e5e7eb",
 } as const;

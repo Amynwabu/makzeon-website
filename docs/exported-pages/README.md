@@ -1,4 +1,4 @@
-# Exported Pages from UpskillinTech Manus Website
+# Exported Pages from MakZeon Manus Website
 
 **Source:** https://upskillai-acujws9f.manus.space/
 
@@ -10,7 +10,7 @@
 
 ## Overview
 
-This folder contains exported content from all pages of the UpskillinTech website built with Manus. Each file represents a complete page with structured content including text, sections, CTAs, and navigation elements.
+This folder contains exported content from all pages of the MakZeon website built with Manus. Each file represents a complete page with structured content including text, sections, CTAs, and navigation elements.
 
 ---
 

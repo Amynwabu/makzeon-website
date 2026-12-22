@@ -5,7 +5,7 @@ import { courses, enrollments, instructors, users } from "../drizzle/schema";
 import { requireLocalDevelopmentDatabase } from "./payment-db-safety";
 
 const TEST_OPEN_ID = "dev-stripe-test-buyer";
-const INSTRUCTOR_NAME = "UpskillinTech Test Instructor";
+const INSTRUCTOR_NAME = "MakZeon Test Instructor";
 
 async function main() {
   const db = drizzle(requireLocalDevelopmentDatabase());

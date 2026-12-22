@@ -1,6 +1,6 @@
 /**
  * Programs Page — /programs
- * Design: Green (#859D30) + Golden Green (#859D30) + Accent Yellow (#859D30)
+ * Design: Green (#0EA5E9) + Golden Green (#0EA5E9) + Accent Yellow (#0EA5E9)
  * Typography: Sora (headings) + Inter (body)
  * Sections: Hero, 4 Programme Cards, How It Works, Testimonials, FAQ, Final CTA
  */
@@ -19,9 +19,9 @@ const programs = [
   {
     id: "ai-enabled-professional",
     badge: "Most Popular",
-    badgeColor: "#859D30",
+    badgeColor: "#0EA5E9",
     icon: TrendingUp,
-    color: "#859D30",
+    color: "#0EA5E9",
     title: "AI-Enabled Professional",
     tagline: "Use AI in your daily work.",
     description:
@@ -50,9 +50,9 @@ const programs = [
   {
     id: "ai-foundations",
     badge: "Beginner Friendly",
-    badgeColor: "#859D30",
+    badgeColor: "#0EA5E9",
     icon: BookOpen,
-    color: "#859D30",
+    color: "#0EA5E9",
     title: "AI Foundations",
     tagline: "Start your AI journey.",
     description:
@@ -79,9 +79,9 @@ const programs = [
   {
     id: "ai-leadership",
     badge: "For Leaders",
-    badgeColor: "#859D30",
+    badgeColor: "#0EA5E9",
     icon: Briefcase,
-    color: "#859D30",
+    color: "#0EA5E9",
     title: "AI Leadership",
     tagline: "AI for educators, pastors, and leaders.",
     description:
@@ -110,9 +110,9 @@ const programs = [
   {
     id: "webinars",
     badge: "Free & Paid",
-    badgeColor: "#859D30",
+    badgeColor: "#0EA5E9",
     icon: Play,
-    color: "#859D30",
+    color: "#0EA5E9",
     title: "Webinars & Masterclasses",
     tagline: "Build AI productivity systems.",
     description:
@@ -142,7 +142,7 @@ const programs = [
 const faqs = [
   {
     q: "Do I need any technical background to join?",
-    a: "No technical background is required. All UpskillinTech programmes are designed for working professionals, not developers or engineers. If you can use a smartphone and a laptop, you have everything you need.",
+    a: "No technical background is required. All MakZeon programmes are designed for working professionals, not developers or engineers. If you can use a smartphone and a laptop, you have everything you need.",
   },
   {
     q: "How much time do I need to commit each week?",
@@ -158,11 +158,11 @@ const faqs = [
   },
   {
     q: "Is there a certificate upon completion?",
-    a: "Yes. Participants who complete a programme receive a UpskillinTech certificate of completion, which can be shared on LinkedIn and added to your professional profile.",
+    a: "Yes. Participants who complete a programme receive a MakZeon certificate of completion, which can be shared on LinkedIn and added to your professional profile.",
   },
   {
     q: "Can my organisation enrol multiple team members?",
-    a: "Yes. UpskillinTech offers group enrolment and enterprise training packages for teams and organisations. Contact us via the Enterprise page or send an inquiry through the Contact page.",
+    a: "Yes. MakZeon offers group enrolment and enterprise training packages for teams and organisations. Contact us via the Enterprise page or send an inquiry through the Contact page.",
   },
 ];
 
@@ -195,23 +195,23 @@ export default function Programs() {
   const [expandedProgram, setExpandedProgram] = useState<string | null>("ai-enabled-professional");
 
   return (
-    <div className="min-h-screen bg-[#07100B] font-inter">
+    <div className="min-h-screen bg-[#050D1A] font-inter">
       <Navbar />
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section
         className="relative pt-24 pb-16 overflow-hidden"
-        style={{ background: "linear-gradient(135deg, #07100B 0%, #07100B 40%, #07100B 100%)" }}
+        style={{ background: "linear-gradient(135deg, #050D1A 0%, #050D1A 40%, #050D1A 100%)" }}
       >
         <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10"
           style={{ background: "radial-gradient(circle, #fff 0%, transparent 70%)", transform: "translate(30%, -30%)" }} />
         <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-10"
-          style={{ background: "radial-gradient(circle, #859D30 0%, transparent 70%)", transform: "translate(-30%, 30%)" }} />
+          style={{ background: "radial-gradient(circle, #0EA5E9 0%, transparent 70%)", transform: "translate(-30%, 30%)" }} />
 
         <div className="max-w-4xl mx-auto px-4 lg:px-8 text-center text-[#F3F4F6] relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-6 uppercase tracking-widest"
             style={{ background: "rgba(255,255,255,0.2)" }}>
-            <GraduationCap size={12} /> UpskillinTech Programmes
+            <GraduationCap size={12} /> MakZeon Programmes
           </div>
           <h1 className="font-poppins font-bold text-4xl lg:text-5xl leading-tight mb-5">
             Learn AI. Apply It. Transform Your Work.
@@ -223,15 +223,15 @@ export default function Programs() {
           <div className="flex flex-wrap justify-center gap-4">
             <a href="#programmes"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded font-semibold text-sm transition-all"
-              style={{ background: "#859D30", color: "#F3F4F6" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "#859D30")}
-              onMouseLeave={e => (e.currentTarget.style.background = "#859D30")}>
+              style={{ background: "#0EA5E9", color: "#F3F4F6" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "#0EA5E9")}
+              onMouseLeave={e => (e.currentTarget.style.background = "#0EA5E9")}>
               Explore Programmes <ArrowRight size={16} />
             </a>
             <a href="/contact"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded font-semibold text-sm border-2 border-green-600 text-[#F3F4F6] transition-all"
-              onMouseEnter={e => { e.currentTarget.style.background = "#F4F7EA"; e.currentTarget.style.color = "#859D30"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#859D30"; }}>
+              onMouseEnter={e => { e.currentTarget.style.background = "#E0F2FE"; e.currentTarget.style.color = "#0EA5E9"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#0EA5E9"; }}>
               Talk to Us
             </a>
           </div>
@@ -247,8 +247,8 @@ export default function Programs() {
               { value: "8hrs", label: "Avg. Time Saved / Week" },
             ].map((stat, i) => (
               <div key={i} className="rounded-xl px-4 py-3 text-center text-[#F3F4F6]"
-                style={{ background: "rgba(133, 157, 48,0.10)" }}>
-                <p className="font-poppins font-bold text-xl" style={{ color: "#859D30" }}>{stat.value}</p>
+                style={{ background: "rgba(14, 165, 233,0.10)" }}>
+                <p className="font-poppins font-bold text-xl" style={{ color: "#0EA5E9" }}>{stat.value}</p>
                 <p className="text-xs opacity-80 mt-0.5">{stat.label}</p>
               </div>
             ))}
@@ -257,11 +257,11 @@ export default function Programs() {
       </section>
 
       {/* ── Programme Cards ───────────────────────────────────────────────── */}
-      <section id="programmes" className="py-20 bg-[#07100B]">
+      <section id="programmes" className="py-20 bg-[#050D1A]">
         <div className="max-w-6xl mx-auto px-4 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block"
-              style={{ background: "#07100B", color: "#859D30" }}>Our Programmes</span>
+              style={{ background: "#050D1A", color: "#0EA5E9" }}>Our Programmes</span>
             <h2 className="font-poppins font-bold text-4xl lg:text-5xl mb-4" style={{ color: "#F3F4F6" }}>
               Choose Your Learning Path
             </h2>
@@ -393,11 +393,11 @@ export default function Programs() {
       </section>
 
       {/* ── How It Works ─────────────────────────────────────────────────── */}
-      <section className="section-py" style={{ background: "#07100B" }}>
+      <section className="section-py" style={{ background: "#050D1A" }}>
         <div className="max-w-5xl mx-auto px-4 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block"
-              style={{ background: "#07100B", color: "#859D30" }}>How It Works</span>
+              style={{ background: "#050D1A", color: "#0EA5E9" }}>How It Works</span>
             <h2 className="font-poppins font-bold text-4xl lg:text-5xl mb-4" style={{ color: "#F3F4F6" }}>
               Your Path to AI Proficiency
             </h2>
@@ -408,10 +408,10 @@ export default function Programs() {
 
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              { step: "01", icon: Target, title: "Choose Your Programme", desc: "Select the programme that matches your current level and goals.", color: "#859D30" },
-              { step: "02", icon: BookOpen, title: "Learn at Your Pace", desc: "Work through structured modules with videos, exercises, and resources.", color: "#859D30" },
-              { step: "03", icon: Zap, title: "Apply in Real Work", desc: "Implement what you learn directly in your daily workflows and tasks.", color: "#859D30" },
-              { step: "04", icon: Award, title: "Get Certified", desc: "Complete the programme and receive your UpskillinTech certificate.", color: "#859D30" },
+              { step: "01", icon: Target, title: "Choose Your Programme", desc: "Select the programme that matches your current level and goals.", color: "#0EA5E9" },
+              { step: "02", icon: BookOpen, title: "Learn at Your Pace", desc: "Work through structured modules with videos, exercises, and resources.", color: "#0EA5E9" },
+              { step: "03", icon: Zap, title: "Apply in Real Work", desc: "Implement what you learn directly in your daily workflows and tasks.", color: "#0EA5E9" },
+              { step: "04", icon: Award, title: "Get Certified", desc: "Complete the programme and receive your MakZeon certificate.", color: "#0EA5E9" },
             ].map((item, i) => {
               const Icon = item.icon;
               return (
@@ -440,7 +440,7 @@ export default function Programs() {
         <div className="max-w-5xl mx-auto px-4 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block"
-              style={{ background: "rgba(133, 157, 48,0.2)", color: "#859D30" }}>What Professionals Say</span>
+              style={{ background: "rgba(14, 165, 233,0.2)", color: "#0EA5E9" }}>What Professionals Say</span>
             <h2 className="font-poppins font-bold text-4xl lg:text-5xl mb-4 text-white">
               Real Results from Real Professionals
             </h2>
@@ -450,7 +450,7 @@ export default function Programs() {
               <div key={i} className="rounded-2xl p-6" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}>
                 <div className="flex gap-0.5 mb-4">
                   {Array.from({ length: t.rating }).map((_, j) => (
-                    <Star key={j} size={14} fill="#859D30" style={{ color: "#859D30" }} />
+                    <Star key={j} size={14} fill="#0EA5E9" style={{ color: "#0EA5E9" }} />
                   ))}
                 </div>
                 <p className="text-sm leading-relaxed mb-5 italic" style={{ color: "rgba(255,255,255,0.8)" }}>
@@ -458,7 +458,7 @@ export default function Programs() {
                 </p>
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm text-white"
-                    style={{ background: "linear-gradient(135deg, #859D30, #859D30)" }}>
+                    style={{ background: "linear-gradient(135deg, #0EA5E9, #0EA5E9)" }}>
                     {t.name.split(" ").map(n => n[0]).join("")}
                   </div>
                   <div>
@@ -473,11 +473,11 @@ export default function Programs() {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────────────────── */}
-      <section className="py-20 bg-[#07100B]">
+      <section className="py-20 bg-[#050D1A]">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block"
-              style={{ background: "#07100B", color: "#859D30" }}>FAQ</span>
+              style={{ background: "#050D1A", color: "#0EA5E9" }}>FAQ</span>
             <h2 className="font-poppins font-bold text-4xl lg:text-5xl mb-4" style={{ color: "#F3F4F6" }}>
               Frequently Asked Questions
             </h2>
@@ -485,7 +485,7 @@ export default function Programs() {
           <div className="space-y-3">
             {faqs.map((faq, i) => (
               <div key={i} className="rounded-xl border overflow-hidden transition-all"
-                style={{ borderColor: openFaq === i ? "#859D30" : "#1F2937" }}>
+                style={{ borderColor: openFaq === i ? "#0EA5E9" : "#1F2937" }}>
                 <button
                   className="w-full flex items-center justify-between gap-4 p-5 text-left"
                   style={{ background: openFaq === i ? "#f0faf0" : "#fff" }}
@@ -493,7 +493,7 @@ export default function Programs() {
                 >
                   <span className="font-poppins font-semibold text-sm" style={{ color: "#F3F4F6" }}>{faq.q}</span>
                   {openFaq === i
-                    ? <ChevronUp size={16} style={{ color: "#859D30", flexShrink: 0 }} />
+                    ? <ChevronUp size={16} style={{ color: "#0EA5E9", flexShrink: 0 }} />
                     : <ChevronDown size={16} style={{ color: "#999", flexShrink: 0 }} />}
                 </button>
                 {openFaq === i && (
@@ -509,7 +509,7 @@ export default function Programs() {
 
       {/* ── Final CTA ────────────────────────────────────────────────────── */}
       <section className="section-py"
-        style={{ background: "linear-gradient(135deg, #859D30 0%, #859D30 60%, #859D30 100%)" }}>
+        style={{ background: "linear-gradient(135deg, #0EA5E9 0%, #0EA5E9 60%, #0EA5E9 100%)" }}>
         <div className="max-w-3xl mx-auto px-4 text-center text-white">
           <h2 className="font-poppins font-bold text-2xl lg:text-3xl mb-3">
             Ready to Become AI-Enabled?
@@ -521,14 +521,14 @@ export default function Programs() {
           <div className="flex flex-wrap justify-center gap-4">
             <a href="/contact"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded font-semibold text-sm transition-all"
-              style={{ background: "#859D30", color: "#F3F4F6" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "#859D30")}
-              onMouseLeave={e => (e.currentTarget.style.background = "#859D30")}>
+              style={{ background: "#0EA5E9", color: "#F3F4F6" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "#0EA5E9")}
+              onMouseLeave={e => (e.currentTarget.style.background = "#0EA5E9")}>
               Enrol Now <ArrowRight size={15} />
             </a>
             <a href="/enterprise"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded font-semibold text-sm border-2 border-white text-white transition-all"
-              onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#859D30"; }}
+              onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#0EA5E9"; }}
               onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#fff"; }}>
               Enterprise Training
             </a>

@@ -1,6 +1,6 @@
 /**
  * Contact Page — /contact
- * Design: Green (#859D30) + Golden Green (#859D30) + Accent Yellow (#859D30)
+ * Design: Green (#0EA5E9) + Golden Green (#0EA5E9) + Accent Yellow (#0EA5E9)
  * Typography: Sora (headings) + Inter (body)
  * Sections: Hero, Inquiry Categories (4 cards), Contact Form, Alternative Contact
  */
@@ -10,7 +10,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
   HelpCircle, Building2, Handshake, Mic,
-  Mail, Linkedin, Youtube, Instagram,
+  Mail, Linkedin,
   ArrowRight, Send, CheckCircle, MessageSquare,
   Twitter, Phone
 } from "lucide-react";
@@ -23,15 +23,15 @@ const inquiryCategories = [
     title: "General Inquiry",
     tagline: "Questions about programs or community.",
     description:
-      "For general questions about UpskillinTech programmes, resources, community activities, or learning pathways.",
+      "For general questions about MakZeon programmes, resources, community activities, or learning pathways.",
     examples: [
       "Questions about programmes and enrolment",
       "Requests for information about learning pathways",
       "Inquiries about community participation",
-      "General questions about UpskillinTech",
+      "General questions about MakZeon",
     ],
     cta: "Contact Us",
-    color: "#859D30",
+    color: "#0EA5E9",
     value: "General Inquiry",
   },
   {
@@ -47,13 +47,13 @@ const inquiryCategories = [
       "Organisational AI strategy development",
     ],
     cta: "Request Consultation",
-    color: "#859D30",
+    color: "#0EA5E9",
     value: "Enterprise Consultation",
   },
   {
     icon: Handshake,
     title: "Partnership Inquiry",
-    tagline: "Collaboration with UpskillinTech.",
+    tagline: "Collaboration with MakZeon.",
     description:
       "For educational institutions, organisations, and innovation communities interested in promoting AI literacy and responsible technology adoption.",
     examples: [
@@ -63,7 +63,7 @@ const inquiryCategories = [
       "Community AI learning initiatives",
     ],
     cta: "Discuss Partnership",
-    color: "#859D30",
+    color: "#0EA5E9",
     value: "Partnership Inquiry",
   },
   {
@@ -71,7 +71,7 @@ const inquiryCategories = [
     title: "Speaking & Events",
     tagline: "Invitations for conferences or workshops.",
     description:
-      "For event organisers inviting UpskillinTech to participate in conferences, workshops, and educational events focused on AI and the future of work.",
+      "For event organisers inviting MakZeon to participate in conferences, workshops, and educational events focused on AI and the future of work.",
     examples: [
       "Keynote presentations",
       "AI literacy workshops",
@@ -79,7 +79,7 @@ const inquiryCategories = [
       "Professional development sessions",
     ],
     cta: "Invite Speaker",
-    color: "#859D30",
+    color: "#0EA5E9",
     value: "Speaking & Events",
   },
 ];
@@ -134,19 +134,19 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07100B] font-inter">
+    <div className="min-h-screen bg-[#050D1A] font-inter">
       <Navbar />
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section
         className="relative pt-24 pb-16 overflow-hidden"
-        style={{ background: "linear-gradient(135deg, #07100B 0%, #07100B 40%, #07100B 100%)" }}
+        style={{ background: "linear-gradient(135deg, #050D1A 0%, #050D1A 40%, #050D1A 100%)" }}
       >
         {/* Decorative blobs */}
         <div className="absolute top-8 right-16 w-56 h-56 rounded-full opacity-10"
           style={{ background: "radial-gradient(circle, #fff 0%, transparent 70%)" }} />
         <div className="absolute bottom-4 left-12 w-40 h-40 rounded-full opacity-10"
-          style={{ background: "radial-gradient(circle, #859D30 0%, transparent 70%)" }} />
+          style={{ background: "radial-gradient(circle, #0EA5E9 0%, transparent 70%)" }} />
 
         <div className="max-w-4xl mx-auto px-4 lg:px-8 text-center text-[#F3F4F6] relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-6 uppercase tracking-widest"
@@ -154,7 +154,7 @@ export default function Contact() {
             <MessageSquare size={12} /> Get in Touch
           </div>
           <h1 className="font-poppins font-bold text-4xl lg:text-5xl leading-tight mb-5">
-            Contact UpskillinTech
+            Contact MakZeon
           </h1>
           <p className="text-lg opacity-90 mb-3 max-w-2xl mx-auto leading-relaxed">
             We welcome inquiries from professionals, organisations, and partners
@@ -167,9 +167,9 @@ export default function Contact() {
           <a
             href="#contact-form"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded font-semibold text-sm transition-all"
-            style={{ background: "#859D30", color: "#F3F4F6" }}
-            onMouseEnter={e => (e.currentTarget.style.background = "#859D30")}
-            onMouseLeave={e => (e.currentTarget.style.background = "#859D30")}
+            style={{ background: "#0EA5E9", color: "#F3F4F6" }}
+            onMouseEnter={e => (e.currentTarget.style.background = "#0EA5E9")}
+            onMouseLeave={e => (e.currentTarget.style.background = "#0EA5E9")}
           >
             Send an Inquiry <ArrowRight size={16} />
           </a>
@@ -185,7 +185,7 @@ export default function Contact() {
               { label: "Event Organisers", desc: "Inviting speakers" },
             ].map((item, i) => (
               <div key={i} className="rounded-xl px-4 py-3 text-center text-[#F3F4F6]"
-                style={{ background: "rgba(133, 157, 48,0.10)" }}>
+                style={{ background: "rgba(14, 165, 233,0.10)" }}>
                 <p className="font-poppins font-semibold text-sm">{item.label}</p>
                 <p className="text-xs opacity-80 mt-0.5">{item.desc}</p>
               </div>
@@ -195,11 +195,11 @@ export default function Contact() {
       </section>
 
       {/* ── Inquiry Categories ───────────────────────────────────────────── */}
-      <section className="section-py" style={{ background: "#07100B" }}>
+      <section className="section-py" style={{ background: "#050D1A" }}>
         <div className="max-w-6xl mx-auto px-4 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block"
-              style={{ background: "#07100B", color: "#859D30" }}>How Can We Help?</span>
+              style={{ background: "#050D1A", color: "#0EA5E9" }}>How Can We Help?</span>
             <h2 className="font-poppins font-bold text-4xl lg:text-5xl mb-4" style={{ color: "#F3F4F6" }}>
               Select Your Inquiry Type
             </h2>
@@ -216,7 +216,7 @@ export default function Contact() {
               return (
                 <div
                   key={i}
-                  className="bg-[#07100B] rounded-2xl border overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+                  className="bg-[#050D1A] rounded-2xl border overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer"
                   style={{
                     borderColor: isSelected ? cat.color : "#1F2937",
                     boxShadow: isSelected ? `0 0 0 2px ${cat.color}40` : undefined,
@@ -270,24 +270,24 @@ export default function Contact() {
       </section>
 
       {/* ── Contact Form ─────────────────────────────────────────────────── */}
-      <section id="contact-form" className="py-20 bg-[#07100B]">
+      <section id="contact-form" className="py-20 bg-[#050D1A]">
         <div className="max-w-5xl mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             {/* Left — info */}
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block"
-                style={{ background: "#07100B", color: "#859D30" }}>Send a Message</span>
+                style={{ background: "#050D1A", color: "#0EA5E9" }}>Send a Message</span>
               <h2 className="font-poppins font-bold text-4xl lg:text-5xl mb-5" style={{ color: "#F3F4F6" }}>
                 We'd Love to Hear From You
               </h2>
               <p className="text-lg leading-relaxed mb-8" style={{ color: "#9CA3AF" }}>
-                Use the form to share your inquiry and a member of the UpskillinTech
+                Use the form to share your inquiry and a member of the MakZeon
                 team will respond as soon as possible. We aim to respond to all
                 inquiries within 2 business days.
               </p>
 
               {/* Response expectations */}
-              <div className="rounded-2xl p-6 mb-8 border" style={{ borderColor: "#1F2937", background: "#07100B" }}>
+              <div className="rounded-2xl p-6 mb-8 border" style={{ borderColor: "#1F2937", background: "#050D1A" }}>
                 <h3 className="font-poppins font-semibold text-base mb-4" style={{ color: "#F3F4F6" }}>
                   What happens after you submit?
                 </h3>
@@ -299,7 +299,7 @@ export default function Contact() {
                   ].map((item, i) => (
                     <div key={i} className="flex gap-3">
                       <div className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-poppins font-bold text-xs text-white"
-                        style={{ background: "#859D30" }}>
+                        style={{ background: "#0EA5E9" }}>
                         {item.step}
                       </div>
                       <div>
@@ -313,31 +313,31 @@ export default function Contact() {
 
               {/* Quick contact info */}
               <div className="space-y-3">
-                <a href="mailto:info@upskillintech.com"
+                <a href="mailto:info@makzeon.com"
                   className="flex items-center gap-3 p-4 rounded-xl border transition-all hover:shadow-md group"
                   style={{ borderColor: "#1F2937" }}>
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center"
-                    style={{ background: "#07100B" }}>
-                    <Mail size={18} style={{ color: "#859D30" }} />
+                    style={{ background: "#050D1A" }}>
+                    <Mail size={18} style={{ color: "#0EA5E9" }} />
                   </div>
                   <div>
                     <p className="text-xs font-semibold" style={{ color: "#888" }}>Email</p>
-                    <p className="text-sm font-medium" style={{ color: "#F3F4F6" }}>info@upskillintech.com</p>
+                    <p className="text-sm font-medium" style={{ color: "#F3F4F6" }}>info@makzeon.com</p>
                   </div>
-                  <ArrowRight size={14} className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#859D30" }} />
+                  <ArrowRight size={14} className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#0EA5E9" }} />
                 </a>
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-3 p-4 rounded-xl border transition-all hover:shadow-md group"
                   style={{ borderColor: "#1F2937" }}>
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center"
-                    style={{ background: "#07100B" }}>
-                    <Linkedin size={18} style={{ color: "#859D30" }} />
+                    style={{ background: "#050D1A" }}>
+                    <Linkedin size={18} style={{ color: "#0EA5E9" }} />
                   </div>
                   <div>
                     <p className="text-xs font-semibold" style={{ color: "#888" }}>LinkedIn</p>
-                    <p className="text-sm font-medium" style={{ color: "#F3F4F6" }}>UpskillinTech Official Page</p>
+                    <p className="text-sm font-medium" style={{ color: "#F3F4F6" }}>MakZeon Official Page</p>
                   </div>
-                  <ArrowRight size={14} className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#859D30" }} />
+                  <ArrowRight size={14} className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#0EA5E9" }} />
                 </a>
               </div>
             </div>
@@ -347,22 +347,22 @@ export default function Contact() {
               {submitted ? (
                 <div className="rounded-2xl border p-10 text-center" style={{ borderColor: "#1F2937" }}>
                   <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5"
-                    style={{ background: "#07100B" }}>
-                    <CheckCircle size={32} style={{ color: "#859D30" }} />
+                    style={{ background: "#050D1A" }}>
+                    <CheckCircle size={32} style={{ color: "#0EA5E9" }} />
                   </div>
                   <h3 className="font-poppins font-bold text-xl mb-3" style={{ color: "#F3F4F6" }}>
                     Message Received!
                   </h3>
                   <p className="text-sm leading-relaxed mb-6" style={{ color: "#9CA3AF" }}>
                     Thank you for reaching out. Your inquiry has been received and a
-                    member of the UpskillinTech team will respond within 2 business days.
+                    member of the MakZeon team will respond within 2 business days.
                   </p>
                   <button
                     onClick={() => { setSubmitted(false); setForm({ name: "", email: "", organisation: "", inquiryType: "", message: "" }); setSelectedCategory(null); }}
                     className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold transition-all"
-                    style={{ background: "#859D30", color: "#fff" }}
-                    onMouseEnter={e => (e.currentTarget.style.background = "#859D30")}
-                    onMouseLeave={e => (e.currentTarget.style.background = "#859D30")}
+                    style={{ background: "#0EA5E9", color: "#fff" }}
+                    onMouseEnter={e => (e.currentTarget.style.background = "#0EA5E9")}
+                    onMouseLeave={e => (e.currentTarget.style.background = "#0EA5E9")}
                   >
                     Send Another Message
                   </button>
@@ -375,7 +375,7 @@ export default function Contact() {
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                       <label className="block text-xs font-semibold mb-1.5" style={{ color: "#D1D5DB" }}>
-                        Name <span style={{ color: "#859D30" }}>*</span>
+                        Name <span style={{ color: "#0EA5E9" }}>*</span>
                       </label>
                       <input
                         type="text"
@@ -384,14 +384,14 @@ export default function Contact() {
                         onChange={e => setForm({ ...form, name: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-lg border text-sm outline-none transition-all"
                         style={{ borderColor: "#374151", color: "#F3F4F6" }}
-                        onFocus={e => (e.target.style.borderColor = "#859D30")}
+                        onFocus={e => (e.target.style.borderColor = "#0EA5E9")}
                         onBlur={e => (e.target.style.borderColor = "#374151")}
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-semibold mb-1.5" style={{ color: "#D1D5DB" }}>
-                        Email <span style={{ color: "#859D30" }}>*</span>
+                        Email <span style={{ color: "#0EA5E9" }}>*</span>
                       </label>
                       <input
                         type="email"
@@ -400,7 +400,7 @@ export default function Contact() {
                         onChange={e => setForm({ ...form, email: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-lg border text-sm outline-none transition-all"
                         style={{ borderColor: "#374151", color: "#F3F4F6" }}
-                        onFocus={e => (e.target.style.borderColor = "#859D30")}
+                        onFocus={e => (e.target.style.borderColor = "#0EA5E9")}
                         onBlur={e => (e.target.style.borderColor = "#374151")}
                       />
                     </div>
@@ -416,7 +416,7 @@ export default function Contact() {
                         onChange={e => setForm({ ...form, organisation: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-lg border text-sm outline-none transition-all"
                         style={{ borderColor: "#374151", color: "#F3F4F6" }}
-                        onFocus={e => (e.target.style.borderColor = "#859D30")}
+                        onFocus={e => (e.target.style.borderColor = "#0EA5E9")}
                         onBlur={e => (e.target.style.borderColor = "#374151")}
                       />
                     </div>
@@ -430,7 +430,7 @@ export default function Contact() {
                         onChange={e => { setForm({ ...form, inquiryType: e.target.value }); setSelectedCategory(e.target.value); }}
                         className="w-full px-3 py-2.5 rounded-lg border text-sm outline-none transition-all"
                         style={{ borderColor: "#374151", color: form.inquiryType ? "#1C1C1C" : "#999" }}
-                        onFocus={e => (e.target.style.borderColor = "#859D30")}
+                        onFocus={e => (e.target.style.borderColor = "#0EA5E9")}
                         onBlur={e => (e.target.style.borderColor = "#374151")}
                       >
                         <option value="">Select inquiry type</option>
@@ -440,7 +440,7 @@ export default function Contact() {
 
                     <div>
                       <label className="block text-xs font-semibold mb-1.5" style={{ color: "#D1D5DB" }}>
-                        Message <span style={{ color: "#859D30" }}>*</span>
+                        Message <span style={{ color: "#0EA5E9" }}>*</span>
                       </label>
                       <textarea
                         rows={5}
@@ -449,7 +449,7 @@ export default function Contact() {
                         onChange={e => setForm({ ...form, message: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-lg border text-sm outline-none transition-all resize-none"
                         style={{ borderColor: "#374151", color: "#F3F4F6" }}
-                        onFocus={e => (e.target.style.borderColor = "#859D30")}
+                        onFocus={e => (e.target.style.borderColor = "#0EA5E9")}
                         onBlur={e => (e.target.style.borderColor = "#374151")}
                       />
                     </div>
@@ -458,9 +458,9 @@ export default function Contact() {
                       type="submit"
                       disabled={submitting}
                       className="w-full flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm transition-all disabled:opacity-60"
-                      style={{ background: "#859D30", color: "#fff" }}
-                      onMouseEnter={e => { if (!submitting) e.currentTarget.style.background = "#859D30"; }}
-                      onMouseLeave={e => { if (!submitting) e.currentTarget.style.background = "#859D30"; }}
+                      style={{ background: "#0EA5E9", color: "#fff" }}
+                      onMouseEnter={e => { if (!submitting) e.currentTarget.style.background = "#0EA5E9"; }}
+                      onMouseLeave={e => { if (!submitting) e.currentTarget.style.background = "#0EA5E9"; }}
                     >
                       {submitting ? "Sending…" : <><Send size={15} /> Send Message</>}
                     </button>
@@ -477,46 +477,39 @@ export default function Contact() {
       </section>
 
       {/* ── Alternative Contact ───────────────────────────────────────────── */}
-      <section className="section-py" style={{ background: "#07100B" }}>
+      <section className="section-py" style={{ background: "#050D1A" }}>
         <div className="max-w-4xl mx-auto px-4 lg:px-8 text-center">
           <span className="text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4 inline-block"
-            style={{ background: "#07100B", color: "#859D30" }}>Other Ways to Connect</span>
+            style={{ background: "#050D1A", color: "#0EA5E9" }}>Other Ways to Connect</span>
           <h2 className="font-poppins font-bold text-2xl lg:text-3xl mb-3" style={{ color: "#F3F4F6" }}>
             Find Us Online
           </h2>
           <p className="text-sm mb-10" style={{ color: "#9CA3AF" }}>
-            Connect with UpskillinTech across our social channels and platforms.
+            Connect with MakZeon across our social channels and platforms.
           </p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div className="grid sm:grid-cols-3 gap-4 mb-10">
             {[
               {
                 icon: Mail,
                 label: "Email",
-                value: "info@upskillintech.com",
-                href: "mailto:info@upskillintech.com",
-                color: "#859D30",
+                value: "info@makzeon.com",
+                href: "mailto:info@makzeon.com",
+                color: "#0EA5E9",
               },
               {
                 icon: Linkedin,
                 label: "LinkedIn",
-                value: "UpskillinTech Page",
-                href: "https://linkedin.com",
-                color: "#859D30",
+                value: "MakZeon on LinkedIn",
+                href: "https://www.linkedin.com/company/makzeon/",
+                color: "#0EA5E9",
               },
               {
-                icon: Youtube,
-                label: "YouTube",
-                value: "UpskillinTech Channel",
-                href: "https://youtube.com",
-                color: "#859D30",
-              },
-              {
-                icon: Instagram,
-                label: "Instagram",
-                value: "@upskillintech",
-                href: "https://instagram.com",
-                color: "#859D30",
+                icon: Phone,
+                label: "Phone",
+                value: "+44 330 043 8282",
+                href: "tel:+443300438282",
+                color: "#0EA5E9",
               },
             ].map((channel, i) => {
               const Icon = channel.icon;
@@ -526,7 +519,7 @@ export default function Contact() {
                   href={channel.href}
                   target={channel.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-3 p-6 bg-[#07100B] rounded-2xl border transition-all hover:shadow-lg hover:-translate-y-1"
+                  className="flex flex-col items-center gap-3 p-6 bg-[#050D1A] rounded-2xl border transition-all hover:shadow-lg hover:-translate-y-1"
                   style={{ borderColor: "#1F2937" }}
                 >
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center"
@@ -544,7 +537,7 @@ export default function Contact() {
 
           {/* Response time note */}
           <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm"
-            style={{ background: "#07100B", color: "#859D30" }}>
+            style={{ background: "#050D1A", color: "#0EA5E9" }}>
             <CheckCircle size={15} />
             We aim to respond to all inquiries within 2 business days.
           </div>
@@ -553,26 +546,26 @@ export default function Contact() {
 
       {/* ── Final CTA ────────────────────────────────────────────────────── */}
       <section className="py-14"
-        style={{ background: "linear-gradient(135deg, #859D30 0%, #859D30 60%, #859D30 100%)" }}>
+        style={{ background: "linear-gradient(135deg, #0EA5E9 0%, #0EA5E9 60%, #0EA5E9 100%)" }}>
         <div className="max-w-3xl mx-auto px-4 text-center text-white">
           <h2 className="font-poppins font-bold text-2xl lg:text-3xl mb-3">
             Ready to Start Your AI Journey?
           </h2>
           <p className="text-base opacity-90 mb-7 max-w-xl mx-auto">
             Whether you are an individual professional or an organisation,
-            UpskillinTech has a path for you.
+            MakZeon has a path for you.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="/"
               className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm transition-all"
-              style={{ background: "#859D30", color: "#F3F4F6" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "#859D30")}
-              onMouseLeave={e => (e.currentTarget.style.background = "#859D30")}>
+              style={{ background: "#0EA5E9", color: "#F3F4F6" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "#0EA5E9")}
+              onMouseLeave={e => (e.currentTarget.style.background = "#0EA5E9")}>
               Explore Programs <ArrowRight size={15} />
             </a>
             <a href="/enterprise"
               className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm border-2 border-white text-white transition-all"
-              onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#859D30"; }}
+              onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#0EA5E9"; }}
               onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#fff"; }}>
               Enterprise Solutions
             </a>

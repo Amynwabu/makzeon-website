@@ -186,7 +186,7 @@ export default function WebinarRegistrationForm({
         onChange={value => set("marketingConsent", value)}
       >
         I would also like to receive future AI training and event updates from
-        UpskillinTech.
+        MakZeon.
       </Check>
       {mutation.error && (
         <p className="webinar-form__error" role="alert">

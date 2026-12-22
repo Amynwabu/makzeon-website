@@ -1,4 +1,4 @@
-# UpskillinTech - Home Page
+# MakZeon - Home Page
 
 **Source URL:** https://upskillai-acujws9f.manus.space/
 
@@ -57,7 +57,7 @@ AI should save time, not create confusion.
 
 ---
 
-## The UpskillinTech Method
+## The MakZeon Method
 
 ### 4-Stage Transformation Journey
 
@@ -106,7 +106,7 @@ Build AI-powered productivity systems.
 
 ### AI Transformation for Organizations
 
-UpskillinTech helps organizations:
+MakZeon helps organizations:
 - Train teams in AI productivity
 - Design AI workflows
 - Develop AI strategy
@@ -131,7 +131,7 @@ Live sessions and training.
 
 ## Community
 
-### Join the UpskillinTech Community
+### Join the MakZeon Community
 
 Learn, share workflows, and collaborate with professionals exploring AI.
 
@@ -148,7 +148,7 @@ Learn, share workflows, and collaborate with professionals exploring AI.
 ### Dr. Amaka Adiuku
 **Lecturer in AI | Robotics Researcher | Educator**
 
-UpskillinTech combines AI research, industry collaboration, and practical workflow innovation to help professionals, organizations, and communities thrive in an AI-powered world.
+MakZeon combines AI research, industry collaboration, and practical workflow innovation to help professionals, organizations, and communities thrive in an AI-powered world.
 
 ---
 
@@ -156,7 +156,7 @@ UpskillinTech combines AI research, industry collaboration, and practical workfl
 
 ### Stay Ahead in the AI Era
 
-Subscribe to the UpskillinTech newsletter for AI insights, workflows, and strategies.
+Subscribe to the MakZeon newsletter for AI insights, workflows, and strategies.
 
 ---
 
@@ -197,7 +197,7 @@ Join the next cohort and begin integrating AI into your daily work. Save hours e
 - AI Workflow Library
 
 #### About
-- About UpskillinTech
+- About MakZeon
 - Our Approach
 - Contact Us
 - Careers
@@ -213,7 +213,7 @@ Join the next cohort and begin integrating AI into your daily work. Save hours e
 - Terms of Service
 - Cookie Policy
 
-**Copyright:** © 2026 UpskillinTech. All rights reserved.
+**Copyright:** © 2026 MakZeon. All rights reserved.
 
 ---
 

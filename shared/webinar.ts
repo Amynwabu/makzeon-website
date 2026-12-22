@@ -69,7 +69,7 @@ export const AI_EMPLOYEE_WEBINAR_PLACEHOLDER: PublicWebinar = {
   description:
     "In one practical session, learn how to design an AI employee that supports customers, organises information and automates repetitive work without traditional coding.",
   format: "Free live online webinar",
-  speakerName: "UpskillinTech",
+  speakerName: "MakZeon",
   speakerTitle: "Practical AI education and transformation",
   speakerBiography:
     "The final speaker profile and photograph will be published when the event schedule is confirmed.",

@@ -72,11 +72,11 @@ export default function WebinarRegistration() {
   if (isSubmitted) {
     const session = SESSIONS[selectedSession];
     return (
-      <div className="min-h-screen flex items-center justify-center p-4" style={{ background: "linear-gradient(135deg, #859D30 0%, #111827 60%)" }}>
-        <Card className="max-w-2xl w-full bg-[#07100B]/97 shadow-2xl">
+      <div className="min-h-screen flex items-center justify-center p-4" style={{ background: "linear-gradient(135deg, #0EA5E9 0%, #111827 60%)" }}>
+        <Card className="max-w-2xl w-full bg-[#050D1A]/97 shadow-2xl">
           <CardHeader className="text-center space-y-4 pb-4">
-            <div className="mx-auto w-20 h-20 rounded-full flex items-center justify-center" style={{ background: "rgba(133, 157, 48,0.12)" }}>
-              <CheckCircle2 className="w-12 h-12" style={{ color: "#859D30" }} />
+            <div className="mx-auto w-20 h-20 rounded-full flex items-center justify-center" style={{ background: "rgba(14, 165, 233,0.12)" }}>
+              <CheckCircle2 className="w-12 h-12" style={{ color: "#0EA5E9" }} />
             </div>
             <CardTitle className="text-3xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>
               You're Registered!
@@ -86,9 +86,9 @@ export default function WebinarRegistration() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="rounded-xl p-5 space-y-3" style={{ background: "#07100B", border: "1px solid #1F2937" }}>
+            <div className="rounded-xl p-5 space-y-3" style={{ background: "#050D1A", border: "1px solid #1F2937" }}>
               <div className="flex items-center gap-2 font-semibold" style={{ color: "#F3F4F6", fontFamily: "'Sora', sans-serif" }}>
-                <Calendar className="w-4 h-4" style={{ color: "#859D30" }} /> {session.shortDate} · 2PM – 4PM Europe/London
+                <Calendar className="w-4 h-4" style={{ color: "#0EA5E9" }} /> {session.shortDate} · 2PM – 4PM Europe/London
               </div>
               <p className="text-sm" style={{ color: "#9CA3AF" }}>What happens next:</p>
               <ul className="space-y-2">
@@ -99,7 +99,7 @@ export default function WebinarRegistration() {
                   "Your free 1-on-1 AI Transformation Session will be booked after the class",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm" style={{ color: "#D1D5DB" }}>
-                    <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "#859D30" }} />
+                    <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "#0EA5E9" }} />
                     {item}
                   </li>
                 ))}
@@ -107,9 +107,9 @@ export default function WebinarRegistration() {
             </div>
             <p className="text-xs text-center" style={{ color: "#9CA3AF" }}>
               Can't find the email? Check your spam folder or contact{" "}
-              <a href="mailto:amaka.adiuku@gmail.com" style={{ color: "#859D30" }}>amaka.adiuku@gmail.com</a>
+              <a href="mailto:amaka.adiuku@gmail.com" style={{ color: "#0EA5E9" }}>amaka.adiuku@gmail.com</a>
             </p>
-            <Link href="/masterclass" className="block text-center text-sm font-semibold" style={{ color: "#859D30" }}>
+            <Link href="/masterclass" className="block text-center text-sm font-semibold" style={{ color: "#0EA5E9" }}>
               ← Back to Masterclass page
             </Link>
           </CardContent>
@@ -119,7 +119,7 @@ export default function WebinarRegistration() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: "linear-gradient(160deg, #07100B 0%, #111827 50%, #07100B 100%)" }}>
+    <div className="min-h-screen" style={{ background: "linear-gradient(160deg, #050D1A 0%, #111827 50%, #050D1A 100%)" }}>
       {/* Back link */}
       <div className="container pt-6">
         <Link href="/masterclass" className="inline-flex items-center gap-2 text-sm" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>
@@ -133,8 +133,8 @@ export default function WebinarRegistration() {
           {/* ── Left: Masterclass info ── */}
           <div className="text-white space-y-8">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: "rgba(133, 157, 48,0.20)", border: "1px solid rgba(133, 157, 48,0.35)" }}>
-              <Sparkles size={14} style={{ color: "#859D30" }} />
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: "rgba(14, 165, 233,0.20)", border: "1px solid rgba(14, 165, 233,0.35)" }}>
+              <Sparkles size={14} style={{ color: "#0EA5E9" }} />
               <span style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.8rem", fontWeight: 700, color: "#5EEAD4" }}>
                 AI Transformation Master Class — July 2026
               </span>
@@ -154,7 +154,7 @@ export default function WebinarRegistration() {
             <div className="flex flex-col sm:flex-row gap-3">
               {SESSIONS.map((s) => (
                 <div key={s.shortDate} className="flex items-center gap-3 rounded-xl px-4 py-3" style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)" }}>
-                  <Calendar size={16} style={{ color: "#859D30", flexShrink: 0 }} />
+                  <Calendar size={16} style={{ color: "#0EA5E9", flexShrink: 0 }} />
                   <div>
                     <div className="text-sm font-semibold" style={{ color: "#ffffff", fontFamily: "'Sora', sans-serif" }}>{s.shortDate}</div>
                     <div className="text-xs" style={{ color: "rgba(255,255,255,0.50)" }}>{MASTERCLASS_TIME}</div>
@@ -179,12 +179,12 @@ export default function WebinarRegistration() {
             </div>
 
             {/* 1-on-1 bonus */}
-            <div className="flex items-start gap-4 rounded-2xl p-5" style={{ background: "rgba(133, 157, 48,0.10)", border: "1px solid rgba(133, 157, 48,0.25)" }}>
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(133, 157, 48,0.20)" }}>
-                <Gift size={20} style={{ color: "#859D30" }} />
+            <div className="flex items-start gap-4 rounded-2xl p-5" style={{ background: "rgba(14, 165, 233,0.10)", border: "1px solid rgba(14, 165, 233,0.25)" }}>
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(14, 165, 233,0.20)" }}>
+                <Gift size={20} style={{ color: "#0EA5E9" }} />
               </div>
               <div>
-                <div className="font-bold mb-1" style={{ fontFamily: "'Sora', sans-serif", color: "#859D30" }}>Exclusive Bonus — Included Free</div>
+                <div className="font-bold mb-1" style={{ fontFamily: "'Sora', sans-serif", color: "#0EA5E9" }}>Exclusive Bonus — Included Free</div>
                 <div className="text-sm" style={{ color: "rgba(255,255,255,0.70)", lineHeight: 1.6 }}>
                   Every participant gets a free 1-on-1 AI Transformation Session — a personalised session tailored to your business, career, and goals.
                 </div>
@@ -196,7 +196,7 @@ export default function WebinarRegistration() {
           <div>
             <Card className="shadow-2xl" style={{ background: "rgba(255,255,255,0.97)" }}>
               <CardHeader className="space-y-3">
-                <div className="inline-block px-3 py-1 rounded-full text-xs font-bold w-fit" style={{ background: "rgba(133, 157, 48,0.12)", color: "#859D30", fontFamily: "'Sora', sans-serif" }}>
+                <div className="inline-block px-3 py-1 rounded-full text-xs font-bold w-fit" style={{ background: "rgba(14, 165, 233,0.12)", color: "#0EA5E9", fontFamily: "'Sora', sans-serif" }}>
                   Limited Seats Available
                 </div>
                 <CardTitle style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.6rem", color: "#F3F4F6" }}>
@@ -217,12 +217,12 @@ export default function WebinarRegistration() {
                         onClick={() => setSelectedSession(i)}
                         className="w-full flex items-center gap-3 rounded-xl border p-3 text-left transition-all text-sm"
                         style={{
-                          borderColor: selectedSession === i ? "#859D30" : "#E5E7EB",
-                          background: selectedSession === i ? "rgba(133, 157, 48,0.06)" : "#fff",
+                          borderColor: selectedSession === i ? "#0EA5E9" : "#E5E7EB",
+                          background: selectedSession === i ? "rgba(14, 165, 233,0.06)" : "#fff",
                         }}
                       >
-                        <div className="w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center" style={{ borderColor: selectedSession === i ? "#859D30" : "#D1D5DB" }}>
-                          {selectedSession === i && <div className="w-2 h-2 rounded-full" style={{ background: "#859D30" }} />}
+                        <div className="w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center" style={{ borderColor: selectedSession === i ? "#0EA5E9" : "#D1D5DB" }}>
+                          {selectedSession === i && <div className="w-2 h-2 rounded-full" style={{ background: "#0EA5E9" }} />}
                         </div>
                         <div>
                           <div className="font-semibold" style={{ color: "#F3F4F6", fontFamily: "'Sora', sans-serif" }}>{s.label}</div>
@@ -234,9 +234,9 @@ export default function WebinarRegistration() {
                 </div>
 
                 {/* Meta */}
-                <div className="flex items-center gap-3 pt-1 rounded-xl p-3" style={{ background: "#07100B", border: "1px solid #1F2937" }}>
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: "rgba(133, 157, 48,0.12)" }}>
-                    <Users size={16} style={{ color: "#859D30" }} />
+                <div className="flex items-center gap-3 pt-1 rounded-xl p-3" style={{ background: "#050D1A", border: "1px solid #1F2937" }}>
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: "rgba(14, 165, 233,0.12)" }}>
+                    <Users size={16} style={{ color: "#0EA5E9" }} />
                   </div>
                   <div className="text-sm">
                     <div className="font-semibold" style={{ color: "#F3F4F6" }}>{MASTERCLASS_PRICE}</div>
@@ -271,7 +271,7 @@ export default function WebinarRegistration() {
                   <Button
                     type="submit"
                     className="w-full text-white font-bold py-6 text-base"
-                    style={{ background: "linear-gradient(135deg, #859D30 0%, #859D30 100%)", border: "none", fontFamily: "'Sora', sans-serif" }}
+                    style={{ background: "linear-gradient(135deg, #0EA5E9 0%, #0EA5E9 100%)", border: "none", fontFamily: "'Sora', sans-serif" }}
                     disabled={registerMutation.isPending}
                   >
                     {registerMutation.isPending ? "Registering…" : `Reserve My Seat — ${MASTERCLASS_PRICE}`}

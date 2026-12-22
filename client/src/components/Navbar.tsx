@@ -5,14 +5,17 @@ import Logo from "@/components/Logo";
 
 const mainLinks = [
   { label: "Home", href: "/" },
-  { label: "Learn AI", href: "/programs" },
+  { label: "What We Do", href: "/services" },
+  { label: "Training", href: "/training" },
+  { label: "Workshops", href: "/workshops" },
   { label: "AI for Business", href: "/enterprise" },
-  { label: "Consultancy", href: "/consult" },
   { label: "About", href: "/about" },
 ];
 
 const resources = [
   { label: "Resources Hub", href: "/resources" },
+  { label: "Programmes & Courses", href: "/programs" },
+  { label: "Consultancy", href: "/consult" },
   { label: "AI Guides", href: "/resources/ai-guides" },
   { label: "Webinars", href: "/resources/webinars" },
   { label: "Blog", href: "/resources/blog" },
@@ -36,7 +39,7 @@ function NavLink({
       onClick={onClick}
       className={`${mobile ? "block rounded-lg px-3 py-3" : ""} font-semibold transition-colors`}
       style={{
-        color: active ? "#9bb63b" : "#f5f5f7",
+        color: active ? "#38BDF8" : "#f5f5f7",
         background: mobile && active ? "#22222b" : "transparent",
         textDecoration: "none",
       }}
@@ -65,7 +68,7 @@ export default function Navbar() {
           <div className="relative">
             <button
               type="button"
-              className="flex items-center gap-1 font-semibold text-[#f5f5f7] hover:text-[#9bb63b]"
+              className="flex items-center gap-1 font-semibold text-[#f5f5f7] hover:text-[#38BDF8]"
               aria-expanded={resourcesOpen}
               onClick={() => setResourcesOpen(value => !value)}
             >

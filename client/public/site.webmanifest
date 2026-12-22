@@ -1,6 +1,6 @@
 {
-  "name": "UpskillinTech",
-  "short_name": "UpskillinTech",
+  "name": "MakZeon",
+  "short_name": "MakZeon",
   "icons": [
     {
       "src": "/android-chrome-192x192.png?v=3",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#0B0F13",
+  "theme_color": "#050D1A",
   "background_color": "#FFFFFF",
   "display": "standalone"
 }

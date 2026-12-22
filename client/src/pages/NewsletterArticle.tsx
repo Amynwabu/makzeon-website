@@ -22,8 +22,8 @@ const ARTICLES: Record<string, {
 }> = {
   "most-professionals-are-using-ai-wrong": {
     title: "Most Professionals Are Using AI Wrong",
-    date: "March 2026", readTime: "5 min read", author: "UpskillinTech Team",
-    tag: "Featured Insight", tagColor: "#859D30",
+    date: "March 2026", readTime: "5 min read", author: "MakZeon Team",
+    tag: "Featured Insight", tagColor: "#0EA5E9",
     sections: [
       {
         type: "insight",
@@ -48,12 +48,12 @@ const ARTICLES: Record<string, {
       {
         type: "community",
         title: "Community Update: March Masterclass Recap",
-        content: `Last week's masterclass on "AI for Client Communication" drew over 200 professionals from around the world. The session covered how to use AI to draft client proposals, handle objections, and write follow-up emails that actually get responses.\n\nThe most popular takeaway? A simple prompt template for turning rough meeting notes into polished client summaries in under 3 minutes. We've added it to the AI Workflow Library — check it out at upskillintech.com/resources/workflows.\n\nNext masterclass: **"AI for Data Analysis Without Coding"** — April 10th, 6pm GMT. Register free at upskillintech.com/community.`,
+        content: `Last week's masterclass on "AI for Client Communication" drew over 200 professionals from around the world. The session covered how to use AI to draft client proposals, handle objections, and write follow-up emails that actually get responses.\n\nThe most popular takeaway? A simple prompt template for turning rough meeting notes into polished client summaries in under 3 minutes. We've added it to the AI Workflow Library — check it out at makzeon.com/resources/workflows.\n\nNext masterclass: **"AI for Data Analysis Without Coding"** — April 10th, 6pm GMT. Register free at makzeon.com/community.`,
       },
       {
         type: "resource",
         title: "Recommended Resource: Free AI Productivity Guide",
-        content: `If you're just getting started with AI in your professional life, our free guide "The AI-Enabled Professional Starter Kit" is the best place to begin. It covers:\n\n- The 5 AI tools every professional needs in 2026\n- 10 ready-to-use prompt templates for common work tasks\n- A 30-day AI integration roadmap\n- How to measure your AI productivity gains\n\nDownload it free at upskillintech.com/resources/ai-guides. Over 2,000 professionals have already used it to kickstart their AI journey.`,
+        content: `If you're just getting started with AI in your professional life, our free guide "The AI-Enabled Professional Starter Kit" is the best place to begin. It covers:\n\n- The 5 AI tools every professional needs in 2026\n- 10 ready-to-use prompt templates for common work tasks\n- A 30-day AI integration roadmap\n- How to measure your AI productivity gains\n\nDownload it free at makzeon.com/resources/ai-guides. Over 2,000 professionals have already used it to kickstart their AI journey.`,
       },
     ],
     relatedSlugs: [
@@ -65,8 +65,8 @@ const ARTICLES: Record<string, {
 
   "5-ai-workflows-that-save-professionals-10-hours-a-week": {
     title: "5 AI Workflows That Save Professionals 10 Hours a Week",
-    date: "February 2026", readTime: "7 min read", author: "UpskillinTech Team",
-    tag: "Workflow Guide", tagColor: "#859D30",
+    date: "February 2026", readTime: "7 min read", author: "MakZeon Team",
+    tag: "Workflow Guide", tagColor: "#0EA5E9",
     sections: [
       {
         type: "insight",
@@ -96,7 +96,7 @@ const ARTICLES: Record<string, {
       {
         type: "resource",
         title: "Recommended Resource: AI Workflow Library",
-        content: `All five workflows mentioned in this edition — plus 20 more — are available in full detail in the UpskillinTech AI Workflow Library. Each workflow includes the exact prompts to use, the tools required, and a time-saving estimate.\n\nVisit upskillintech.com/resources/workflows to access the full library. It's free and updated monthly with new workflows from our professional community.`,
+        content: `All five workflows mentioned in this edition — plus 20 more — are available in full detail in the MakZeon AI Workflow Library. Each workflow includes the exact prompts to use, the tools required, and a time-saving estimate.\n\nVisit makzeon.com/resources/workflows to access the full library. It's free and updated monthly with new workflows from our professional community.`,
       },
     ],
     relatedSlugs: [
@@ -108,8 +108,8 @@ const ARTICLES: Record<string, {
 
   "the-ai-leadership-gap-why-managers-need-ai-skills-now": {
     title: "The AI Leadership Gap: Why Managers Need AI Skills Now",
-    date: "January 2026", readTime: "6 min read", author: "UpskillinTech Team",
-    tag: "Leadership", tagColor: "#859D30",
+    date: "January 2026", readTime: "6 min read", author: "MakZeon Team",
+    tag: "Leadership", tagColor: "#0EA5E9",
     sections: [
       {
         type: "insight",
@@ -134,12 +134,12 @@ const ARTICLES: Record<string, {
       {
         type: "community",
         title: "Community Update: AI Leadership Cohort",
-        content: `We're launching a dedicated AI Leadership cohort in April 2026 for managers, directors, and executives who want to lead AI adoption in their organisations.\n\nThe 6-week programme covers: understanding AI capabilities and limitations, building an AI strategy for your team, managing AI-assisted workflows, ethical AI use in the workplace, and measuring AI ROI.\n\nEarly bird places are limited. Register your interest at upskillintech.com/programs.`,
+        content: `We're launching a dedicated AI Leadership cohort in April 2026 for managers, directors, and executives who want to lead AI adoption in their organisations.\n\nThe 6-week programme covers: understanding AI capabilities and limitations, building an AI strategy for your team, managing AI-assisted workflows, ethical AI use in the workplace, and measuring AI ROI.\n\nEarly bird places are limited. Register your interest at makzeon.com/programs.`,
       },
       {
         type: "resource",
         title: "Recommended Resource: AI Leadership Framework",
-        content: `Download our free "AI Leadership Framework" guide — a practical toolkit for managers navigating AI adoption in their teams. It includes a team AI readiness assessment, a 90-day AI integration roadmap, conversation guides for introducing AI to resistant team members, and a metrics dashboard template for tracking AI productivity gains.\n\nAvailable free at upskillintech.com/resources/ai-guides.`,
+        content: `Download our free "AI Leadership Framework" guide — a practical toolkit for managers navigating AI adoption in their teams. It includes a team AI readiness assessment, a 90-day AI integration roadmap, conversation guides for introducing AI to resistant team members, and a metrics dashboard template for tracking AI productivity gains.\n\nAvailable free at makzeon.com/resources/ai-guides.`,
       },
     ],
     relatedSlugs: [
@@ -151,8 +151,8 @@ const ARTICLES: Record<string, {
 
   "how-to-build-your-first-ai-powered-productivity-system": {
     title: "How to Build Your First AI-Powered Productivity System",
-    date: "December 2025", readTime: "8 min read", author: "UpskillinTech Team",
-    tag: "Beginner Guide", tagColor: "#859D30",
+    date: "December 2025", readTime: "8 min read", author: "MakZeon Team",
+    tag: "Beginner Guide", tagColor: "#0EA5E9",
     sections: [
       {
         type: "insight",
@@ -177,12 +177,12 @@ const ARTICLES: Record<string, {
       {
         type: "community",
         title: "Community Update: January Cohort Results",
-        content: `The January AI-Enabled Professional cohort wrapped up last week with remarkable results. Participants reported an average of 8.5 hours saved per week after completing the 6-week programme. Three participants used their new AI skills to launch side projects. Two received promotions after demonstrating AI-driven productivity improvements to their managers.\n\nThe next cohort starts in March. Places are limited to 50 participants to maintain the quality of coaching and community support. Register at upskillintech.com/programs.`,
+        content: `The January AI-Enabled Professional cohort wrapped up last week with remarkable results. Participants reported an average of 8.5 hours saved per week after completing the 6-week programme. Three participants used their new AI skills to launch side projects. Two received promotions after demonstrating AI-driven productivity improvements to their managers.\n\nThe next cohort starts in March. Places are limited to 50 participants to maintain the quality of coaching and community support. Register at makzeon.com/programs.`,
       },
       {
         type: "resource",
         title: "Recommended Resource: 30-Day AI Integration Roadmap",
-        content: `Our free "30-Day AI Integration Roadmap" is the most popular resource we've ever published. It gives you a day-by-day plan for building AI into your professional life — starting from zero and ending with a fully integrated AI workflow system.\n\nWeek 1: Foundation tools and basic prompting\nWeek 2: Your first AI workflows\nWeek 3: Advanced prompting and automation\nWeek 4: Measuring results and optimising your system\n\nDownload it free at upskillintech.com/resources/ai-guides.`,
+        content: `Our free "30-Day AI Integration Roadmap" is the most popular resource we've ever published. It gives you a day-by-day plan for building AI into your professional life — starting from zero and ending with a fully integrated AI workflow system.\n\nWeek 1: Foundation tools and basic prompting\nWeek 2: Your first AI workflows\nWeek 3: Advanced prompting and automation\nWeek 4: Measuring results and optimising your system\n\nDownload it free at makzeon.com/resources/ai-guides.`,
       },
     ],
     relatedSlugs: [
@@ -194,8 +194,8 @@ const ARTICLES: Record<string, {
 
   "ai-tools-for-educators-and-community-leaders": {
     title: "AI Tools for Educators and Community Leaders",
-    date: "November 2025", readTime: "5 min read", author: "UpskillinTech Team",
-    tag: "Education & Leadership", tagColor: "#859D30",
+    date: "November 2025", readTime: "5 min read", author: "MakZeon Team",
+    tag: "Education & Leadership", tagColor: "#0EA5E9",
     sections: [
       {
         type: "insight",
@@ -220,12 +220,12 @@ const ARTICLES: Record<string, {
       {
         type: "community",
         title: "Community Update: AI for Faith Communities",
-        content: `We're excited to announce a new programme specifically designed for pastors, church leaders, and faith community organisers: "AI for Faith Communities."\n\nThe programme covers: using AI for sermon preparation and research, AI-powered pastoral care communications, building community engagement systems, and using AI for outreach and evangelism.\n\nThe first cohort starts in February 2026. Register your interest at upskillintech.com/programs.`,
+        content: `We're excited to announce a new programme specifically designed for pastors, church leaders, and faith community organisers: "AI for Faith Communities."\n\nThe programme covers: using AI for sermon preparation and research, AI-powered pastoral care communications, building community engagement systems, and using AI for outreach and evangelism.\n\nThe first cohort starts in February 2026. Register your interest at makzeon.com/programs.`,
       },
       {
         type: "resource",
         title: "Recommended Resource: AI for Educators Guide",
-        content: `Our free "AI for Educators" guide is specifically designed for teachers, trainers, and community educators. It includes 20 ready-to-use prompt templates for lesson planning, assessment creation, parent communication, and student feedback.\n\nDownload it free at upskillintech.com/resources/ai-guides. We've also created a dedicated section in the AI Workflow Library with workflows specifically for educational contexts.`,
+        content: `Our free "AI for Educators" guide is specifically designed for teachers, trainers, and community educators. It includes 20 ready-to-use prompt templates for lesson planning, assessment creation, parent communication, and student feedback.\n\nDownload it free at makzeon.com/resources/ai-guides. We've also created a dedicated section in the AI Workflow Library with workflows specifically for educational contexts.`,
       },
     ],
     relatedSlugs: [
@@ -237,18 +237,18 @@ const ARTICLES: Record<string, {
 };
 
 const ALL_EDITIONS = [
-  { slug: "most-professionals-are-using-ai-wrong", title: "Most Professionals Are Using AI Wrong", date: "March 2026", readTime: "5 min read", tag: "Featured Insight", tagColor: "#859D30" },
-  { slug: "5-ai-workflows-that-save-professionals-10-hours-a-week", title: "5 AI Workflows That Save Professionals 10 Hours a Week", date: "February 2026", readTime: "7 min read", tag: "Workflow Guide", tagColor: "#859D30" },
-  { slug: "the-ai-leadership-gap-why-managers-need-ai-skills-now", title: "The AI Leadership Gap: Why Managers Need AI Skills Now", date: "January 2026", readTime: "6 min read", tag: "Leadership", tagColor: "#859D30" },
-  { slug: "how-to-build-your-first-ai-powered-productivity-system", title: "How to Build Your First AI-Powered Productivity System", date: "December 2025", readTime: "8 min read", tag: "Beginner Guide", tagColor: "#859D30" },
-  { slug: "ai-tools-for-educators-and-community-leaders", title: "AI Tools for Educators and Community Leaders", date: "November 2025", readTime: "5 min read", tag: "Education & Leadership", tagColor: "#859D30" },
+  { slug: "most-professionals-are-using-ai-wrong", title: "Most Professionals Are Using AI Wrong", date: "March 2026", readTime: "5 min read", tag: "Featured Insight", tagColor: "#0EA5E9" },
+  { slug: "5-ai-workflows-that-save-professionals-10-hours-a-week", title: "5 AI Workflows That Save Professionals 10 Hours a Week", date: "February 2026", readTime: "7 min read", tag: "Workflow Guide", tagColor: "#0EA5E9" },
+  { slug: "the-ai-leadership-gap-why-managers-need-ai-skills-now", title: "The AI Leadership Gap: Why Managers Need AI Skills Now", date: "January 2026", readTime: "6 min read", tag: "Leadership", tagColor: "#0EA5E9" },
+  { slug: "how-to-build-your-first-ai-powered-productivity-system", title: "How to Build Your First AI-Powered Productivity System", date: "December 2025", readTime: "8 min read", tag: "Beginner Guide", tagColor: "#0EA5E9" },
+  { slug: "ai-tools-for-educators-and-community-leaders", title: "AI Tools for Educators and Community Leaders", date: "November 2025", readTime: "5 min read", tag: "Education & Leadership", tagColor: "#0EA5E9" },
 ];
 
 const SECTION_ICONS: Record<string, React.ElementType> = {
   insight: Lightbulb, tip: Zap, tool: BarChart2, workflow: BookOpen, community: Users, resource: Mail,
 };
 const SECTION_COLORS: Record<string, string> = {
-  insight: "#859D30", tip: "#859D30", tool: "#859D30", workflow: "#859D30", community: "#859D30", resource: "#859D30",
+  insight: "#0EA5E9", tip: "#0EA5E9", tool: "#0EA5E9", workflow: "#0EA5E9", community: "#0EA5E9", resource: "#0EA5E9",
 };
 
 export default function NewsletterArticle() {
@@ -271,7 +271,7 @@ export default function NewsletterArticle() {
           <div className="text-center py-20">
             <h1 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>Edition Not Found</h1>
             <p className="text-lg mb-8" style={{ color: "#9CA3AF" }}>This newsletter edition doesn't exist or has been moved.</p>
-            <Link href="/newsletter" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white" style={{ background: "#859D30" }}>
+            <Link href="/newsletter" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white" style={{ background: "#0EA5E9" }}>
               ← Back to Newsletter
             </Link>
           </div>
@@ -289,12 +289,12 @@ export default function NewsletterArticle() {
       <main className="flex-1 pt-[72px]">
 
         {/* ── Breadcrumb ── */}
-        <div style={{ background: "#07100B", borderBottom: "1px solid #1F2937", padding: "14px 0" }}>
+        <div style={{ background: "#050D1A", borderBottom: "1px solid #1F2937", padding: "14px 0" }}>
           <div className="container">
             <div className="flex items-center gap-2 text-sm" style={{ color: "#9CA3AF" }}>
-              <Link href="/resources" style={{ color: "#859D30", textDecoration: "none" }}>Resources</Link>
+              <Link href="/resources" style={{ color: "#0EA5E9", textDecoration: "none" }}>Resources</Link>
               <ChevronRight size={14} />
-              <Link href="/newsletter" style={{ color: "#859D30", textDecoration: "none" }}>Newsletter</Link>
+              <Link href="/newsletter" style={{ color: "#0EA5E9", textDecoration: "none" }}>Newsletter</Link>
               <ChevronRight size={14} />
               <span style={{ color: "#D1D5DB" }}>{article.title}</span>
             </div>
@@ -302,7 +302,7 @@ export default function NewsletterArticle() {
         </div>
 
         {/* ── Article Header ── */}
-        <section style={{ background: "linear-gradient(135deg, #F4F7EA 0%, #F4F7EA 60%, #F4F7EA 100%)", padding: "60px 0 50px" }}>
+        <section style={{ background: "linear-gradient(135deg, #E0F2FE 0%, #E0F2FE 60%, #E0F2FE 100%)", padding: "60px 0 50px" }}>
           <div className="container">
             <div className="max-w-3xl mx-auto">
               <div className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-5"
@@ -322,12 +322,12 @@ export default function NewsletterArticle() {
         </section>
 
         {/* ── Article Body ── */}
-        <section style={{ background: "#07100B", padding: "60px 0" }}>
+        <section style={{ background: "#050D1A", padding: "60px 0" }}>
           <div className="container">
             <div className="max-w-3xl mx-auto">
               {article.sections.map((section, i) => {
                 const Icon = SECTION_ICONS[section.type] || Lightbulb;
-                const color = SECTION_COLORS[section.type] || "#859D30";
+                const color = SECTION_COLORS[section.type] || "#0EA5E9";
                 return (
                   <div key={i} className="mb-10 rounded-2xl p-8"
                     style={{ border: `1.5px solid ${color}30`, background: `${color}08` }}>
@@ -355,12 +355,12 @@ export default function NewsletterArticle() {
         </section>
 
         {/* ── CTA Section ── */}
-        <section style={{ background: "#07100B", padding: "60px 0" }}>
+        <section style={{ background: "#050D1A", padding: "60px 0" }}>
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <div className="rounded-2xl p-10 text-center" style={{ background: "linear-gradient(135deg, #111827, #07100B)" }}>
+              <div className="rounded-2xl p-10 text-center" style={{ background: "linear-gradient(135deg, #111827, #050D1A)" }}>
                 <h3 className="font-bold text-white mb-3" style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.6rem" }}>
-                  Explore UpskillinTech
+                  Explore MakZeon
                 </h3>
                 <p className="mb-8" style={{ color: "rgba(255,255,255,0.65)", fontSize: "1rem" }}>
                   Ready to go deeper? Join a programme, connect with the community, or subscribe for weekly insights.
@@ -368,7 +368,7 @@ export default function NewsletterArticle() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link href="/programs"
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-white transition-all hover:opacity-90"
-                    style={{ background: "linear-gradient(135deg, #859D30, #859D30)" }}>
+                    style={{ background: "linear-gradient(135deg, #0EA5E9, #0EA5E9)" }}>
                     Explore Programs <ArrowRight size={16} />
                   </Link>
                   <Link href="/community"
@@ -385,7 +385,7 @@ export default function NewsletterArticle() {
               </div>
 
               {/* Mini subscribe form */}
-              <div className="mt-8 rounded-2xl p-8" style={{ border: "1.5px solid #1F2937", background: "#07100B" }}>
+              <div className="mt-8 rounded-2xl p-8" style={{ border: "1.5px solid #1F2937", background: "#050D1A" }}>
                 <h4 className="font-bold mb-2" style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.1rem", color: "#F3F4F6" }}>
                   Enjoyed this edition?
                 </h4>
@@ -406,7 +406,7 @@ export default function NewsletterArticle() {
                     />
                     <button type="submit" disabled={subscribe.isPending}
                       className="px-6 py-3 rounded-xl font-bold text-white transition-all hover:opacity-90 disabled:opacity-60"
-                      style={{ background: "#859D30", whiteSpace: "nowrap" }}>
+                      style={{ background: "#0EA5E9", whiteSpace: "nowrap" }}>
                       {subscribe.isPending ? "..." : "Subscribe"}
                     </button>
                   </form>
@@ -418,7 +418,7 @@ export default function NewsletterArticle() {
 
         {/* ── Related Articles ── */}
         {relatedArticles.length > 0 && (
-          <section style={{ background: "#07100B", padding: "60px 0" }}>
+          <section style={{ background: "#050D1A", padding: "60px 0" }}>
             <div className="container">
               <div className="max-w-3xl mx-auto">
                 <h3 className="font-bold mb-8" style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.5rem", color: "#F3F4F6" }}>

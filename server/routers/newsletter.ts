@@ -44,7 +44,7 @@ export const newsletterRouter = router({
       // Always notify owner
       await notifyOwner({
         title: `📧 New Newsletter Subscriber — ${input.email}`,
-        content: `A new subscriber has joined the UpskillinTech newsletter.\n\nName: ${name}\nEmail: ${input.email}${role}\n\nPlease add them to the mailing list at info@upskillintech.com.`,
+        content: `A new subscriber has joined the MakZeon newsletter.\n\nName: ${name}\nEmail: ${input.email}${role}\n\nPlease add them to the mailing list at info@makzeon.com.`,
       });
 
       return { success: true };

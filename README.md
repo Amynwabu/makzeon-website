@@ -1,12 +1,12 @@
-# UpskillinTech
+# MakZeon
 
-![UpskillinTech Logo](https://upskillintech.com/logo.png)
+![MakZeon Logo](https://makzeon.com/logo.png)
 
 > AI transformation ecosystem offering education, consultancy, community, and business tools to help individuals and organizations adopt AI, automate workflows, and upskill teams.
 
-## 🌟 About UpskillinTech
+## 🌟 About MakZeon
 
-UpskillinTech is a comprehensive platform designed to empower small business owners, professionals, and organizations to harness the power of AI. We bridge the gap between AI innovation and practical implementation, making cutting-edge technology accessible to everyone.
+MakZeon is a comprehensive platform designed to empower small business owners, professionals, and organizations to harness the power of AI. We bridge the gap between AI innovation and practical implementation, making cutting-edge technology accessible to everyone.
 
 ### Our Mission
 
@@ -76,7 +76,7 @@ upskillintech/
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/Amynwabu/upskillintech.git
+git clone https://github.com/Amynwabu/makzeon-website.git
 cd upskillintech
 ```
 
@@ -142,9 +142,9 @@ We welcome contributions from the community! Please read our [Contributing Guide
 
 ## 📞 Contact & Support
 
-- **Website**: [upskillintech.com](https://upskillintech.com)
-- **Email**: support@upskillintech.com
-- **YouTube**: [@UpskillinTech](https://youtube.com/@upskillintech)
+- **Website**: [makzeon.com](https://makzeon.com)
+- **Email**: support@makzeon.com
+- **YouTube**: [@MakZeon](https://youtube.com/@upskillintech)
 - **TikTok**: [@upskillintech](https://tiktok.com/@upskillintech)
 - **Instagram**: [@upskillintech](https://instagram.com/upskillintech)
 
@@ -166,6 +166,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**Made with ❤️ by the UpskillinTech Team**
+**Made with ❤️ by the MakZeon Team**
 
 *Empowering the future, one skill at a time.*

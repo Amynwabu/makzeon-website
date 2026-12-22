@@ -84,7 +84,7 @@ function token() {
 
 function hashIp(value?: string) {
   if (!value) return null;
-  const salt = process.env.WEBINAR_IP_HASH_SALT ?? "upskillintech-webinar";
+  const salt = process.env.WEBINAR_IP_HASH_SALT ?? "makzeon-webinar";
   return createHash("sha256").update(`${salt}:${value}`).digest("hex");
 }
 

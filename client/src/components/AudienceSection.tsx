@@ -15,7 +15,7 @@ const audiences = [
     ],
     cta: "Start with Everyday AI",
     href: "#programs",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
   {
     icon: Briefcase,
@@ -31,7 +31,7 @@ const audiences = [
     ],
     cta: "Explore AI for Solopreneurs",
     href: "#programs",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
   {
     icon: Store,
@@ -47,7 +47,7 @@ const audiences = [
     ],
     cta: "Explore AI for Business Owners",
     href: "#programs",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
   {
     icon: Users,
@@ -63,7 +63,7 @@ const audiences = [
     ],
     cta: "Explore Team AI Adoption",
     href: "/enterprise",
-    color: "#859D30",
+    color: "#0EA5E9",
   },
 ];
 
@@ -71,7 +71,7 @@ export default function AudienceSection() {
   return (
     <section
       id="who-its-for"
-      aria-label="Who UpskillinTech is for"
+      aria-label="Who MakZeon is for"
       className="section-py"
       style={{ background: "#111118" }}
     >
@@ -101,7 +101,7 @@ export default function AudienceSection() {
             }}
           >
             Whether you are a professional, a solopreneur or leading a
-            distributed team, UpskillinTech helps you apply AI to real work.
+            distributed team, MakZeon helps you apply AI to real work.
           </p>
         </div>
 

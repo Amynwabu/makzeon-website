@@ -2,7 +2,7 @@
 
 ## Migration Complete ✅
 
-Your UpskillinTech repository has been successfully configured for automated deployment from GitHub!
+Your MakZeon repository has been successfully configured for automated deployment from GitHub!
 
 ## What Was Done
 
@@ -36,7 +36,7 @@ To enable automatic deployment, you must add GitHub Secrets with your Hostinger 
 
 ### Step 1: Access Repository Settings
 
-1. Go to your repository: `https://github.com/Amynwabu/upskillintech`
+1. Go to your repository: `https://github.com/Amynwabu/makzeon-website`
 2. Click **Settings** (top right)
 3. In the left sidebar, click **Secrets and variables** → **Actions**
 
@@ -59,7 +59,7 @@ Create these secrets by clicking **New repository secret**:
    - Get this from: Hostinger control panel → FTP Accounts
 
 4. **VITE_API_URL** (Optional)
-   - Value: Your production API URL (e.g., `https://api.upskillintech.com`)
+   - Value: Your production API URL (e.g., `https://api.makzeon.com`)
    - Default: `http://localhost:3000` (won't work in production)
 
 ### Step 3: Verify Secrets
@@ -104,7 +104,7 @@ Website updated with new version
 After a successful deployment:
 1. Wait 1-2 minutes for files to sync
 2. Clear your browser cache (Ctrl+Shift+Delete)
-3. Visit `https://upskillintech.com` to see updates
+3. Visit `https://makzeon.com` to see updates
 
 ## Understanding the Workflow Files
 

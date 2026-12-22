@@ -85,9 +85,9 @@ export default function WebinarAiEmployee({
 
   useEffect(() => {
     document.title =
-      "Build Your First AI Employee Without Coding | Free UpskillinTech Webinar";
+      "Build Your First AI Employee Without Coding | Free MakZeon Webinar";
     const description =
-      "Learn how to build an AI employee that handles repetitive work without traditional coding in this free live UpskillinTech webinar.";
+      "Learn how to build an AI employee that handles repetitive work without traditional coding in this free live MakZeon webinar.";
     let meta = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]'
     );
@@ -113,8 +113,8 @@ export default function WebinarAiEmployee({
         eventStatus: "https://schema.org/EventScheduled",
         organizer: {
           "@type": "Organization",
-          name: "UpskillinTech",
-          url: "https://upskillintech.com",
+          name: "MakZeon",
+          url: "https://makzeon.com",
         },
       });
       document.getElementById(schema.id)?.remove();
@@ -313,11 +313,11 @@ export default function WebinarAiEmployee({
           <Logo variant="dark-background" />
           <div>
             <Link href="/webinar/ai-employee/privacy">Privacy</Link>
-            <a href="mailto:hello@upskillintech.com">
-              <Mail size={15} /> hello@upskillintech.com
+            <a href="mailto:info@makzeon.com">
+              <Mail size={15} /> info@makzeon.com
             </a>
           </div>
-          <small>© {new Date().getFullYear()} UpskillinTech</small>
+          <small>© {new Date().getFullYear()} MakZeon</small>
         </div>
       </footer>
 

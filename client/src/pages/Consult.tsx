@@ -66,7 +66,7 @@ export default function Consult() {
       ],
       duration: "3-6 months",
       pricing: "From $5,000",
-      color: "from-[#859D30] to-[#859D30]",
+      color: "from-[#0EA5E9] to-[#0EA5E9]",
     },
     {
       id: "school",
@@ -82,7 +82,7 @@ export default function Consult() {
       ],
       duration: "4-8 months",
       pricing: "From $8,000",
-      color: "from-[#859D30] to-[#859D30]",
+      color: "from-[#0EA5E9] to-[#0EA5E9]",
     },
     {
       id: "ministry",
@@ -98,7 +98,7 @@ export default function Consult() {
       ],
       duration: "2-4 months",
       pricing: "From $3,500",
-      color: "from-green-500 to-[#859D30]",
+      color: "from-green-500 to-[#0EA5E9]",
     },
   ];
 
@@ -164,7 +164,7 @@ export default function Consult() {
       
       <main className="flex-1 pt-[72px] pb-12">
         {/* Hero Section */}
-        <section className="py-16 min-h-[400px]" style={{ background: "linear-gradient(135deg, #F4F7EA 0%, #F4F7EA 45%, #F4F7EA 100%)" }}>
+        <section className="py-16 min-h-[400px]" style={{ background: "linear-gradient(135deg, #E0F2FE 0%, #E0F2FE 45%, #E0F2FE 100%)" }}>
           <div className="container">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
@@ -326,8 +326,8 @@ export default function Consult() {
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-12 h-12 rounded-full bg-[#F4F7EA] flex items-center justify-center">
-                      <Building2 className="text-[#859D30]" size={24} />
+                    <div className="w-12 h-12 rounded-full bg-[#E0F2FE] flex items-center justify-center">
+                      <Building2 className="text-[#0EA5E9]" size={24} />
                     </div>
                     <div>
                       <CardTitle className="text-lg">Tech Startup</CardTitle>
@@ -337,7 +337,7 @@ export default function Consult() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-4">
-                    "UpskillinTech helped us automate our customer service, reducing response time by 70% and saving 20 hours per week."
+                    "MakZeon helped us automate our customer service, reducing response time by 70% and saving 20 hours per week."
                   </p>
                   <div className="flex gap-4 text-sm">
                     <div>
@@ -355,8 +355,8 @@ export default function Consult() {
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-12 h-12 rounded-full bg-[#F4F7EA] flex items-center justify-center">
-                      <School className="text-[#859D30]" size={24} />
+                    <div className="w-12 h-12 rounded-full bg-[#E0F2FE] flex items-center justify-center">
+                      <School className="text-[#0EA5E9]" size={24} />
                     </div>
                     <div>
                       <CardTitle className="text-lg">Private School</CardTitle>
@@ -414,7 +414,7 @@ export default function Consult() {
         </section>
 
         {/* CTA */}
-        <section className="py-16" style={{ background: "linear-gradient(90deg, #859D30 0%, #859D30 50%, #859D30 100%)" }}>
+        <section className="py-16" style={{ background: "linear-gradient(90deg, #0EA5E9 0%, #0EA5E9 50%, #0EA5E9 100%)" }}>
           <div className="container">
             <div className="max-w-3xl mx-auto text-center text-primary-foreground">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">

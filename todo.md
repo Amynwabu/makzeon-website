@@ -1,4 +1,4 @@
-# UpskillinTech Hub - Project TODO
+# MakZeon Hub - Project TODO
 
 ## Phase 1: Project Setup
 - [x] Initialize web development project
@@ -333,7 +333,7 @@
 
 ### Backend Certificate Generation
 - [x] Install PDF generation library (pdfkit)
-- [x] Create certificate template with UpskillinTech branding
+- [x] Create certificate template with MakZeon branding
 - [x] Add course name, student name, completion date, instructor signature
 - [x] Include certificate ID and verification URL
 - [x] Use green/teal/cyan/yellow gradient color scheme
@@ -361,7 +361,7 @@
 - [ ] Add certificate generation trigger on course completion
 
 ### Certificate Design
-- [ ] Professional layout with UpskillinTech branding
+- [ ] Professional layout with MakZeon branding
 - [ ] Green/teal/cyan gradient color scheme
 - [ ] Course title and completion date
 - [ ] Student name prominently displayed
@@ -721,7 +721,7 @@
 - [x] Install @sendgrid/mail npm package
 - [x] Request SendGrid API key from user (user declined, graceful fallback implemented)
 - [x] Add SENDGRID_API_KEY to environment variables (optional, system works without it)
-- [x] Configure sender email address (from email) - defaults to noreply@upskillintech.com
+- [x] Configure sender email address (from email) - defaults to noreply@makzeon.com
 - [ ] Verify sender domain in SendGrid (user action required when ready)
 
 ### Email Service Module
@@ -880,7 +880,7 @@
 - [ ] Create tRPC procedures for research and events (not needed - using static data)
 
 ## Logo Update
-- [x] Change logo from current design to black "UpskillinTech" text
+- [x] Change logo from current design to black "MakZeon" text
 - [x] Update Navigation component logo (black text with dark mode support)
 - [x] Footer uses APP_TITLE constant (no separate logo)
 - [x] Ensure logo is readable on light background
@@ -923,7 +923,7 @@
 
 
 ## Footer Restructure and Rebranding
-- [ ] Update VITE_APP_TITLE from "UpskillinTech Hub" to "UpskillinTech" (USER ACTION: Update in Management UI → Settings → General)
+- [ ] Update VITE_APP_TITLE from "MakZeon Hub" to "MakZeon" (USER ACTION: Update in Management UI → Settings → General)
 - [x] Rebuild footer with actual website menu structure (Learning, Consulting, Transform, Resources with submenus)
 - [x] Remove "Get a demo" button from footer (replaced with "Contact us")
 - [x] Remove fake menu items (Company, Product, Use cases, Customers columns)
@@ -1030,16 +1030,16 @@
 - [x] Copy new logo file to public directory
 - [x] Update APP_LOGO constant to use /logo.png
 - [ ] Update VITE_APP_TITLE to remove "Hub" (USER ACTION: Update in Management UI → Settings → General)
-- [x] Search and replace "UpskillinTech Hub" with "UpskillinTech" in all files
-- [x] Update email templates to use "UpskillinTech"
-- [x] Update certificate generator to use "UpskillinTech"
-- [x] Update share utils to use "UpskillinTech"
+- [x] Search and replace "MakZeon Hub" with "MakZeon" in all files
+- [x] Update email templates to use "MakZeon"
+- [x] Update certificate generator to use "MakZeon"
+- [x] Update share utils to use "MakZeon"
 - [x] Test logo display across all pages (verified in header)
 - [x] Save checkpoint with branding updates (version: 09818b0e)
 
 
 ## Logo and Hero Image Update
-- [x] Replace logo with text-based UpskillinTech logo
+- [x] Replace logo with text-based MakZeon logo
 - [x] Add new AI-themed hero image to public directory
 - [x] Update Home page to use new hero image
 - [x] Test logo and hero image display (verified in browser)
@@ -1089,7 +1089,7 @@
 
 
 ## Logo File Replacement and Navigation Update
-- [x] Replace logo.png with new UpskillintechLogo.png file
+- [x] Replace logo.png with new MakZeonLogo.png file
 - [x] Update Navigation component to use simple img tag with h-14 size
 - [x] Remove APP_LOGO import and use direct /logo.png path
 - [x] Test logo display in header (verified h-14 size with transparent background)

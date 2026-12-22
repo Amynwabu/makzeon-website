@@ -35,7 +35,7 @@ function emailCopy(
   const supportEmail =
     process.env.WEBINAR_SUPPORT_EMAIL ??
     process.env.EMAIL_REPLY_TO ??
-    "hello@upskillintech.com";
+    "info@makzeon.com";
   const joinUrl = webinar.meetingUrl;
   const joinButton = joinUrl
     ? `<p style="margin:28px 0"><a href="${joinUrl}" style="background:#0d9488;color:#fff;padding:14px 24px;border-radius:8px;text-decoration:none;font-weight:700">Join the webinar</a></p>`
@@ -67,12 +67,12 @@ function emailCopy(
     follow_up_attended: {
       subject: "Your AI Employee webinar resources and next steps",
       heading: "Thank you for joining us",
-      body: `<p>Thank you for taking part. Your next step is to turn one workflow into a reliable AI-powered system.</p>${webinar.recordingAvailable && webinar.recordingUrl ? `<p><a href="${webinar.recordingUrl}">Watch the recording</a></p>` : ""}<p><a href="${webinar.masterclassUrl ?? "/masterclass"}">Explore the UpskillinTech Masterclass</a></p>`,
+      body: `<p>Thank you for taking part. Your next step is to turn one workflow into a reliable AI-powered system.</p>${webinar.recordingAvailable && webinar.recordingUrl ? `<p><a href="${webinar.recordingUrl}">Watch the recording</a></p>` : ""}<p><a href="${webinar.masterclassUrl ?? "/masterclass"}">Explore the MakZeon Masterclass</a></p>`,
     },
     follow_up_no_show: {
       subject: "Sorry we missed you—here is your webinar recap",
       heading: "Sorry we missed you",
-      body: `<p>The session covered practical workflow design, AI employee guardrails and ways to connect AI to everyday business tools.</p>${webinar.recordingAvailable && webinar.recordingUrl ? `<p><a href="${webinar.recordingUrl}">Watch the recording</a></p>` : ""}<p><a href="${webinar.masterclassUrl ?? "/masterclass"}">Explore the UpskillinTech Masterclass</a></p>`,
+      body: `<p>The session covered practical workflow design, AI employee guardrails and ways to connect AI to everyday business tools.</p>${webinar.recordingAvailable && webinar.recordingUrl ? `<p><a href="${webinar.recordingUrl}">Watch the recording</a></p>` : ""}<p><a href="${webinar.masterclassUrl ?? "/masterclass"}">Explore the MakZeon Masterclass</a></p>`,
     },
   };
   const copy = copies[type];
@@ -80,7 +80,7 @@ function emailCopy(
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim()}\n\nQuestions? ${supportEmail}`;
-  const html = `<!doctype html><html><body style="margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172033"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="600" style="max-width:100%;background:#fff;border-radius:14px;overflow:hidden"><tr><td style="background:#082f49;padding:28px;color:#fff"><strong style="color:#5eead4;font-size:24px">UpskillinTech</strong></td></tr><tr><td style="padding:32px"><h1 style="font-size:26px;margin-top:0">${copy.heading}</h1><p>Hi ${firstName},</p>${copy.body}<p style="margin-top:32px;color:#64748b">Questions? Email <a href="mailto:${supportEmail}">${supportEmail}</a>.</p></td></tr></table></td></tr></table></body></html>`;
+  const html = `<!doctype html><html><body style="margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172033"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="600" style="max-width:100%;background:#fff;border-radius:14px;overflow:hidden"><tr><td style="background:#082f49;padding:28px;color:#fff"><strong style="color:#5eead4;font-size:24px">MakZeon</strong></td></tr><tr><td style="padding:32px"><h1 style="font-size:26px;margin-top:0">${copy.heading}</h1><p>Hi ${firstName},</p>${copy.body}<p style="margin-top:32px;color:#64748b">Questions? Email <a href="mailto:${supportEmail}">${supportEmail}</a>.</p></td></tr></table></td></tr></table></body></html>`;
   return { ...copy, text, html };
 }
 
@@ -102,7 +102,7 @@ async function sendBrevoEmail(input: {
     body: JSON.stringify({
       sender: {
         email: senderEmail,
-        name: process.env.EMAIL_FROM_NAME ?? "UpskillinTech",
+        name: process.env.EMAIL_FROM_NAME ?? "MakZeon",
       },
       replyTo: process.env.EMAIL_REPLY_TO
         ? { email: process.env.EMAIL_REPLY_TO }

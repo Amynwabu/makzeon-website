@@ -1,15 +1,15 @@
 # Stripe Checkout setup
 
-UpskillinTech uses Stripe-hosted Checkout with dynamic payment methods. Stripe decides which enabled methods are eligible for the transaction, customer region, currency, amount, browser, and device. The application does not render placeholder methods or collect payment credentials.
+MakZeon uses Stripe-hosted Checkout with dynamic payment methods. Stripe decides which enabled methods are eligible for the transaction, customer region, currency, amount, browser, and device. The application does not render placeholder methods or collect payment credentials.
 
 ## Local MySQL development environment
 
-The isolated development database uses `docker-compose.dev.yml`, port `3307` by default, and the named volume `upskillintech_mysql_dev`. It does not stop, reuse, or delete databases belonging to other projects.
+The isolated development database uses `docker-compose.dev.yml`, port `3307` by default, and the named volume `makzeon_mysql_dev`. It does not stop, reuse, or delete databases belonging to other projects.
 
 1. Install Docker Desktop from the official Docker distribution if `docker --version` is unavailable.
 2. Copy `.env.example` to the ignored `.env` file.
 3. Set unique development-only values for `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD` in `.env`.
-4. Put the same application password in `DATABASE_URL`, for example `mysql://upskill:<local-password>@127.0.0.1:3307/upskillintech`.
+4. Put the same application password in `DATABASE_URL`, for example `mysql://upskill:<local-password>@127.0.0.1:3307/makzeon`.
 5. Confirm port 3307 is free, then start MySQL:
 
 ```text
@@ -49,7 +49,7 @@ Set these values separately for test and production:
 STRIPE_ENABLED=true
 STRIPE_SECRET_KEY=sk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...
-APP_URL=https://upskillintech.com
+APP_URL=https://makzeon.com
 DATABASE_URL=...
 ```
 
@@ -95,10 +95,10 @@ Every handled event is signature-verified. Processed event IDs are stored in `st
 - Enable Apple Pay and Google Pay. Stripe Checkout renders wallets only on compatible devices/browsers. Because payment is collected on Stripe's hosted domain, follow the Dashboard's domain instructions only if Stripe requests verification for your account or if the integration later moves to an embedded Payment Element.
 - Request/activate PayPal if it is offered to this UK Stripe account.
 - Activate Afterpay/Clearpay. Stripe localises the UK-facing hosted Checkout label and applies amount/currency eligibility.
-- Activate Klarna. Klarna presents the financing choices for which the customer is eligible; UpskillinTech does not promise a particular plan.
+- Activate Klarna. Klarna presents the financing choices for which the customer is eligible; MakZeon does not promise a particular plan.
 - Confirm GBP settlement and the business/bank configuration.
 - Configure the public business name, support details, and statement descriptor.
-- Create a production webhook endpoint at `https://upskillintech.com/api/webhooks/stripe`.
+- Create a production webhook endpoint at `https://makzeon.com/api/webhooks/stripe`.
 - Subscribe it to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `payment_intent.processing`, `payment_intent.payment_failed`, `payment_intent.canceled`, and `charge.refunded`.
 - Copy that endpoint's signing secret into `STRIPE_WEBHOOK_SECRET` in the hosting environment.
 - Complete the same configuration in test mode and test there before adding live keys.
@@ -161,7 +161,7 @@ Required production variable names, without values:
 STRIPE_ENABLED=true
 STRIPE_SECRET_KEY=<live secret supplied during launch>
 STRIPE_WEBHOOK_SECRET=<live webhook secret supplied during launch>
-APP_URL=https://upskillintech.com
+APP_URL=https://makzeon.com
 DATABASE_URL=<production database>
 ```
 
