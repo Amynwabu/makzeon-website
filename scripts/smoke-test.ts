@@ -1,0 +1,172 @@
+/**
+ * End-to-end smoke test for the main MakZeon workflows.
+ *
+ * Runs against a running server (pnpm dev) and the database in DATABASE_URL.
+ * Never point it at production: it creates test users, registrations and enrolments.
+ *
+ *   pnpm dev                      # in one terminal
+ *   pnpm smoke                    # in another
+ *
+ * Covers: auth (session cookie, me, logout, admin guard), contact form, newsletter,
+ * webinar registration + email queue + calendar, course listing and enrolment,
+ * Stripe course checkout guard, and the Stripe/Paystack masterclass functions.
+ */
+import "dotenv/config";
+import superjson from "superjson";
+import { eq } from "drizzle-orm";
+import { sdk } from "../server/_core/sdk";
+import * as db from "../server/db";
+import { getDb } from "../server/db";
+import { users, webinarRegistrations, webinarEmailQueue, newsletterSubscribers } from "../drizzle/schema";
+import { handler as stripeMasterclass } from "../netlify/functions/masterclass-stripe-checkout";
+import { handler as paystackMasterclass } from "../netlify/functions/masterclass-paystack-checkout";
+import { handler as verifyMasterclass } from "../netlify/functions/masterclass-payment-verify";
+
+const BASE = (process.env.SMOKE_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+if (process.env.NODE_ENV === "production") throw new Error("Refusing to run the smoke test with NODE_ENV=production");
+
+let passed = 0;
+let failed = 0;
+function check(name: string, ok: boolean, detail = "") {
+  if (ok) passed++;
+  else failed++;
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`);
+}
+
+async function trpc(path: string, input: unknown, opts: { mutation?: boolean; cookie?: string } = {}) {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  if (opts.cookie) headers.cookie = opts.cookie;
+  const serialized = superjson.serialize(input);
+  const res = opts.mutation
+    ? await fetch(`${BASE}/api/trpc/${path}`, { method: "POST", headers, body: JSON.stringify(serialized) })
+    : await fetch(`${BASE}/api/trpc/${path}?input=${encodeURIComponent(JSON.stringify(serialized))}`, { headers });
+  const body = (await res.json()) as any;
+  const data = body?.result?.data ? superjson.deserialize(body.result.data) : undefined;
+  return { status: res.status, data: data as any, error: body?.error, headers: res.headers };
+}
+
+const stamp = Date.now();
+const email = `smoke+${stamp}@example.com`;
+
+// ── Auth ────────────────────────────────────────────────────────────────────
+const anon = await trpc("auth.me", undefined);
+check("auth.me is null when signed out", anon.status === 200 && anon.data == null);
+
+const openId = `smoke-user-${stamp}`;
+await db.upsertUser({ openId, name: "Smoke User", email, loginMethod: "smoke", lastSignedIn: new Date() });
+const token = await sdk.createSessionToken(openId, { name: "Smoke User" });
+const cookie = `app_session_id=${token}`;
+const me = await trpc("auth.me", undefined, { cookie });
+check("auth.me returns the signed-in user", me.data?.openId === openId, me.data?.email);
+
+const profile = await trpc("user.getProfile", undefined, { cookie });
+check("protected route works with a session", profile.status === 200);
+const noAuth = await trpc("user.getProfile", undefined);
+check("protected route rejects anonymous requests", noAuth.status === 401 || noAuth.status === 403, String(noAuth.status));
+
+const adminDenied = await trpc("webinar.adminWebinars", undefined, { cookie });
+check("admin route rejects a normal user", adminDenied.status === 403, String(adminDenied.status));
+const database = await getDb();
+await database!.update(users).set({ role: "admin" }).where(eq(users.openId, openId));
+const adminOk = await trpc("webinar.adminWebinars", undefined, { cookie });
+check("admin route allows an admin", adminOk.status === 200);
+
+const logout = await trpc("auth.logout", undefined, { mutation: true, cookie });
+check("logout clears the session cookie", logout.status === 200 && /app_session_id=;/.test(logout.headers.get("set-cookie") ?? ""));
+
+// ── Contact form and newsletter ─────────────────────────────────────────────
+const contact = await trpc("forms.contact", { name: "Smoke Test", email, message: "Testing the MakZeon contact form." }, { mutation: true });
+check("contact form submits", contact.status === 200 && contact.data?.success === true);
+const badContact = await trpc("forms.contact", { name: "S", email: "not-an-email", message: "short" }, { mutation: true });
+check("contact form rejects invalid input", badContact.status === 400);
+
+const sub = await trpc("newsletter.subscribe", { email, firstName: "Smoke" }, { mutation: true });
+const subRow = await database!.select().from(newsletterSubscribers).where(eq(newsletterSubscribers.email, email));
+check("newsletter subscribe stores the subscriber", sub.status === 200 && subRow.length === 1);
+
+// ── Webinar ─────────────────────────────────────────────────────────────────
+const webinar = await trpc("webinar.bySlug", { slug: "build-your-first-ai-employee" });
+check("published webinar loads", webinar.status === 200 && !!webinar.data?.title, webinar.data?.title);
+const reg = await trpc(
+  "webinar.register",
+  { slug: "build-your-first-ai-employee", firstName: "Smoke", lastName: "Test", email, role: "Tester", eventConsent: true, marketingConsent: false, website: "" },
+  { mutation: true },
+);
+check("webinar registration succeeds", reg.status === 200, JSON.stringify(reg.error?.json?.message ?? ""));
+const regRows = await database!.select().from(webinarRegistrations).where(eq(webinarRegistrations.email, email));
+check("webinar registration is stored", regRows.length === 1);
+const queued = regRows[0]
+  ? await database!.select().from(webinarEmailQueue).where(eq(webinarEmailQueue.registrationId, regRows[0].id))
+  : [];
+check("confirmation and reminder emails are queued", queued.length > 0, `${queued.length} queued`);
+const dup = await trpc(
+  "webinar.register",
+  { slug: "build-your-first-ai-employee", firstName: "Smoke", lastName: "Test", email, role: "Tester", eventConsent: true, marketingConsent: false, website: "" },
+  { mutation: true },
+);
+const dupRows = await database!.select().from(webinarRegistrations).where(eq(webinarRegistrations.email, email));
+check("duplicate registration does not create a second row", dupRows.length === 1, String(dup.status));
+const spam = await trpc(
+  "webinar.register",
+  { slug: "build-your-first-ai-employee", firstName: "Bot", lastName: "Bot", email: `bot+${stamp}@example.com`, role: "Bot", eventConsent: true, website: "http://spam" },
+  { mutation: true },
+);
+check("honeypot field blocks bots", spam.status === 400);
+
+// ── Courses and course checkout ─────────────────────────────────────────────
+const signedInAgain = `app_session_id=${await sdk.createSessionToken(openId, { name: "Smoke User" })}`;
+const list = await trpc("courses.list", {});
+const courses = Array.isArray(list.data) ? list.data : list.data?.courses ?? [];
+check("course catalogue loads", list.status === 200 && courses.length > 0, `${courses.length} courses`);
+const free = courses.find((c: any) => c.price === 0);
+if (free) {
+  const enrol = await trpc("courses.enroll", { courseId: free.id }, { mutation: true, cookie: signedInAgain });
+  check("free course enrolment works", enrol.status === 200, JSON.stringify(enrol.error?.json?.message ?? ""));
+  const mine = await trpc("courses.getMyEnrollments", undefined, { cookie: signedInAgain });
+  check("enrolment appears in My Learning", Array.isArray(mine.data) && mine.data.some((e: any) => (e.courseId ?? e.course?.id) === free.id));
+}
+const paid = courses.find((c: any) => c.price > 0);
+if (paid) {
+  const checkout = await trpc("payments.createCheckout", { courseId: paid.id }, { mutation: true, cookie: signedInAgain });
+  const stripeOn = process.env.STRIPE_ENABLED === "true";
+  check(
+    stripeOn ? "paid course creates a Stripe checkout" : "paid course checkout is safely disabled without Stripe",
+    stripeOn ? checkout.status === 200 && !!checkout.data?.url : checkout.status >= 400,
+    String(checkout.status),
+  );
+}
+
+// ── Masterclass functions (Stripe GBP, Paystack NGN) ───────────────────────
+const realFetch = globalThis.fetch;
+let captured: { url: string; body: string } | undefined;
+globalThis.fetch = (async (url: any, init: any) => {
+  captured = { url: String(url), body: String(init?.body ?? "") };
+  if (String(url).includes("stripe.com")) return new Response(JSON.stringify({ url: "https://checkout.stripe.com/test" }), { status: 200 });
+  return new Response(JSON.stringify({ status: true, data: { authorization_url: "https://checkout.paystack.com/test" } }), { status: 200 });
+}) as typeof fetch;
+const savedStripe = process.env.STRIPE_SECRET_KEY;
+const savedPaystack = process.env.PAYSTACK_SECRET_KEY;
+process.env.STRIPE_SECRET_KEY = "sk_test_smoke";
+process.env.PAYSTACK_SECRET_KEY = "sk_test_smoke";
+const order = { masterclassId: "build-your-first-ai-agent", name: "Smoke Test", email, seats: 2, amount: 1 };
+const s = await stripeMasterclass({ httpMethod: "POST", body: JSON.stringify(order), headers: {} } as any);
+check("Stripe masterclass checkout returns a payment URL", s.statusCode === 200 && JSON.parse(s.body).url?.includes("stripe"));
+check("Stripe charges the server price, not the browser's", !!captured?.body.includes("unit_amount%5D=9900") || !!captured?.body.includes("unit_amount]=9900"));
+const p = await paystackMasterclass({ httpMethod: "POST", body: JSON.stringify(order), headers: {} } as any);
+check("Paystack masterclass checkout returns a payment URL", p.statusCode === 200 && JSON.parse(p.body).url?.includes("paystack"));
+check("Paystack charges 2 seats x NGN 75,000 in kobo", JSON.parse(captured?.body || "{}").amount === 15000000);
+const bad = await stripeMasterclass({ httpMethod: "POST", body: JSON.stringify({ ...order, masterclassId: "nope" }), headers: {} } as any);
+check("unknown masterclass is rejected", bad.statusCode === 400);
+const tooMany = await paystackMasterclass({ httpMethod: "POST", body: JSON.stringify({ ...order, seats: 999 }), headers: {} } as any);
+check("seat limit is enforced", tooMany.statusCode === 400);
+const verify = await verifyMasterclass({ httpMethod: "GET", queryStringParameters: { provider: "nope" }, headers: {} } as any);
+check("payment verification rejects an unknown provider", verify.statusCode === 400);
+delete process.env.STRIPE_SECRET_KEY;
+const off = await stripeMasterclass({ httpMethod: "POST", body: JSON.stringify(order), headers: {} } as any);
+check("checkout explains itself when Stripe is not configured", off.statusCode === 503);
+globalThis.fetch = realFetch;
+process.env.STRIPE_SECRET_KEY = savedStripe;
+process.env.PAYSTACK_SECRET_KEY = savedPaystack;
+
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

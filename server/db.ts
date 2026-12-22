@@ -158,7 +158,9 @@ export async function registerWebinar(data: {
     webinarTitle: data.webinarTitle,
     webinarDate: data.webinarDate,
   });
-  return { id: (result as any).insertId ?? 0 };
+  // mysql2 returns [ResultSetHeader, fields]; read insertId from the header.
+  const header = Array.isArray(result) ? result[0] : result;
+  return { id: (header as { insertId?: number } | undefined)?.insertId ?? 0 };
 }
 
 export async function subscribeToNewsletter(

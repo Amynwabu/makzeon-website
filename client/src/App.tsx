@@ -139,8 +139,16 @@ function Router() {
       </Route>
 
       {/* Admin */}
-      <Route path={"/admin/emails"} component={AdminEmails} />
-      <Route path={"/admin/email-analytics"} component={AdminEmailAnalytics} />
+      <Route path={"/admin/emails"}>
+        <ProtectedRoute>
+          <AdminEmails />
+        </ProtectedRoute>
+      </Route>
+      <Route path={"/admin/email-analytics"}>
+        <ProtectedRoute>
+          <AdminEmailAnalytics />
+        </ProtectedRoute>
+      </Route>
       <Route path={"/admin/webinar-registrations"}>
         <ProtectedRoute>
           <AdminWebinarRegistrations />

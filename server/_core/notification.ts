@@ -1,5 +1,25 @@
 import { TRPCError } from "@trpc/server";
+import sgMail from "@sendgrid/mail";
 import { ENV } from "./env";
+
+/** Sends the owner notification by email through SendGrid when the Manus service is absent. */
+async function emailOwnerFallback(title: string, content: string): Promise<boolean> {
+  const apiKey = process.env.SENDGRID_API_KEY;
+  const to = process.env.OWNER_NOTIFICATION_EMAIL || process.env.EMAIL_REPLY_TO || "info@makzeon.com";
+  const from = process.env.SENDGRID_SENDER_EMAIL || process.env.EMAIL_FROM_ADDRESS || "info@makzeon.com";
+  if (!apiKey) {
+    console.warn(`[Notification] No notification service or SendGrid key configured; not delivered: ${title}`);
+    return false;
+  }
+  try {
+    sgMail.setApiKey(apiKey);
+    await sgMail.send({ to, from: { email: from, name: "MakZeon Website" }, subject: title, text: content });
+    return true;
+  } catch (error) {
+    console.warn("[Notification] Owner email failed:", error);
+    return false;
+  }
+}
 
 export type NotificationPayload = {
   title: string;
@@ -68,18 +88,10 @@ export async function notifyOwner(
 ): Promise<boolean> {
   const { title, content } = validatePayload(payload);
 
-  if (!ENV.forgeApiUrl) {
-    throw new TRPCError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Notification service URL is not configured.",
-    });
-  }
-
-  if (!ENV.forgeApiKey) {
-    throw new TRPCError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Notification service API key is not configured.",
-    });
+  // Outside Manus hosting (for example on Netlify) the notification service is not
+  // configured. Email the owner instead, and never fail the visitor's request.
+  if (!ENV.forgeApiUrl || !ENV.forgeApiKey) {
+    return emailOwnerFallback(title, content);
   }
 
   const endpoint = buildEndpointUrl(ENV.forgeApiUrl);

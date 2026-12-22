@@ -12,7 +12,9 @@ cp .env.example .env   # fill in DATABASE_URL and the keys you need
 pnpm dev               # Express + Vite on http://localhost:3000
 ```
 
-The masterclass checkout at `/pay` runs as Netlify functions (`netlify/functions/masterclass-*`), so test it with `netlify dev` or on a Netlify deploy preview.
+Migration audit, verification results and pre-merge steps: `docs/MIGRATION_AUDIT.md`. Run `pnpm smoke` against a local server to re-check the main workflows.
+
+The masterclass checkout at `/pay` runs as Netlify functions (`netlify/functions/masterclass-*`), so test it with `npx netlify-cli dev` or on a Netlify deploy preview.
 
 ## 🌟 About MakZeon
 
