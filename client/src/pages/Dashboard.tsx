@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { 
   BookOpen, 
   Zap, 
@@ -18,9 +19,10 @@ import {
 
 export default function Dashboard() {
   // Mock user data - in real app, this would come from context/API
-  const userName = "Makzeon";
-  const currentStreak = 7;
-  const totalXP = 1250;
+  const { user } = useAuth();
+  const userName = user?.name?.split(" ")[0] || "there";
+  const currentStreak = user?.currentStreak ?? 0;
+  const totalXP = user?.totalXP ?? 0;
   const completedModules = 8;
   const totalModules = 15;
   const progress = (completedModules / totalModules) * 100;

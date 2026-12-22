@@ -6,6 +6,8 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import MzLayout from "./components/makzeon/MzLayout";
+import Login from "./pages/auth/Login";
+import AuthCallback from "./pages/auth/AuthCallback";
 import MzServices from "./pages/makzeon/Services";
 import MzTraining from "./pages/makzeon/Training";
 import MzWorkshops from "./pages/makzeon/Workshops";
@@ -63,6 +65,8 @@ function Router() {
     <Switch>
       {/* Core */}
       <Route path={"/"} component={Home} />
+      <Route path={"/login"} component={Login} />
+      <Route path={"/auth/callback"} component={AuthCallback} />
       <Route path={"/about"} component={About} />
       <Route path={"/services"}>{() => <MzLayout><MzServices /></MzLayout>}</Route>
       <Route path={"/training"}>{() => <MzLayout><MzTraining /></MzLayout>}</Route>

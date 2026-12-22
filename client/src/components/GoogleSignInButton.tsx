@@ -11,7 +11,7 @@ type GoogleSignInButtonProps = {
 
 export default function GoogleSignInButton({
   className,
-  label = "Sign in with Google",
+  label = "Sign in",
   onClick,
   size = "default",
   variant = "outline",
@@ -29,12 +29,6 @@ export default function GoogleSignInButton({
       className={className}
       onClick={handleClick}
     >
-      <span
-        aria-hidden="true"
-        className="flex h-5 w-5 items-center justify-center rounded-full bg-[#07100B] text-sm font-bold text-[#4285F4]"
-      >
-        G
-      </span>
       {label}
     </Button>
   );

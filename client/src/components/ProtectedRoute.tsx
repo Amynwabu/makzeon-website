@@ -33,7 +33,7 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
                 Sign in to continue
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                Use your Google account to access your dashboard, profile,
+                Sign in with your email or Google account to access your dashboard, profile,
                 progress, achievements, and certificates.
               </p>
             </div>

@@ -9,6 +9,7 @@ import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { setupWebSocket } from "../websocket";
 import { handleStripeWebhook } from "../webhooks/stripe";
+import { registerSupabaseAuthRoutes } from "./supabaseAuth";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -39,6 +40,7 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  registerSupabaseAuthRoutes(app);
   // tRPC API
   app.use(
     "/api/trpc",

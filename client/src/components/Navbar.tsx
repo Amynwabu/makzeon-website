@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useRoute } from "wouter";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
 
 const mainLinks = [
   { label: "Home", href: "/" },
@@ -52,6 +54,10 @@ function NavLink({
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
+  const { isAuthenticated } = useAuth();
+  const account = isAuthenticated
+    ? { label: "My Learning", href: "/dashboard" }
+    : { label: "Sign in", href: getLoginUrl() };
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#2a2a33] bg-[#0b0b0f]">
@@ -90,12 +96,14 @@ export default function Navbar() {
           <NavLink {...mainLinks[5]} />
         </div>
 
-        <a
-          className="btn-primary hidden px-5 py-2.5 text-sm xl:inline-flex"
-          href="/contact"
-        >
-          Book a Call
-        </a>
+        <div className="hidden items-center gap-5 xl:flex">
+          <a href={account.href} className="font-semibold text-[#f5f5f7] hover:text-[#9BB63B]">
+            {account.label}
+          </a>
+          <a className="btn-primary px-5 py-2.5 text-sm" href="/contact">
+            Book a Call
+          </a>
+        </div>
 
         <button
           type="button"
@@ -130,6 +138,9 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
               />
             ))}
+            <a className="block rounded-lg px-3 py-3 font-semibold text-[#f5f5f7]" href={account.href}>
+              {account.label}
+            </a>
             <a className="btn-primary mt-3 justify-center" href="/contact">
               Book a Call
             </a>

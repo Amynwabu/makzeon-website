@@ -1,3 +1,4 @@
+import { sendBrevoEmail as sendSharedBrevoEmail } from "../_core/brevo";
 import { and, asc, eq, lte } from "drizzle-orm";
 import {
   webinarEmailEvents,
@@ -12,8 +13,6 @@ import {
   usesPostgresWebinarStore,
 } from "./postgresWebinarStore";
 
-const brevoApiKey = process.env.BREVO_API_KEY;
-let brevoSenderEmailPromise: Promise<string> | undefined;
 
 type EmailType = typeof webinarEmailQueue.$inferSelect.emailType;
 type WebinarEmailRecord = Pick<
@@ -84,80 +83,8 @@ function emailCopy(
   return { ...copy, text, html };
 }
 
-async function sendBrevoEmail(input: {
-  to: string;
-  subject: string;
-  text: string;
-  html: string;
-}) {
-  if (!brevoApiKey) throw new Error("Brevo is not configured");
-  const senderEmail = await getBrevoSenderEmail();
-  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      accept: "application/json",
-      "api-key": brevoApiKey,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      sender: {
-        email: senderEmail,
-        name: process.env.EMAIL_FROM_NAME ?? "MakZeon",
-      },
-      replyTo: process.env.EMAIL_REPLY_TO
-        ? { email: process.env.EMAIL_REPLY_TO }
-        : undefined,
-      to: [{ email: input.to }],
-      subject: input.subject,
-      textContent: input.text,
-      htmlContent: input.html,
-    }),
-  });
-  const body = (await response.json().catch(() => ({}))) as {
-    messageId?: string;
-    message?: string;
-  };
-  if (!response.ok) {
-    throw new Error(
-      body.message || `Brevo delivery failed (${response.status})`
-    );
-  }
-  return body.messageId ?? null;
-}
-
-async function getBrevoSenderEmail() {
-  const configured =
-    process.env.EMAIL_FROM_ADDRESS ?? process.env.BREVO_SENDER_EMAIL;
-  if (configured) return configured;
-  if (!brevoApiKey) throw new Error("Brevo is not configured");
-
-  brevoSenderEmailPromise ??= fetch("https://api.brevo.com/v3/senders", {
-    headers: {
-      accept: "application/json",
-      "api-key": brevoApiKey,
-    },
-  }).then(async response => {
-    const body = (await response.json().catch(() => ({}))) as {
-      senders?: Array<{ email?: string; active?: boolean }>;
-      message?: string;
-    };
-    if (!response.ok) {
-      throw new Error(
-        body.message || `Brevo sender lookup failed (${response.status})`
-      );
-    }
-    const sender = body.senders?.find(
-      candidate => candidate.active && candidate.email
-    );
-    if (!sender?.email) {
-      throw new Error(
-        "Brevo has no active sender. Configure BREVO_SENDER_EMAIL or verify a sender in Brevo."
-      );
-    }
-    return sender.email;
-  });
-
-  return brevoSenderEmailPromise;
+async function sendBrevoEmail(input: { to: string; subject: string; text: string; html: string }) {
+  return sendSharedBrevoEmail(input);
 }
 
 async function sendQueueItem(item: typeof webinarEmailQueue.$inferSelect) {

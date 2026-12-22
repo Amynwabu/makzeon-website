@@ -1,19 +1,16 @@
 import { TRPCError } from "@trpc/server";
-import sgMail from "@sendgrid/mail";
 import { ENV } from "./env";
+import { isBrevoConfigured, sendBrevoEmail } from "./brevo";
 
-/** Sends the owner notification by email through SendGrid when the Manus service is absent. */
+/** Emails the owner notification through Brevo when the Manus service is absent. */
 async function emailOwnerFallback(title: string, content: string): Promise<boolean> {
-  const apiKey = process.env.SENDGRID_API_KEY;
   const to = process.env.OWNER_NOTIFICATION_EMAIL || process.env.EMAIL_REPLY_TO || "info@makzeon.com";
-  const from = process.env.SENDGRID_SENDER_EMAIL || process.env.EMAIL_FROM_ADDRESS || "info@makzeon.com";
-  if (!apiKey) {
-    console.warn(`[Notification] No notification service or SendGrid key configured; not delivered: ${title}`);
+  if (!isBrevoConfigured()) {
+    console.warn(`[Notification] No notification service or Brevo key configured; not delivered: ${title}`);
     return false;
   }
   try {
-    sgMail.setApiKey(apiKey);
-    await sgMail.send({ to, from: { email: from, name: "MakZeon Website" }, subject: title, text: content });
+    await sendBrevoEmail({ to, subject: title, text: content, senderName: "MakZeon Website" });
     return true;
   } catch (error) {
     console.warn("[Notification] Owner email failed:", error);

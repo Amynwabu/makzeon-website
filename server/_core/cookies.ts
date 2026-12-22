@@ -42,7 +42,9 @@ export function getSessionCookieOptions(
   return {
     httpOnly: true,
     path: "/",
-    sameSite: "none",
+    // The site and its API share one origin, so "lax" is enough and also works
+    // over plain http in local development (browsers reject "none" without Secure).
+    sameSite: "lax",
     secure: isSecureRequest(req),
   };
 }

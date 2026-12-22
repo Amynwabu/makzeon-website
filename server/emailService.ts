@@ -1,23 +1,43 @@
-import sgMail from '@sendgrid/mail';
+import { isBrevoConfigured, sendBrevoEmail, validateBrevoConfig } from './_core/brevo';
 
-// Initialize SendGrid with API key
-const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
-const SENDER_EMAIL = process.env.SENDGRID_SENDER_EMAIL || 'noreply@makzeon.com';
-const SENDER_NAME = 'MakZeon';
+// All email goes through Brevo (see server/_core/brevo.ts).
+const EMAIL_CONFIGURED = isBrevoConfigured();
+const SENDER_EMAIL = process.env.EMAIL_FROM_ADDRESS || process.env.BREVO_SENDER_EMAIL || 'info@makzeon.com';
+const SENDER_NAME = process.env.EMAIL_FROM_NAME || 'MakZeon';
+
+type OutgoingMessage = {
+  to: string;
+  from: { email: string; name: string };
+  subject: string;
+  text?: string;
+  html?: string;
+  attachments?: { content: string; filename: string; type?: string; disposition?: string }[];
+};
+
+/** Delivers a message in the shape the templates below build, via Brevo. */
+async function deliver(msg: OutgoingMessage) {
+  await sendBrevoEmail({
+    to: msg.to,
+    subject: msg.subject,
+    text: msg.text,
+    html: msg.html,
+    senderEmail: msg.from.email,
+    senderName: msg.from.name,
+    attachments: msg.attachments?.map(a => ({ name: a.filename, content: a.content })),
+  });
+}
 const AI_TOOLKIT_URL = 'https://makzeon.com/resources/ai-guides';
 
-if (SENDGRID_API_KEY) {
-  sgMail.setApiKey(SENDGRID_API_KEY);
-} else {
-  console.warn('[EmailService] SendGrid API key not configured. Email sending will be disabled.');
+if (!EMAIL_CONFIGURED) {
+  console.warn('[EmailService] Brevo API key not configured. Email sending will be disabled.');
 }
 
 /**
  * Send welcome email to new newsletter subscriber
  */
 export async function sendWelcomeEmail(email: string): Promise<{ success: boolean; error?: string }> {
-  if (!SENDGRID_API_KEY) {
-    console.warn('[EmailService] Cannot send email: SendGrid not configured');
+  if (!isBrevoConfigured()) {
+    console.warn('[EmailService] Cannot send email: Brevo not configured');
     return { success: false, error: 'Email service not configured' };
   }
 
@@ -135,7 +155,7 @@ You're receiving this email because you subscribed to our newsletter. If you wis
 </html>`,
     };
 
-    await sgMail.send(msg);
+    await deliver(msg);
     console.log(`[EmailService] Welcome email sent successfully to ${email}`);
     return { success: true };
   } catch (error: any) {
@@ -148,31 +168,10 @@ You're receiving this email because you subscribed to our newsletter. If you wis
 }
 
 /**
- * Validate SendGrid configuration
+ * Validate the email (Brevo) configuration. Name kept for existing callers.
  */
 export async function validateSendGridConfig(): Promise<{ valid: boolean; error?: string }> {
-  if (!SENDGRID_API_KEY) {
-    return { valid: false, error: 'SendGrid API key not configured' };
-  }
-
-  try {
-    // Test API key by attempting to retrieve account details
-    // This is a lightweight check that doesn't send actual emails
-    const response = await fetch('https://api.sendgrid.com/v3/user/profile', {
-      headers: {
-        'Authorization': `Bearer ${SENDGRID_API_KEY}`,
-      },
-    });
-
-    if (response.ok) {
-      return { valid: true };
-    } else {
-      const error = await response.text();
-      return { valid: false, error: `Invalid API key: ${error}` };
-    }
-  } catch (error: any) {
-    return { valid: false, error: error.message };
-  }
+  return validateBrevoConfig();
 }
 
 
@@ -191,8 +190,8 @@ export async function sendPreferenceConfirmationEmail(
   preferences: NewsletterPreferences,
   preferencesToken: string
 ): Promise<{ success: boolean; error?: string }> {
-  if (!SENDGRID_API_KEY) {
-    console.warn('[EmailService] Cannot send email: SendGrid not configured');
+  if (!isBrevoConfigured()) {
+    console.warn('[EmailService] Cannot send email: Brevo not configured');
     return { success: false, error: 'Email service not configured' };
   }
 
@@ -326,7 +325,7 @@ To unsubscribe from all emails, visit: ${preferencesUrl}`,
 </html>`,
     };
 
-    await sgMail.send(msg);
+    await deliver(msg);
     console.log(`[EmailService] Preference confirmation email sent successfully to ${email}`);
     return { success: true };
   } catch (error: any) {
@@ -578,8 +577,8 @@ export async function sendPasswordResetEmail(
   email: string,
   resetToken: string
 ): Promise<{ success: boolean; error?: string }> {
-  if (!SENDGRID_API_KEY) {
-    console.warn('[EmailService] Cannot send email: SendGrid not configured');
+  if (!isBrevoConfigured()) {
+    console.warn('[EmailService] Cannot send email: Brevo not configured');
     return { success: false, error: 'Email service not configured' };
   }
 
@@ -611,7 +610,7 @@ This is an automated message. Please do not reply to this email.`,
       html,
     };
 
-    await sgMail.send(msg);
+    await deliver(msg);
     console.log(`[EmailService] Password reset email sent to ${email}`);
     return { success: true };
   } catch (error: any) {
@@ -877,8 +876,8 @@ export async function sendEventRegistrationEmail(
   email: string,
   event: EventDetails
 ): Promise<{ success: boolean; error?: string }> {
-  if (!SENDGRID_API_KEY) {
-    console.warn('[EmailService] Cannot send email: SendGrid not configured');
+  if (!isBrevoConfigured()) {
+    console.warn('[EmailService] Cannot send email: Brevo not configured');
     return { success: false, error: 'Email service not configured' };
   }
 
@@ -932,7 +931,7 @@ A calendar invite is attached to this email.
       ],
     };
 
-    await sgMail.send(msg);
+    await deliver(msg);
     console.log(`[EmailService] Event registration email sent to ${email} for "${event.title}"`);
     return { success: true };
   } catch (error: any) {
@@ -958,8 +957,8 @@ export async function sendWebinarReminderEmail(
     zoomLink: string;
   }
 ): Promise<{ success: boolean; error?: string }> {
-  if (!SENDGRID_API_KEY) {
-    console.warn('[EmailService] Cannot send email: SendGrid not configured');
+  if (!isBrevoConfigured()) {
+    console.warn('[EmailService] Cannot send email: Brevo not configured');
     return { success: false, error: 'Email service not configured' };
   }
 
@@ -1099,7 +1098,7 @@ MakZeon
 `,
     };
 
-    await sgMail.send(msg);
+    await deliver(msg);
     console.log(`[EmailService] Webinar reminder email sent to ${email}`);
     return { success: true };
   } catch (error: any) {
@@ -1126,8 +1125,8 @@ export async function sendWebinarRegistrationNotification(
     registeredAt: Date;
   }
 ): Promise<{ success: boolean; error?: string }> {
-  if (!SENDGRID_API_KEY) {
-    console.warn('[EmailService] Cannot send email: SendGrid not configured');
+  if (!isBrevoConfigured()) {
+    console.warn('[EmailService] Cannot send email: Brevo not configured');
     return { success: false, error: 'Email service not configured' };
   }
 
@@ -1285,7 +1284,7 @@ https://makzeon.com/admin/webinar-registrations
 `,
     };
 
-    await sgMail.send(msg);
+    await deliver(msg);
     console.log(`[EmailService] Admin notification sent for registration ${registrationData.registrationId}`);
     return { success: true };
   } catch (error: any) {

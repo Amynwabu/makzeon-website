@@ -11,8 +11,8 @@ Source: `Amynwabu/upskillintech@bbeab93` (platform) and `Amynwabu/makzeon-websit
 | Front end | React 19, Vite 7, Tailwind 4, wouter | React 19, Vite 7, Tailwind 4, wouter, tRPC client |
 | Back end | 4 Netlify functions (contact, Stripe, Paystack, verify) | Express + tRPC (served as one Netlify function), Socket.IO |
 | Data | None | PostgreSQL (Supabase) via Drizzle ORM — converted from MySQL on this branch |
-| Email | Resend/SMTP (contact only) | SendGrid (newsletter, owner notices), Brevo (webinar queue) |
-| Auth | None | OAuth portal + signed session cookie (`app_session_id`) |
+| Email | Resend/SMTP (contact only) | Brevo for all email (was SendGrid + Brevo) |
+| Auth | None | Supabase Auth (email link or Google) exchanged for a signed session cookie (`app_session_id`); was the Manus OAuth portal |
 | Payments | Stripe GBP + Paystack NGN (masterclasses) | Stripe GBP (courses), webhooks with signature checks |
 | Tests | None | Vitest, 75 tests |
 
@@ -78,17 +78,22 @@ UpskillinTech's live `DATABASE_URL` points at Supabase PostgreSQL, but only the 
 - One baseline migration, `drizzle/0000_postgres_baseline.sql`, replaces the 13 MySQL migrations. It is idempotent: on the live database it skips the existing webinar tables, adds the missing columns, relaxes `NOT NULL` where the platform stores legacy rows, and creates the remaining 27 tables. Verified on a fresh database, on a Supabase-like database with existing data, and by running it twice; `drizzle-kit` reports no schema drift.
 - Dev tooling (seed and payment scripts, `docker-compose.dev.yml`, `.env.example`, Stripe setup doc) updated; `mysql2` removed.
 
+## 6b. Sign-in (Supabase Auth) and email (Brevo)
+
+- **Sign-in**: `/login` offers an email sign-in link or Google through Supabase Auth. `/auth/callback` finishes the PKCE exchange in the browser and posts the access token to `POST /api/auth/supabase`, which verifies it with Supabase, requires a confirmed email, creates or updates the user (`openId` = `supabase:<id>`) and sets the existing HttpOnly session cookie. Every other auth check is unchanged. `OWNER_EMAIL` makes listed emails admins. The session cookie is now `SameSite=Lax`. Navbar shows "Sign in" or "My Learning".
+- **Email**: one Brevo sender (`server/_core/brevo.ts`) now serves the newsletter, password/event emails (with calendar attachments), owner notifications and webinars. SendGrid removed.
+- Verified with a fake Supabase server in a real browser: signed-out redirect, email link request, callback, session cookie, admin by email, logout, expired link. Unit tests cover the token exchange (valid, invalid, unconfirmed, missing) and the Brevo request (sender, reply-to, attachment, errors).
+- Not changed: the SendGrid event-webhook analytics endpoint (`server/webhooks/sendgrid.ts`) receives no events from Brevo; the dashboard's module counts are placeholder values from UpskillinTech (name, XP and streak now come from the signed-in user).
+
 ## 7. Regression
 
 - Typecheck clean; 64 unit tests pass (73 with the database).
 - Production build and all Netlify functions bundle.
-- All 56 routes load in a browser with no script errors and no UpskillinTech text.
+- All 57 routes load in a browser with no script errors and no UpskillinTech or Manus text.
 
 ## 8. Known issues inherited from UpskillinTech (not changed)
 
 - The placeholder webinar date (8 Aug 2026) is in the past. (The broken course/instructor/blog seed scripts were converted to working `.ts` scripts on this branch.)
-- Two email providers are needed: SendGrid (newsletter, notices) and Brevo (webinar emails).
-- Sign-in depends on an OAuth portal (`VITE_OAUTH_PORTAL_URL`, `OAUTH_SERVER_URL`, `VITE_APP_ID`) from the original Manus setup.
 - About-page figures (1,000+ trained, 2,500+ members) and testimonials are UpskillinTech's; masterclass prices are placeholders.
 
 ## 9. Before merging

@@ -6,6 +6,7 @@ import { registerOAuthRoutes } from "../../server/_core/oauth";
 import { appRouter } from "../../server/routers";
 import { createContext } from "../../server/_core/context";
 import { handleStripeWebhook } from "../../server/webhooks/stripe";
+import { registerSupabaseAuthRoutes } from "../../server/_core/supabaseAuth";
 
 const app = express();
 
@@ -16,7 +17,7 @@ app.use((req, _res, next) => {
     req.url = req.url.slice(functionPrefix.length) || "/";
   }
 
-  if (req.url.startsWith("/trpc") || req.url.startsWith("/oauth")) {
+  if (req.url.startsWith("/trpc") || req.url.startsWith("/oauth") || req.url.startsWith("/auth/")) {
     req.url = `/api${req.url}`;
   }
 
@@ -28,6 +29,7 @@ app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
 registerOAuthRoutes(app);
+registerSupabaseAuthRoutes(app);
 
 app.use(
   "/api/trpc",
