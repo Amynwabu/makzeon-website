@@ -1,8 +1,52 @@
-/* Neo-Industrial Futurism: 404 page should preserve brand confidence and provide a clean recovery route. */
-import { ArrowLeft, Radar } from "lucide-react";
-import { Link } from "wouter";
-import { assets } from "@/lib/data";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { AlertCircle, Home } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function NotFound() {
-  return <section className="relative grid min-h-[calc(100vh-5rem)] place-items-center overflow-hidden py-24"><img src={assets.command} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" /><div className="absolute inset-0 bg-[#06101f]/86 tech-grid" /><div className="container relative text-center"><div className="mx-auto grid h-20 w-20 place-items-center border border-blue-300/35 bg-blue-500/10"><Radar className="h-9 w-9 text-blue-200" /></div><h1 className="mt-8 font-heading text-8xl font-extrabold tracking-[-0.08em] text-white md:text-9xl">404</h1><h2 className="mt-4 font-heading text-3xl font-bold text-white">Signal Not Found</h2><p className="mx-auto mt-4 max-w-xl leading-8 text-slate-400">The page you are looking for may have moved, been renamed, or does not exist in the current MakZeon command map.</p><Link href="/" className="btn-primary mt-8"><ArrowLeft className="h-4 w-4" />Back to Home</Link></div></section>;
+  const [, setLocation] = useLocation();
+
+  const handleGoHome = () => {
+    setLocation("/");
+  };
+
+  return (
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
+      <Card className="surface-light w-full max-w-lg mx-4 shadow-lg border bg-white">
+        <CardContent className="pt-8 pb-8 text-center">
+          <div className="flex justify-center mb-6">
+            <div className="relative">
+              <div className="absolute inset-0 bg-red-100 rounded-full animate-pulse" />
+              <AlertCircle className="relative h-16 w-16 text-red-500" />
+            </div>
+          </div>
+
+          <h1 className="text-4xl font-bold text-slate-900 mb-2">404</h1>
+
+          <h2 className="text-xl font-semibold text-slate-700 mb-4">
+            Page Not Found
+          </h2>
+
+          <p className="text-slate-600 mb-8 leading-relaxed">
+            Sorry, the page you are looking for doesn't exist.
+            <br />
+            It may have been moved or deleted.
+          </p>
+
+          <div
+            id="not-found-button-group"
+            className="flex flex-col sm:flex-row gap-3 justify-center"
+          >
+            <Button
+              onClick={handleGoHome}
+              className="bg-[#859D30] hover:bg-[#6F8528] text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
+            >
+              <Home className="w-4 h-4 mr-2" />
+              Go Home
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
 }
