@@ -15,7 +15,7 @@ const audiences = [
     ],
     cta: "Start with Everyday AI",
     href: "#programs",
-    color: "#0EA5E9",
+    color: "#859D30",
   },
   {
     icon: Briefcase,
@@ -31,7 +31,7 @@ const audiences = [
     ],
     cta: "Explore AI for Solopreneurs",
     href: "#programs",
-    color: "#0EA5E9",
+    color: "#859D30",
   },
   {
     icon: Store,
@@ -47,7 +47,7 @@ const audiences = [
     ],
     cta: "Explore AI for Business Owners",
     href: "#programs",
-    color: "#0EA5E9",
+    color: "#859D30",
   },
   {
     icon: Users,
@@ -63,7 +63,7 @@ const audiences = [
     ],
     cta: "Explore Team AI Adoption",
     href: "/enterprise",
-    color: "#0EA5E9",
+    color: "#859D30",
   },
 ];
 

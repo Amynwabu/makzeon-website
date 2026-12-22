@@ -187,7 +187,7 @@ export default function Home() {
                 "Apply AI to real work and life",
               ].map((step, index) => (
                 <li className="text-center" key={step}>
-                  <span className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#0EA5E9] font-bold text-white">
+                  <span className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#859D30] font-bold text-white">
                     {index + 1}
                   </span>
                   <h3>{step}</h3>
@@ -252,7 +252,7 @@ export default function Home() {
                     className="flex items-center gap-3 text-[#111111]"
                     key={item}
                   >
-                    <Check className="text-[#0EA5E9]" size={19} /> {item}
+                    <Check className="text-[#859D30]" size={19} /> {item}
                   </li>
                 ))}
               </ul>
@@ -260,7 +260,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-[#050D1A] py-16 text-white sm:py-20">
+        <section className="bg-[#07100B] py-16 text-white sm:py-20">
           <div className="container text-center">
             <h2 className="text-white">Ready to Put AI to Work?</h2>
             <p className="mx-auto mt-4 max-w-2xl text-[#e5e7eb]">

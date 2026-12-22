@@ -36,7 +36,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#050D1A] text-white">
+    <footer className="bg-[#07100B] text-white">
       <div className="container py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
@@ -53,7 +53,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:border-[#0EA5E9] hover:bg-[#0EA5E9]"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:border-[#859D30] hover:bg-[#859D30]"
                 >
                   <Icon size={18} />
                 </a>
@@ -67,7 +67,7 @@ export default function Footer() {
                 {group.links.map(([label, href]) => (
                   <li key={label}>
                     <a
-                      className="text-[#d7ddd9] hover:text-[#0EA5E9]"
+                      className="text-[#d7ddd9] hover:text-[#859D30]"
                       href={href}
                     >
                       {label}

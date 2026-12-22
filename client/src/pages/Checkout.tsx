@@ -23,7 +23,7 @@ export default function Checkout() {
     <Navbar />
     <main className="mx-auto max-w-5xl px-4 pb-16 pt-28 sm:px-6">
       <div className="mb-8">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#0284C7]">Secure checkout</p>
+        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#6F8528]">Secure checkout</p>
         <h1 className="text-3xl font-bold sm:text-4xl">Checkout</h1>
       </div>
 
@@ -33,9 +33,9 @@ export default function Checkout() {
         <section className="rounded-xl border border-[#e5e7eb] bg-white p-5 shadow-sm sm:p-7" aria-labelledby="payment-heading">
           <h2 id="payment-heading" className="text-xl font-bold">Choose how you would like to pay</h2>
           <p className="mt-2 text-sm leading-6 text-[#555b57]">Stripe will show the payment methods available for your device, location, and this purchase.</p>
-          <div className="mt-6 rounded-lg border-2 border-[#0EA5E9] bg-[#f7f9f1] p-5">
+          <div className="mt-6 rounded-lg border-2 border-[#859D30] bg-[#f7f9f1] p-5">
             <div className="flex items-start gap-4">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0EA5E9] text-white" aria-hidden="true"><Check size={15} strokeWidth={3} /></span>
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#859D30] text-white" aria-hidden="true"><Check size={15} strokeWidth={3} /></span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="font-semibold">Secure payment with Stripe</h3>
@@ -46,7 +46,7 @@ export default function Checkout() {
             </div>
           </div>
           <Button
-            className="mt-6 min-h-12 w-full bg-[#0EA5E9] text-base font-semibold text-white hover:bg-[#0284C7] focus-visible:ring-[#0EA5E9]"
+            className="mt-6 min-h-12 w-full bg-[#859D30] text-base font-semibold text-white hover:bg-[#6F8528] focus-visible:ring-[#859D30]"
             disabled={checkout.isPending}
             onClick={() => checkout.mutate({ courseId, checkoutRequestId: requestId.current })}
           >

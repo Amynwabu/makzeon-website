@@ -23,7 +23,7 @@ const ARTICLES: Record<string, {
   "most-professionals-are-using-ai-wrong": {
     title: "Most Professionals Are Using AI Wrong",
     date: "March 2026", readTime: "5 min read", author: "MakZeon Team",
-    tag: "Featured Insight", tagColor: "#0EA5E9",
+    tag: "Featured Insight", tagColor: "#859D30",
     sections: [
       {
         type: "insight",
@@ -66,7 +66,7 @@ const ARTICLES: Record<string, {
   "5-ai-workflows-that-save-professionals-10-hours-a-week": {
     title: "5 AI Workflows That Save Professionals 10 Hours a Week",
     date: "February 2026", readTime: "7 min read", author: "MakZeon Team",
-    tag: "Workflow Guide", tagColor: "#0EA5E9",
+    tag: "Workflow Guide", tagColor: "#859D30",
     sections: [
       {
         type: "insight",
@@ -109,7 +109,7 @@ const ARTICLES: Record<string, {
   "the-ai-leadership-gap-why-managers-need-ai-skills-now": {
     title: "The AI Leadership Gap: Why Managers Need AI Skills Now",
     date: "January 2026", readTime: "6 min read", author: "MakZeon Team",
-    tag: "Leadership", tagColor: "#0EA5E9",
+    tag: "Leadership", tagColor: "#859D30",
     sections: [
       {
         type: "insight",
@@ -152,7 +152,7 @@ const ARTICLES: Record<string, {
   "how-to-build-your-first-ai-powered-productivity-system": {
     title: "How to Build Your First AI-Powered Productivity System",
     date: "December 2025", readTime: "8 min read", author: "MakZeon Team",
-    tag: "Beginner Guide", tagColor: "#0EA5E9",
+    tag: "Beginner Guide", tagColor: "#859D30",
     sections: [
       {
         type: "insight",
@@ -195,7 +195,7 @@ const ARTICLES: Record<string, {
   "ai-tools-for-educators-and-community-leaders": {
     title: "AI Tools for Educators and Community Leaders",
     date: "November 2025", readTime: "5 min read", author: "MakZeon Team",
-    tag: "Education & Leadership", tagColor: "#0EA5E9",
+    tag: "Education & Leadership", tagColor: "#859D30",
     sections: [
       {
         type: "insight",
@@ -237,18 +237,18 @@ const ARTICLES: Record<string, {
 };
 
 const ALL_EDITIONS = [
-  { slug: "most-professionals-are-using-ai-wrong", title: "Most Professionals Are Using AI Wrong", date: "March 2026", readTime: "5 min read", tag: "Featured Insight", tagColor: "#0EA5E9" },
-  { slug: "5-ai-workflows-that-save-professionals-10-hours-a-week", title: "5 AI Workflows That Save Professionals 10 Hours a Week", date: "February 2026", readTime: "7 min read", tag: "Workflow Guide", tagColor: "#0EA5E9" },
-  { slug: "the-ai-leadership-gap-why-managers-need-ai-skills-now", title: "The AI Leadership Gap: Why Managers Need AI Skills Now", date: "January 2026", readTime: "6 min read", tag: "Leadership", tagColor: "#0EA5E9" },
-  { slug: "how-to-build-your-first-ai-powered-productivity-system", title: "How to Build Your First AI-Powered Productivity System", date: "December 2025", readTime: "8 min read", tag: "Beginner Guide", tagColor: "#0EA5E9" },
-  { slug: "ai-tools-for-educators-and-community-leaders", title: "AI Tools for Educators and Community Leaders", date: "November 2025", readTime: "5 min read", tag: "Education & Leadership", tagColor: "#0EA5E9" },
+  { slug: "most-professionals-are-using-ai-wrong", title: "Most Professionals Are Using AI Wrong", date: "March 2026", readTime: "5 min read", tag: "Featured Insight", tagColor: "#859D30" },
+  { slug: "5-ai-workflows-that-save-professionals-10-hours-a-week", title: "5 AI Workflows That Save Professionals 10 Hours a Week", date: "February 2026", readTime: "7 min read", tag: "Workflow Guide", tagColor: "#859D30" },
+  { slug: "the-ai-leadership-gap-why-managers-need-ai-skills-now", title: "The AI Leadership Gap: Why Managers Need AI Skills Now", date: "January 2026", readTime: "6 min read", tag: "Leadership", tagColor: "#859D30" },
+  { slug: "how-to-build-your-first-ai-powered-productivity-system", title: "How to Build Your First AI-Powered Productivity System", date: "December 2025", readTime: "8 min read", tag: "Beginner Guide", tagColor: "#859D30" },
+  { slug: "ai-tools-for-educators-and-community-leaders", title: "AI Tools for Educators and Community Leaders", date: "November 2025", readTime: "5 min read", tag: "Education & Leadership", tagColor: "#859D30" },
 ];
 
 const SECTION_ICONS: Record<string, React.ElementType> = {
   insight: Lightbulb, tip: Zap, tool: BarChart2, workflow: BookOpen, community: Users, resource: Mail,
 };
 const SECTION_COLORS: Record<string, string> = {
-  insight: "#0EA5E9", tip: "#0EA5E9", tool: "#0EA5E9", workflow: "#0EA5E9", community: "#0EA5E9", resource: "#0EA5E9",
+  insight: "#859D30", tip: "#859D30", tool: "#859D30", workflow: "#859D30", community: "#859D30", resource: "#859D30",
 };
 
 export default function NewsletterArticle() {
@@ -271,7 +271,7 @@ export default function NewsletterArticle() {
           <div className="text-center py-20">
             <h1 className="text-4xl font-bold mb-4" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>Edition Not Found</h1>
             <p className="text-lg mb-8" style={{ color: "#9CA3AF" }}>This newsletter edition doesn't exist or has been moved.</p>
-            <Link href="/newsletter" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white" style={{ background: "#0EA5E9" }}>
+            <Link href="/newsletter" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white" style={{ background: "#859D30" }}>
               ← Back to Newsletter
             </Link>
           </div>
@@ -289,12 +289,12 @@ export default function NewsletterArticle() {
       <main className="flex-1 pt-[72px]">
 
         {/* ── Breadcrumb ── */}
-        <div style={{ background: "#050D1A", borderBottom: "1px solid #1F2937", padding: "14px 0" }}>
+        <div style={{ background: "#07100B", borderBottom: "1px solid #1F2937", padding: "14px 0" }}>
           <div className="container">
             <div className="flex items-center gap-2 text-sm" style={{ color: "#9CA3AF" }}>
-              <Link href="/resources" style={{ color: "#0EA5E9", textDecoration: "none" }}>Resources</Link>
+              <Link href="/resources" style={{ color: "#859D30", textDecoration: "none" }}>Resources</Link>
               <ChevronRight size={14} />
-              <Link href="/newsletter" style={{ color: "#0EA5E9", textDecoration: "none" }}>Newsletter</Link>
+              <Link href="/newsletter" style={{ color: "#859D30", textDecoration: "none" }}>Newsletter</Link>
               <ChevronRight size={14} />
               <span style={{ color: "#D1D5DB" }}>{article.title}</span>
             </div>
@@ -302,7 +302,7 @@ export default function NewsletterArticle() {
         </div>
 
         {/* ── Article Header ── */}
-        <section style={{ background: "linear-gradient(135deg, #E0F2FE 0%, #E0F2FE 60%, #E0F2FE 100%)", padding: "60px 0 50px" }}>
+        <section style={{ background: "linear-gradient(135deg, #F4F7EA 0%, #F4F7EA 60%, #F4F7EA 100%)", padding: "60px 0 50px" }}>
           <div className="container">
             <div className="max-w-3xl mx-auto">
               <div className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-5"
@@ -322,12 +322,12 @@ export default function NewsletterArticle() {
         </section>
 
         {/* ── Article Body ── */}
-        <section style={{ background: "#050D1A", padding: "60px 0" }}>
+        <section style={{ background: "#07100B", padding: "60px 0" }}>
           <div className="container">
             <div className="max-w-3xl mx-auto">
               {article.sections.map((section, i) => {
                 const Icon = SECTION_ICONS[section.type] || Lightbulb;
-                const color = SECTION_COLORS[section.type] || "#0EA5E9";
+                const color = SECTION_COLORS[section.type] || "#859D30";
                 return (
                   <div key={i} className="mb-10 rounded-2xl p-8"
                     style={{ border: `1.5px solid ${color}30`, background: `${color}08` }}>
@@ -355,10 +355,10 @@ export default function NewsletterArticle() {
         </section>
 
         {/* ── CTA Section ── */}
-        <section style={{ background: "#050D1A", padding: "60px 0" }}>
+        <section style={{ background: "#07100B", padding: "60px 0" }}>
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <div className="rounded-2xl p-10 text-center" style={{ background: "linear-gradient(135deg, #111827, #050D1A)" }}>
+              <div className="rounded-2xl p-10 text-center" style={{ background: "linear-gradient(135deg, #111827, #07100B)" }}>
                 <h3 className="font-bold text-white mb-3" style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.6rem" }}>
                   Explore MakZeon
                 </h3>
@@ -368,7 +368,7 @@ export default function NewsletterArticle() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link href="/programs"
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-white transition-all hover:opacity-90"
-                    style={{ background: "linear-gradient(135deg, #0EA5E9, #0EA5E9)" }}>
+                    style={{ background: "linear-gradient(135deg, #859D30, #859D30)" }}>
                     Explore Programs <ArrowRight size={16} />
                   </Link>
                   <Link href="/community"
@@ -385,7 +385,7 @@ export default function NewsletterArticle() {
               </div>
 
               {/* Mini subscribe form */}
-              <div className="mt-8 rounded-2xl p-8" style={{ border: "1.5px solid #1F2937", background: "#050D1A" }}>
+              <div className="mt-8 rounded-2xl p-8" style={{ border: "1.5px solid #1F2937", background: "#07100B" }}>
                 <h4 className="font-bold mb-2" style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.1rem", color: "#F3F4F6" }}>
                   Enjoyed this edition?
                 </h4>
@@ -406,7 +406,7 @@ export default function NewsletterArticle() {
                     />
                     <button type="submit" disabled={subscribe.isPending}
                       className="px-6 py-3 rounded-xl font-bold text-white transition-all hover:opacity-90 disabled:opacity-60"
-                      style={{ background: "#0EA5E9", whiteSpace: "nowrap" }}>
+                      style={{ background: "#859D30", whiteSpace: "nowrap" }}>
                       {subscribe.isPending ? "..." : "Subscribe"}
                     </button>
                   </form>
@@ -418,7 +418,7 @@ export default function NewsletterArticle() {
 
         {/* ── Related Articles ── */}
         {relatedArticles.length > 0 && (
-          <section style={{ background: "#050D1A", padding: "60px 0" }}>
+          <section style={{ background: "#07100B", padding: "60px 0" }}>
             <div className="container">
               <div className="max-w-3xl mx-auto">
                 <h3 className="font-bold mb-8" style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.5rem", color: "#F3F4F6" }}>

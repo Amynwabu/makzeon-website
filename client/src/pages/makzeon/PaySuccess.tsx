@@ -34,19 +34,19 @@ export default function PaymentSuccess() {
   const amount = formatAmount(result.amount, result.currency);
 
   return (
-    <section className="relative flex min-h-[80vh] items-center bg-[#050d1a] pt-32 pb-24">
+    <section className="relative flex min-h-[80vh] items-center bg-[#07100B] pt-32 pb-24">
       <div className="absolute inset-0 hero-grid-bg" />
       <div className="relative z-10 mx-auto w-full max-w-2xl px-4 sm:px-6">
         <div className="command-panel p-8 md:p-12 text-center" aria-live="polite">
           {state === "checking" && (
             <>
-              <Loader2 size={40} className="mx-auto animate-spin text-[#0ea5e9]" />
+              <Loader2 size={40} className="mx-auto animate-spin text-[#859D30]" />
               <h1 className="mt-6 text-3xl font-extrabold text-white">Confirming your payment…</h1>
             </>
           )}
           {state === "paid" && (
             <>
-              <CheckCircle2 size={48} className="mx-auto text-[#0ea5e9]" />
+              <CheckCircle2 size={48} className="mx-auto text-[#859D30]" />
               <h1 className="mt-6 text-3xl md:text-4xl font-extrabold text-white">You're booked in!</h1>
               <p className="mt-4 text-lg text-slate-300 leading-relaxed">
                 Thank you{result.masterclass ? <> for booking <strong className="text-white">{result.masterclass}</strong></> : null}
@@ -61,15 +61,15 @@ export default function PaymentSuccess() {
               <h1 className="mt-6 text-3xl font-extrabold text-white">We couldn't confirm this payment yet</h1>
               <p className="mt-4 text-lg text-slate-300 leading-relaxed">
                 If money left your account, don't pay again. Email{" "}
-                <a href="mailto:info@makzeon.com" className="text-[#38bdf8] underline">info@makzeon.com</a> with your receipt and we'll sort it out.
+                <a href="mailto:info@makzeon.com" className="text-[#9BB63B] underline">info@makzeon.com</a> with your receipt and we'll sort it out.
               </p>
             </>
           )}
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/workshops" className="border border-[#0ea5e9]/30 px-6 py-3 font-semibold text-slate-200 hover:border-[#0ea5e9] hover:text-[#0ea5e9]">
+            <Link href="/workshops" className="border border-[#859D30]/30 px-6 py-3 font-semibold text-slate-200 hover:border-[#859D30] hover:text-[#859D30]">
               Explore more workshops
             </Link>
-            <Link href="/" className="bg-[#0ea5e9] px-6 py-3 font-bold text-[#050d1a] hover:bg-[#38bdf8]">
+            <Link href="/" className="bg-[#859D30] px-6 py-3 font-bold text-[#07100B] hover:bg-[#9BB63B]">
               Back to home
             </Link>
           </div>

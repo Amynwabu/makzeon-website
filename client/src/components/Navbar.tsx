@@ -39,7 +39,7 @@ function NavLink({
       onClick={onClick}
       className={`${mobile ? "block rounded-lg px-3 py-3" : ""} font-semibold transition-colors`}
       style={{
-        color: active ? "#38BDF8" : "#f5f5f7",
+        color: active ? "#9BB63B" : "#f5f5f7",
         background: mobile && active ? "#22222b" : "transparent",
         textDecoration: "none",
       }}
@@ -68,7 +68,7 @@ export default function Navbar() {
           <div className="relative">
             <button
               type="button"
-              className="flex items-center gap-1 font-semibold text-[#f5f5f7] hover:text-[#38BDF8]"
+              className="flex items-center gap-1 font-semibold text-[#f5f5f7] hover:text-[#9BB63B]"
               aria-expanded={resourcesOpen}
               onClick={() => setResourcesOpen(value => !value)}
             >

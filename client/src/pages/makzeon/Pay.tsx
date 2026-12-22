@@ -48,7 +48,7 @@ export default function Payment() {
   }
 
   return (
-    <div className="bg-[#050d1a]">
+    <div className="bg-[#07100B]">
       <PageHero
         eyebrow="Book a Masterclass"
         title={
@@ -64,7 +64,7 @@ export default function Payment() {
           {/* Step 1: choose a masterclass */}
           <FadeUp>
             <fieldset>
-              <legend className="font-command text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.24em] mb-5">1 · Choose a masterclass</legend>
+              <legend className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-5">1 · Choose a masterclass</legend>
               <div className="grid gap-4">
                 {masterclasses.map((m) => {
                   const Icon = getIcon(m.icon);
@@ -73,7 +73,7 @@ export default function Payment() {
                     <label
                       key={m.id}
                       className={`flex cursor-pointer gap-5 border p-6 transition-colors ${
-                        active ? "border-[#0ea5e9] bg-[#0ea5e9]/10" : "border-[#0ea5e9]/15 bg-[#071426] hover:border-[#0ea5e9]/50"
+                        active ? "border-[#859D30] bg-[#859D30]/10" : "border-[#859D30]/15 bg-[#111118] hover:border-[#859D30]/50"
                       }`}
                     >
                       <input
@@ -84,23 +84,23 @@ export default function Payment() {
                         onChange={() => setSelectedId(m.id)}
                         className="sr-only"
                       />
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#0ea5e9]/30 bg-[#0ea5e9]/5">
-                        <Icon size={22} className="text-[#0ea5e9]" />
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#859D30]/30 bg-[#859D30]/5">
+                        <Icon size={22} className="text-[#859D30]" />
                       </div>
                       <div className="flex-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <h2 className="text-xl font-extrabold text-white">{m.title}</h2>
-                          <span className="font-semibold text-[#38bdf8]">
+                          <span className="font-semibold text-[#9BB63B]">
                             {formatGbp(m.priceGbp)} <span className="text-slate-500">/</span> {formatNgn(m.priceNgn)}
                           </span>
                         </div>
                         <p className="mt-2 text-slate-400 leading-relaxed">{m.summary}</p>
                         <div className="mt-3 flex flex-wrap gap-4 text-sm text-slate-300">
-                          <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-[#0ea5e9]" />{m.duration}</span>
-                          <span className="inline-flex items-center gap-1.5"><Monitor size={14} className="text-[#0ea5e9]" />{m.format}</span>
+                          <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-[#859D30]" />{m.duration}</span>
+                          <span className="inline-flex items-center gap-1.5"><Monitor size={14} className="text-[#859D30]" />{m.format}</span>
                         </div>
                       </div>
-                      {active && <CheckCircle2 size={22} className="shrink-0 text-[#0ea5e9]" aria-hidden />}
+                      {active && <CheckCircle2 size={22} className="shrink-0 text-[#859D30]" aria-hidden />}
                     </label>
                   );
                 })}
@@ -111,7 +111,7 @@ export default function Payment() {
           {/* Steps 2–3: details and payment */}
           <FadeUp delay={0.1}>
             <div className="command-panel p-7 md:p-8 lg:sticky lg:top-28">
-              <div className="font-command text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.24em] mb-5">2 · Your details</div>
+              <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-5">2 · Your details</div>
               <div className="grid gap-4">
                 <label className="grid gap-1.5 text-sm text-slate-300">
                   Full name
@@ -120,7 +120,7 @@ export default function Payment() {
                     onChange={(e) => setName(e.target.value)}
                     autoComplete="name"
                     required
-                    className="border border-[#0ea5e9]/20 bg-[#050d1a] px-4 py-3 text-base text-white outline-none focus:border-[#0ea5e9]"
+                    className="border border-[#859D30]/20 bg-[#07100B] px-4 py-3 text-base text-white outline-none focus:border-[#859D30]"
                   />
                 </label>
                 <label className="grid gap-1.5 text-sm text-slate-300">
@@ -131,24 +131,24 @@ export default function Payment() {
                     onChange={(e) => setEmail(e.target.value)}
                     autoComplete="email"
                     required
-                    className="border border-[#0ea5e9]/20 bg-[#050d1a] px-4 py-3 text-base text-white outline-none focus:border-[#0ea5e9]"
+                    className="border border-[#859D30]/20 bg-[#07100B] px-4 py-3 text-base text-white outline-none focus:border-[#859D30]"
                   />
                 </label>
                 <div className="flex items-center justify-between text-sm text-slate-300">
                   <span>Seats</span>
-                  <div className="flex items-center border border-[#0ea5e9]/20">
-                    <button type="button" aria-label="Remove a seat" onClick={() => setSeats((s) => Math.max(1, s - 1))} className="px-3 py-2 text-slate-300 hover:text-[#0ea5e9]">
+                  <div className="flex items-center border border-[#859D30]/20">
+                    <button type="button" aria-label="Remove a seat" onClick={() => setSeats((s) => Math.max(1, s - 1))} className="px-3 py-2 text-slate-300 hover:text-[#859D30]">
                       <Minus size={16} />
                     </button>
                     <span className="w-10 text-center text-base font-semibold text-white" aria-live="polite">{seats}</span>
-                    <button type="button" aria-label="Add a seat" onClick={() => setSeats((s) => Math.min(MAX_SEATS, s + 1))} className="px-3 py-2 text-slate-300 hover:text-[#0ea5e9]">
+                    <button type="button" aria-label="Add a seat" onClick={() => setSeats((s) => Math.min(MAX_SEATS, s + 1))} className="px-3 py-2 text-slate-300 hover:text-[#859D30]">
                       <Plus size={16} />
                     </button>
                   </div>
                 </div>
               </div>
 
-              <div className="font-command text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.24em] mt-8 mb-4">3 · How you'd like to pay</div>
+              <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mt-8 mb-4">3 · How you'd like to pay</div>
               <div className="grid gap-3" role="radiogroup" aria-label="Payment method">
                 {providers.map((p) => {
                   const active = p.id === provider;
@@ -160,10 +160,10 @@ export default function Payment() {
                       aria-checked={active}
                       onClick={() => setProvider(p.id)}
                       className={`flex items-center gap-4 border p-4 text-left transition-colors ${
-                        active ? "border-[#0ea5e9] bg-[#0ea5e9]/10" : "border-[#0ea5e9]/15 hover:border-[#0ea5e9]/50"
+                        active ? "border-[#859D30] bg-[#859D30]/10" : "border-[#859D30]/15 hover:border-[#859D30]/50"
                       }`}
                     >
-                      <p.icon size={20} className="shrink-0 text-[#38bdf8]" />
+                      <p.icon size={20} className="shrink-0 text-[#9BB63B]" />
                       <span>
                         <span className="block font-semibold text-white">{p.label}</span>
                         <span className="block text-sm text-slate-400">{p.detail}</span>
@@ -173,7 +173,7 @@ export default function Payment() {
                 })}
               </div>
 
-              <div className="mt-8 flex items-baseline justify-between border-t border-[#0ea5e9]/15 pt-5">
+              <div className="mt-8 flex items-baseline justify-between border-t border-[#859D30]/15 pt-5">
                 <span className="text-slate-300">Total</span>
                 <span className="text-2xl font-extrabold text-white">{total}</span>
               </div>
@@ -188,7 +188,7 @@ export default function Payment() {
                 type="submit"
                 disabled={busy}
                 data-track={`pay-${provider}`}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-[#0ea5e9] px-7 py-4 font-bold uppercase tracking-wide text-[#050d1a] blue-glow transition-colors hover:bg-[#38bdf8] disabled:cursor-wait disabled:opacity-70"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-[#859D30] px-7 py-4 font-bold uppercase tracking-wide text-[#07100B] blue-glow transition-colors hover:bg-[#9BB63B] disabled:cursor-wait disabled:opacity-70"
               >
                 {busy ? <Loader2 size={18} className="animate-spin" /> : <Lock size={16} />}
                 {busy ? "Opening secure checkout…" : `Pay ${total}`}

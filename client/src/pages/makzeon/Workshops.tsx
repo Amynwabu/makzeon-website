@@ -15,7 +15,7 @@ export default function Workshops() {
   const filtered = active === "All" ? workshops : workshops.filter((w) => w.track === active);
 
   return (
-    <div className="bg-[#050d1a]">
+    <div className="bg-[#07100B]">
       <PageHero
         eyebrow="Workshops & Masterclasses"
         title={
@@ -26,13 +26,13 @@ export default function Workshops() {
         intro="Our signature workshops and masterclasses run regularly, online or in person. Each one is built around doing — so you leave with something that works."
       >
         <div className="mt-8 flex flex-wrap gap-3 text-sm text-slate-300">
-          <span className="inline-flex items-center gap-2 border border-[#0ea5e9]/25 px-3 py-1.5"><Monitor size={14} className="text-[#0ea5e9]" /> Online</span>
-          <span className="inline-flex items-center gap-2 border border-[#0ea5e9]/25 px-3 py-1.5"><MapPin size={14} className="text-[#0ea5e9]" /> In person</span>
+          <span className="inline-flex items-center gap-2 border border-[#859D30]/25 px-3 py-1.5"><Monitor size={14} className="text-[#859D30]" /> Online</span>
+          <span className="inline-flex items-center gap-2 border border-[#859D30]/25 px-3 py-1.5"><MapPin size={14} className="text-[#859D30]" /> In person</span>
         </div>
         <Link
           href="/pay"
           data-track="workshops-book-masterclass"
-          className="mt-8 inline-flex items-center gap-2 bg-[#0ea5e9] px-7 py-3.5 font-bold text-sm uppercase tracking-wide text-[#050d1a] blue-glow hover:bg-[#38bdf8] transition-colors"
+          className="mt-8 inline-flex items-center gap-2 bg-[#859D30] px-7 py-3.5 font-bold text-sm uppercase tracking-wide text-[#07100B] blue-glow hover:bg-[#9BB63B] transition-colors"
         >
           Book a masterclass <ChevronRight size={16} />
         </Link>
@@ -43,7 +43,7 @@ export default function Workshops() {
           <FadeUp>
             <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
-                <div className="font-command text-[#0ea5e9] text-xs font-semibold uppercase tracking-[0.24em] mb-3">Signature Sessions</div>
+                <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-3">Signature Sessions</div>
                 <h2 className="text-3xl font-extrabold text-white">Twelve workshops, one promise</h2>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -53,8 +53,8 @@ export default function Workshops() {
                     onClick={() => setActive(t)}
                     className={`px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] border transition-all duration-200 ${
                       active === t
-                        ? "bg-[#0ea5e9] text-[#050d1a] border-[#0ea5e9]"
-                        : "border-[#0ea5e9]/20 text-slate-400 hover:border-[#0ea5e9]/50 hover:text-slate-200"
+                        ? "bg-[#859D30] text-[#07100B] border-[#859D30]"
+                        : "border-[#859D30]/20 text-slate-400 hover:border-[#859D30]/50 hover:text-slate-200"
                     }`}
                   >
                     {t}
@@ -74,20 +74,20 @@ export default function Workshops() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="flex h-full flex-col border border-[#0ea5e9]/12 bg-[#071426] p-7 card-hover"
+                  className="flex h-full flex-col border border-[#859D30]/12 bg-[#111118] p-7 card-hover"
                 >
                   <div className="mb-6 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center border border-[#0ea5e9]/30 bg-[#0ea5e9]/5">
-                      <Icon size={20} className="text-[#0ea5e9]" />
+                    <div className="flex h-11 w-11 items-center justify-center border border-[#859D30]/30 bg-[#859D30]/5">
+                      <Icon size={20} className="text-[#859D30]" />
                     </div>
-                    <span className="font-command text-xs font-semibold uppercase tracking-[0.15em] text-[#38bdf8]">{w.track}</span>
+                    <span className="font-command text-xs font-semibold uppercase tracking-[0.15em] text-[#9BB63B]">{w.track}</span>
                   </div>
                   <h3 className="mb-4 text-xl font-extrabold text-white">{w.title}</h3>
                   <p className="flex-1 text-slate-300 leading-relaxed">{w.outcome}</p>
                   <Link
                     href="/contact"
                     data-track={`workshop-${w.title.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="mt-6 inline-flex w-fit items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#0ea5e9] hover:gap-3 transition-all"
+                    className="mt-6 inline-flex w-fit items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#859D30] hover:gap-3 transition-all"
                   >
                     Book or enquire <ChevronRight size={14} />
                   </Link>
