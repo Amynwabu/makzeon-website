@@ -1,15 +1,25 @@
 import { and, desc, eq, gte, sql } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/mysql2";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import { InsertUser, emailEvents, newsletterSubscribers, users, webinarRegistrations } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
+/** Local databases run without TLS; hosted ones (Supabase) require it. */
+function sslFor(url: string) {
+  if (process.env.DATABASE_SSL === "false") return false;
+  return /@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url) ? false : "require";
+}
+
 // Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
-      _db = drizzle(process.env.DATABASE_URL);
+      const url = process.env.DATABASE_URL;
+      // prepare: false keeps the client compatible with Supabase's connection pooler.
+      const client = postgres(url, { ssl: sslFor(url), max: 5, prepare: false });
+      _db = drizzle(client);
     } catch (error) {
       console.warn("[Database] Failed to connect:", error);
       _db = null;
@@ -68,7 +78,8 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       updateSet.lastSignedIn = new Date();
     }
 
-    await db.insert(users).values(values).onDuplicateKeyUpdate({
+    await db.insert(users).values(values).onConflictDoUpdate({
+      target: users.openId,
       set: updateSet,
     });
   } catch (error) {
@@ -149,7 +160,7 @@ export async function registerWebinar(data: {
 }): Promise<{ id: number }> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
-  const result = await db.insert(webinarRegistrations).values({
+  const [row] = await db.insert(webinarRegistrations).values({
     name: data.name,
     email: data.email,
     phone: data.phone ?? null,
@@ -157,10 +168,8 @@ export async function registerWebinar(data: {
     role: data.role ?? null,
     webinarTitle: data.webinarTitle,
     webinarDate: data.webinarDate,
-  });
-  // mysql2 returns [ResultSetHeader, fields]; read insertId from the header.
-  const header = Array.isArray(result) ? result[0] : result;
-  return { id: (header as { insertId?: number } | undefined)?.insertId ?? 0 };
+  }).returning({ id: webinarRegistrations.id });
+  return { id: row?.id ?? 0 };
 }
 
 export async function subscribeToNewsletter(

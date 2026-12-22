@@ -113,17 +113,46 @@ const spam = await trpc(
 );
 check("honeypot field blocks bots", spam.status === 400);
 
+// ── Webinar admin (uses the snake_case webinar tables) ─────────────────────
+const adminCookie = `app_session_id=${await sdk.createSessionToken(openId, { name: "Smoke User" })}`;
+const adminList = await trpc("webinar.adminList", { search: "smoke+", limit: 50 }, { cookie: adminCookie });
+const listed = Array.isArray(adminList.data) ? adminList.data.find((r: any) => r.registration?.email === email) : undefined;
+check("admin registration list shows the new registrant with email status", !!listed && listed.confirmationStatus !== undefined, listed?.confirmationStatus);
+const webinarId = regRows[0]?.webinarId;
+if (webinarId) {
+  const csv = await trpc("webinar.exportCsv", { webinarId }, { cookie: adminCookie });
+  check("admin CSV export includes the registrant", csv.status === 200 && JSON.stringify(csv.data ?? "").includes(email));
+}
+if (regRows[0]) {
+  const att = await trpc("webinar.attendance", { registrationId: regRows[0].id, status: "attended" }, { mutation: true, cookie: adminCookie });
+  const [after] = await database!.select().from(webinarRegistrations).where(eq(webinarRegistrations.id, regRows[0].id));
+  check("admin can mark attendance", att.status === 200 && after?.registrationStatus === "attended" && after?.attended === true);
+  const resend = await trpc("webinar.resendConfirmation", { registrationId: regRows[0].id }, { mutation: true, cookie: adminCookie });
+  check("admin can resend the confirmation email", resend.status === 200, JSON.stringify(resend.error?.json?.message ?? ""));
+}
+
 // ── Courses and course checkout ─────────────────────────────────────────────
 const signedInAgain = `app_session_id=${await sdk.createSessionToken(openId, { name: "Smoke User" })}`;
 const list = await trpc("courses.list", {});
 const courses = Array.isArray(list.data) ? list.data : list.data?.courses ?? [];
 check("course catalogue loads", list.status === 200 && courses.length > 0, `${courses.length} courses`);
-const free = courses.find((c: any) => c.price === 0);
+let free: any;
+for (const c of courses.filter((c: any) => c.price === 0)) {
+  const d = await trpc("courses.getWithDetails", { id: c.id });
+  if (d.data?.modules?.length) { free = c; break; }
+}
+free ??= courses.find((c: any) => c.price === 0);
 if (free) {
   const enrol = await trpc("courses.enroll", { courseId: free.id }, { mutation: true, cookie: signedInAgain });
   check("free course enrolment works", enrol.status === 200, JSON.stringify(enrol.error?.json?.message ?? ""));
   const mine = await trpc("courses.getMyEnrollments", undefined, { cookie: signedInAgain });
   check("enrolment appears in My Learning", Array.isArray(mine.data) && mine.data.some((e: any) => (e.courseId ?? e.course?.id) === free.id));
+  const details = await trpc("courses.getWithDetails", { id: free.id });
+  const firstModule = details.data?.modules?.[0];
+  if (firstModule) {
+    const done = await trpc("courses.completeModule", { courseId: free.id, moduleId: firstModule.id }, { mutation: true, cookie: signedInAgain });
+    check("completing a module records progress", done.status === 200, JSON.stringify(done.error?.json?.message ?? ""));
+  }
 }
 const paid = courses.find((c: any) => c.price > 0);
 if (paid) {

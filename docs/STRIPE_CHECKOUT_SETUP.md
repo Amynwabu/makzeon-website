@@ -2,24 +2,24 @@
 
 MakZeon uses Stripe-hosted Checkout with dynamic payment methods. Stripe decides which enabled methods are eligible for the transaction, customer region, currency, amount, browser, and device. The application does not render placeholder methods or collect payment credentials.
 
-## Local MySQL development environment
+## Local PostgreSQL development environment
 
-The isolated development database uses `docker-compose.dev.yml`, port `3307` by default, and the named volume `makzeon_mysql_dev`. It does not stop, reuse, or delete databases belonging to other projects.
+The isolated development database uses `docker-compose.dev.yml`, port `5433` by default, and the named volume `makzeon_postgres_dev`. It does not stop, reuse, or delete databases belonging to other projects.
 
 1. Install Docker Desktop from the official Docker distribution if `docker --version` is unavailable.
 2. Copy `.env.example` to the ignored `.env` file.
-3. Set unique development-only values for `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD` in `.env`.
-4. Put the same application password in `DATABASE_URL`, for example `mysql://upskill:<local-password>@127.0.0.1:3307/makzeon`.
-5. Confirm port 3307 is free, then start MySQL:
+3. Set a unique development-only value for `POSTGRES_PASSWORD` in `.env`.
+4. Put the same password in `DATABASE_URL`, for example `postgresql://makzeon:<local-password>@localhost:5433/makzeon`.
+5. Confirm port 5433 is free, then start PostgreSQL:
 
 ```text
-docker compose -f docker-compose.dev.yml up -d mysql
+docker compose -f docker-compose.dev.yml up -d postgres
 docker compose -f docker-compose.dev.yml ps
 ```
 
 Do not use `docker compose down -v`; that deletes the local database volume.
 
-After MySQL is healthy, run the data safety check before migration:
+After PostgreSQL is healthy, run the data safety check before migration:
 
 ```text
 pnpm db:preflight:payments

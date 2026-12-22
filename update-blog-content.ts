@@ -1,9 +1,11 @@
-import { drizzle } from "drizzle-orm/mysql2";
+import "dotenv/config";
+import { getDb } from "./server/db";
 import { blogPosts } from "./drizzle/schema";
 import { eq } from "drizzle-orm";
 import { readFileSync } from "fs";
 
-const db = drizzle(process.env.DATABASE_URL!);
+const db = (await getDb())!;
+if (!db) throw new Error("DATABASE_URL is required");
 
 async function updateBlogContent() {
   console.log("Updating blog post content...");

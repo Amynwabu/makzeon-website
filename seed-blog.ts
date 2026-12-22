@@ -1,7 +1,9 @@
-import { drizzle } from "drizzle-orm/mysql2";
+import "dotenv/config";
+import { getDb } from "./server/db";
 import { blogCategories, blogPosts } from "./drizzle/schema";
 
-const db = drizzle(process.env.DATABASE_URL!);
+const db = (await getDb())!;
+if (!db) throw new Error("DATABASE_URL is required");
 
 async function seedBlog() {
   console.log("Seeding blog data...");

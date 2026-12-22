@@ -24,7 +24,8 @@ await db
     status: "published",
     masterclassUrl: AI_EMPLOYEE_WEBINAR_PLACEHOLDER.masterclassUrl,
   })
-  .onDuplicateKeyUpdate({
+  .onConflictDoUpdate({
+    target: webinars.slug,
     set: {
       title: AI_EMPLOYEE_WEBINAR_PLACEHOLDER.title,
       subtitle: AI_EMPLOYEE_WEBINAR_PLACEHOLDER.subtitle,
@@ -39,3 +40,4 @@ await db
 console.info(
   `Seeded webinar "${AI_EMPLOYEE_WEBINAR_PLACEHOLDER.slug}" with registration open.`
 );
+process.exit(0);

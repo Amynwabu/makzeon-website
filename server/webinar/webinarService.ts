@@ -203,10 +203,11 @@ export async function registerForWebinar(
   const now = new Date();
 
   return db.transaction(async tx => {
-    const insertResult = await tx.insert(webinarRegistrations).values({
+    const [inserted] = await tx.insert(webinarRegistrations).values({
       webinarId: webinar.id,
       firstName: input.firstName,
       lastName: input.lastName,
+      fullName: `${input.firstName} ${input.lastName}`.trim(),
       name: `${input.firstName} ${input.lastName}`.trim(),
       email: input.email.trim(),
       emailNormalised,
@@ -233,22 +234,18 @@ export async function registerForWebinar(
       confirmationToken,
       webinarTitle: webinar.title,
       webinarDate: webinar.eventStartAt?.toISOString() ?? "To be announced",
-    });
-    const registrationId = Number(
-      (insertResult as unknown as [{ insertId: number }])[0]?.insertId ?? 0
-    );
+    }).returning({ id: webinarRegistrations.id });
+    const registrationId = Number(inserted?.id ?? 0);
     if (!registrationId) throw new Error("REGISTRATION_INSERT_FAILED");
 
     for (const job of buildWebinarEmailSchedule(webinar, now)) {
-      const queueResult = await tx.insert(webinarEmailQueue).values({
+      const [queued] = await tx.insert(webinarEmailQueue).values({
         webinarId: webinar.id,
         registrationId,
         emailType: job.emailType,
         scheduledFor: job.scheduledFor,
-      });
-      const emailQueueId = Number(
-        (queueResult as unknown as [{ insertId: number }])[0]?.insertId ?? 0
-      );
+      }).returning({ id: webinarEmailQueue.id });
+      const emailQueueId = Number(queued?.id ?? 0);
       await tx.insert(webinarEmailEvents).values({
         emailQueueId: emailQueueId || null,
         registrationId,

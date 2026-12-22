@@ -1,22 +1,23 @@
 import "dotenv/config";
 import { and, eq, sql } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/mysql2";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import { courses, enrollments, users } from "../drizzle/schema";
 import { requireLocalDevelopmentDatabase } from "./payment-db-safety";
 
 async function main() {
-  const db = drizzle(requireLocalDevelopmentDatabase());
-  const [tables] = await db.execute(sql`
-    SELECT TABLE_NAME FROM information_schema.TABLES
-    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('orders', 'stripe_webhook_events')
+  const db = drizzle(postgres(requireLocalDevelopmentDatabase(), { max: 1 }));
+  const tables = await db.execute(sql`
+    SELECT table_name FROM information_schema.tables
+    WHERE table_schema = current_schema() AND table_name IN ('orders', 'stripe_webhook_events')
   `);
-  const [constraints] = await db.execute(sql`
-    SELECT CONSTRAINT_NAME FROM information_schema.TABLE_CONSTRAINTS
-    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('orders', 'enrollments')
+  const constraints = await db.execute(sql`
+    SELECT constraint_name FROM information_schema.table_constraints
+    WHERE table_schema = current_schema() AND table_name IN ('orders', 'enrollments')
   `);
-  const [indexes] = await db.execute(sql`
-    SELECT DISTINCT TABLE_NAME, INDEX_NAME FROM information_schema.STATISTICS
-    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN ('orders', 'enrollments', 'stripe_webhook_events')
+  const indexes = await db.execute(sql`
+    SELECT tablename, indexname FROM pg_indexes
+    WHERE schemaname = current_schema() AND tablename IN ('orders', 'enrollments', 'stripe_webhook_events')
   `);
   const [course] = await db.select().from(courses).where(eq(courses.title, "AI Automation Masterclass")).limit(1);
   const [user] = await db.select().from(users).where(eq(users.openId, "dev-stripe-test-buyer")).limit(1);
@@ -45,4 +46,6 @@ async function main() {
   });
 }
 
-main().catch(error => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; });
+main()
+  .catch(error => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; })
+  .finally(() => process.exit());

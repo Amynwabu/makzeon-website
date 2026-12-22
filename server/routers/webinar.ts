@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { TRPCError } from "@trpc/server";
-import { and, desc, eq, like, sql } from "drizzle-orm";
+import { and, desc, eq, ilike, sql } from "drizzle-orm";
 import { z } from "zod";
 import {
   webinarEmailQueue,
@@ -181,14 +181,14 @@ export const webinarRouter = router({
       const filters = [];
       if (input.webinarId) filters.push(eq(webinarRegistrations.webinarId, input.webinarId));
       if (input.status) filters.push(eq(webinarRegistrations.registrationStatus, input.status));
-      if (input.search) filters.push(like(webinarRegistrations.emailNormalised, `%${input.search.toLowerCase()}%`));
+      if (input.search) filters.push(ilike(webinarRegistrations.emailNormalised, `%${input.search.toLowerCase()}%`));
       return db
         .select({
           registration: webinarRegistrations,
           webinarTitle: webinars.title,
-          confirmationStatus: sql<string>`coalesce((select status from webinar_email_queue q where q.registrationId = ${webinarRegistrations.id} and q.emailType = 'confirmation' limit 1), 'not_queued')`,
-          reminderTwoDayStatus: sql<string>`coalesce((select status from webinar_email_queue q where q.registrationId = ${webinarRegistrations.id} and q.emailType = 'reminder_2_days' limit 1), 'not_queued')`,
-          reminderOneHourStatus: sql<string>`coalesce((select status from webinar_email_queue q where q.registrationId = ${webinarRegistrations.id} and q.emailType = 'reminder_1_hour' limit 1), 'not_queued')`,
+          confirmationStatus: sql<string>`coalesce((select status from webinar_email_queue q where q.registration_id = ${webinarRegistrations.id} and q.email_type = 'confirmation' limit 1), 'not_queued')`,
+          reminderTwoDayStatus: sql<string>`coalesce((select status from webinar_email_queue q where q.registration_id = ${webinarRegistrations.id} and q.email_type = 'reminder_2_days' limit 1), 'not_queued')`,
+          reminderOneHourStatus: sql<string>`coalesce((select status from webinar_email_queue q where q.registration_id = ${webinarRegistrations.id} and q.email_type = 'reminder_1_hour' limit 1), 'not_queued')`,
         })
         .from(webinarRegistrations)
         .leftJoin(webinars, eq(webinarRegistrations.webinarId, webinars.id))
@@ -266,12 +266,13 @@ export const webinarRouter = router({
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Database unavailable" });
       await db.insert(webinarEmailQueue).values({
-        webinarId: sql`(select webinarId from webinar_registrations where id = ${input.registrationId})`,
+        webinarId: sql`(select webinar_id from webinar_registrations where id = ${input.registrationId})`,
         registrationId: input.registrationId,
         emailType: "confirmation",
         scheduledFor: new Date(),
         status: "pending",
-      }).onDuplicateKeyUpdate({
+      }).onConflictDoUpdate({
+        target: [webinarEmailQueue.registrationId, webinarEmailQueue.emailType],
         set: {
           status: "pending",
           scheduledFor: new Date(),

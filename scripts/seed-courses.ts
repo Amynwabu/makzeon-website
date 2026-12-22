@@ -1,7 +1,9 @@
-import { drizzle } from "drizzle-orm/mysql2";
-import { courses, courseModules } from "../drizzle/schema.js";
+import "dotenv/config";
+import { getDb } from "../server/db";
+import { courses, courseModules } from "../drizzle/schema";
 
-const db = drizzle(process.env.DATABASE_URL);
+const db = (await getDb())!;
+if (!db) throw new Error("DATABASE_URL is required");
 
 const sampleCourses = [
   {
@@ -196,4 +198,4 @@ async function seed() {
   }
 }
 
-seed();
+seed().then(() => process.exit(0));

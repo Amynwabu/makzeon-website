@@ -224,11 +224,9 @@ export async function processWebinarEmailQueue(batchSize = 25) {
           eq(webinarEmailQueue.id, item.id),
           eq(webinarEmailQueue.status, "pending")
         )
-      );
-    const affectedRows = Number(
-      (claim as unknown as [{ affectedRows: number }])[0]?.affectedRows ?? 0
-    );
-    if (!affectedRows) {
+      )
+      .returning({ id: webinarEmailQueue.id });
+    if (claim.length === 0) {
       skipped += 1;
       continue;
     }

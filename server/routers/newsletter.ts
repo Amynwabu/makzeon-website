@@ -31,7 +31,7 @@ export const newsletterRouter = router({
           await db
             .insert(newsletterSubscribers)
             .values({ email: input.email })
-            .onDuplicateKeyUpdate({ set: { status: "active" } });
+            .onConflictDoUpdate({ target: newsletterSubscribers.email, set: { status: "active" } });
           // Send welcome email (non-blocking)
           sendWelcomeEmail(input.email).catch((err) =>
             console.warn("[Newsletter] Welcome email failed:", err)

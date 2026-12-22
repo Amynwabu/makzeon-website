@@ -19,8 +19,10 @@ export function usesPostgresWebinarStore() {
 export function getPostgresClient() {
   if (!usesPostgresWebinarStore()) return null;
   if (!client) {
-    client = postgres(process.env.DATABASE_URL!, {
-      ssl: "require",
+    const url = process.env.DATABASE_URL!;
+    const local = /@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url) || process.env.DATABASE_SSL === "false";
+    client = postgres(url, {
+      ssl: local ? false : "require",
       max: 3,
       prepare: false,
       idle_timeout: 20,
