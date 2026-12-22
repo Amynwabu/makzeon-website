@@ -1,0 +1,205 @@
+import { useState } from "react";
+import { CheckCircle2, Clock3, CreditCard, Landmark, Loader2, Lock, Minus, Monitor, Plus } from "lucide-react";
+import PageHero from "@/components/makzeon/PageHero";
+import FadeUp from "@/components/makzeon/FadeUp";
+import { getIcon } from "@/lib/makzeon/icons";
+import { formatGbp, formatNgn, masterclasses, MAX_SEATS } from "@/lib/makzeon/masterclasses";
+
+type Provider = "stripe" | "paystack";
+
+const providers: { id: Provider; label: string; detail: string; icon: typeof CreditCard }[] = [
+  { id: "stripe", label: "Pay in GBP (£)", detail: "Card, Apple Pay or Google Pay via Stripe", icon: CreditCard },
+  { id: "paystack", label: "Pay in Naira (₦)", detail: "Card, bank transfer or USSD via Paystack", icon: Landmark },
+];
+
+export default function Payment() {
+  const cancelled = new URLSearchParams(window.location.search).has("cancelled");
+  const [selectedId, setSelectedId] = useState(masterclasses[0].id);
+  const [provider, setProvider] = useState<Provider>("stripe");
+  const [seats, setSeats] = useState(1);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(cancelled ? "Payment was cancelled. You have not been charged." : null);
+
+  const selected = masterclasses.find((m) => m.id === selectedId) ?? masterclasses[0];
+  const total = provider === "stripe" ? formatGbp(selected.priceGbp * seats) : formatNgn(selected.priceNgn * seats);
+
+  async function handlePay(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (name.trim().length < 2) return setError("Please enter your full name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Please enter a valid email address.");
+
+    setBusy(true);
+    try {
+      const response = await fetch(`/api/pay/${provider}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ masterclassId: selected.id, name: name.trim(), email: email.trim(), seats }),
+      });
+      const data = (await response.json().catch(() => ({}))) as { url?: string; message?: string };
+      if (!response.ok || !data.url) throw new Error(data.message || "We could not start the payment. Please try again.");
+      window.location.assign(data.url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "We could not start the payment. Please try again.");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="bg-[#07100B]">
+      <PageHero
+        eyebrow="Book a Masterclass"
+        title={
+          <>
+            Reserve your seat. <span className="text-gradient">Pay securely.</span>
+          </>
+        }
+        intro="Choose a masterclass, then pay in pounds with Stripe or in naira with Paystack. You'll get a payment receipt straight away, and we'll email your joining details before the session."
+      />
+
+      <section className="pb-24">
+        <form onSubmit={handlePay} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-[1.3fr_0.9fr] items-start">
+          {/* Step 1: choose a masterclass */}
+          <FadeUp>
+            <fieldset>
+              <legend className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-5">1 · Choose a masterclass</legend>
+              <div className="grid gap-4">
+                {masterclasses.map((m) => {
+                  const Icon = getIcon(m.icon);
+                  const active = m.id === selectedId;
+                  return (
+                    <label
+                      key={m.id}
+                      className={`flex cursor-pointer gap-5 border p-6 transition-colors ${
+                        active ? "border-[#859D30] bg-[#859D30]/10" : "border-[#859D30]/15 bg-[#111118] hover:border-[#859D30]/50"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="masterclass"
+                        value={m.id}
+                        checked={active}
+                        onChange={() => setSelectedId(m.id)}
+                        className="sr-only"
+                      />
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#859D30]/30 bg-[#859D30]/5">
+                        <Icon size={22} className="text-[#859D30]" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h2 className="text-xl font-extrabold text-white">{m.title}</h2>
+                          <span className="font-semibold text-[#9BB63B]">
+                            {formatGbp(m.priceGbp)} <span className="text-slate-500">/</span> {formatNgn(m.priceNgn)}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-slate-400 leading-relaxed">{m.summary}</p>
+                        <div className="mt-3 flex flex-wrap gap-4 text-sm text-slate-300">
+                          <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-[#859D30]" />{m.duration}</span>
+                          <span className="inline-flex items-center gap-1.5"><Monitor size={14} className="text-[#859D30]" />{m.format}</span>
+                        </div>
+                      </div>
+                      {active && <CheckCircle2 size={22} className="shrink-0 text-[#859D30]" aria-hidden />}
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+          </FadeUp>
+
+          {/* Steps 2–3: details and payment */}
+          <FadeUp delay={0.1}>
+            <div className="command-panel p-7 md:p-8 lg:sticky lg:top-28">
+              <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-5">2 · Your details</div>
+              <div className="grid gap-4">
+                <label className="grid gap-1.5 text-sm text-slate-300">
+                  Full name
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoComplete="name"
+                    required
+                    className="border border-[#859D30]/20 bg-[#07100B] px-4 py-3 text-base text-white outline-none focus:border-[#859D30]"
+                  />
+                </label>
+                <label className="grid gap-1.5 text-sm text-slate-300">
+                  Email for your confirmation
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="email"
+                    required
+                    className="border border-[#859D30]/20 bg-[#07100B] px-4 py-3 text-base text-white outline-none focus:border-[#859D30]"
+                  />
+                </label>
+                <div className="flex items-center justify-between text-sm text-slate-300">
+                  <span>Seats</span>
+                  <div className="flex items-center border border-[#859D30]/20">
+                    <button type="button" aria-label="Remove a seat" onClick={() => setSeats((s) => Math.max(1, s - 1))} className="px-3 py-2 text-slate-300 hover:text-[#859D30]">
+                      <Minus size={16} />
+                    </button>
+                    <span className="w-10 text-center text-base font-semibold text-white" aria-live="polite">{seats}</span>
+                    <button type="button" aria-label="Add a seat" onClick={() => setSeats((s) => Math.min(MAX_SEATS, s + 1))} className="px-3 py-2 text-slate-300 hover:text-[#859D30]">
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mt-8 mb-4">3 · How you'd like to pay</div>
+              <div className="grid gap-3" role="radiogroup" aria-label="Payment method">
+                {providers.map((p) => {
+                  const active = p.id === provider;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setProvider(p.id)}
+                      className={`flex items-center gap-4 border p-4 text-left transition-colors ${
+                        active ? "border-[#859D30] bg-[#859D30]/10" : "border-[#859D30]/15 hover:border-[#859D30]/50"
+                      }`}
+                    >
+                      <p.icon size={20} className="shrink-0 text-[#9BB63B]" />
+                      <span>
+                        <span className="block font-semibold text-white">{p.label}</span>
+                        <span className="block text-sm text-slate-400">{p.detail}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-8 flex items-baseline justify-between border-t border-[#859D30]/15 pt-5">
+                <span className="text-slate-300">Total</span>
+                <span className="text-2xl font-extrabold text-white">{total}</span>
+              </div>
+
+              {error && (
+                <p role="alert" className="mt-4 border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={busy}
+                data-track={`pay-${provider}`}
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-[#859D30] px-7 py-4 font-bold uppercase tracking-wide text-[#07100B] blue-glow transition-colors hover:bg-[#9BB63B] disabled:cursor-wait disabled:opacity-70"
+              >
+                {busy ? <Loader2 size={18} className="animate-spin" /> : <Lock size={16} />}
+                {busy ? "Opening secure checkout…" : `Pay ${total}`}
+              </button>
+              <p className="mt-4 text-center text-sm text-slate-500">
+                You'll finish paying on {provider === "stripe" ? "Stripe" : "Paystack"}'s secure page. MakZeon never sees your card details.
+              </p>
+            </div>
+          </FadeUp>
+        </form>
+      </section>
+    </div>
+  );
+}

@@ -1,53 +1,279 @@
-/* Neo-Industrial Futurism: homepage must establish MakZeon as a credible command-centre partner for energy, AI, and delivery transformation. */
-import { ArrowRight, BrainCircuit, Factory, GraduationCap, ShieldCheck, Workflow, Zap, Network, Gauge, Building2 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { Link } from "wouter";
-import { assets, capabilities, industries, metrics, process, projects } from "@/lib/data";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/Motion";
-import CTABanner from "@/components/ui/CTABanner";
-import ProjectCard from "@/components/ui/ProjectCard";
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  Building2,
+  Check,
+  Lightbulb,
+  Repeat2,
+  Sparkles,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
-const iconMap: Record<string, LucideIcon> = { Zap, BrainCircuit, Workflow, GraduationCap };
-const signals = [{ icon: ShieldCheck, title: "Engineering Excellence", text: "Technical rigour, practical judgement, and disciplined assurance." }, { icon: BrainCircuit, title: "AI-Driven Solutions", text: "Applied intelligence that improves decisions, workflows, and performance." }, { icon: Workflow, title: "Structured Delivery", text: "Governance, controls, and execution models for complex programmes." }, { icon: Factory, title: "Industry Expertise", text: "Deep understanding of asset-heavy, regulated, and operational environments." }];
+const audiences = [
+  {
+    icon: UserRound,
+    title: "Individuals",
+    copy: "Use AI to organise tasks, learn faster, and improve everyday productivity.",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Professionals",
+    copy: "Build practical AI skills that improve performance and career opportunities.",
+  },
+  {
+    icon: UsersRound,
+    title: "Solopreneurs",
+    copy: "Use AI to manage marketing, content, administration, and customer service.",
+  },
+  {
+    icon: Building2,
+    title: "Business Owners",
+    copy: "Introduce AI automation that saves time, reduces costs, and supports growth.",
+  },
+];
+
+const outcomes = [
+  {
+    icon: Sparkles,
+    title: "Learn practical AI skills",
+    copy: "Build confidence with useful tools and guidance designed for non-technical learners.",
+  },
+  {
+    icon: Repeat2,
+    title: "Automate repetitive work",
+    copy: "Turn time-consuming everyday tasks into clear, reliable workflows.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Build new opportunities",
+    copy: "Apply AI to improve your career, services, business ideas, and income potential.",
+  },
+];
+
+const services = [
+  {
+    title: "AI Education & Training",
+    copy: "Programmes, workshops, masterclasses, bootcamps, online courses and mentoring.",
+    href: "/training",
+    cta: "Explore training",
+  },
+  {
+    title: "AI Adoption & Consulting",
+    copy: "Find the right opportunities and tools, and bring AI into your work responsibly.",
+    href: "/consult",
+    cta: "Explore consultancy",
+  },
+  {
+    title: "Build with AI",
+    copy: "Turn ideas into prototypes, applications, digital products and intelligent systems.",
+    href: "/services#build",
+    cta: "Start building",
+  },
+  {
+    title: "AI Automation & Solutions",
+    copy: "Assistants, AI agents and automated workflows that do the repetitive work.",
+    href: "/services#automation",
+    cta: "Automate your work",
+  },
+  {
+    title: "AI Products & Platforms",
+    copy: "Ready-to-use AI tools and platforms built around recurring needs.",
+    href: "/services#products",
+    cta: "See our products",
+  },
+];
 
 export default function Home() {
   return (
-    <>
-      <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden">
-        <img src={assets.hero} alt="Industrial energy facility with digital intelligence signals" className="absolute inset-0 h-full w-full object-cover opacity-55" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06101f] via-[#06101f]/88 to-[#06101f]/25" />
-        <div className="absolute inset-0 tech-grid opacity-70" />
-        <div className="orbital-ring -right-40 top-24 h-[34rem] w-[34rem]" />
-        <div className="container relative grid min-h-[calc(100vh-5rem)] items-center py-20">
-          <Reveal className="max-w-5xl">
-            <span className="eyebrow"><span className="kicker-dot" />Engineering Excellence</span>
-            <h1 className="mt-7 max-w-5xl font-heading text-5xl font-extrabold leading-[0.95] tracking-[-0.07em] text-white md:text-7xl lg:text-8xl">Delivering Intelligent Energy and Technology Solutions</h1>
-            <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">MakZeon integrates engineering expertise, AI adoption, project delivery discipline, and workforce capability to help organisations design, build, operate, and transform with confidence.</p>
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row"><Link href="/services" className="btn-primary">Explore Services <ArrowRight className="h-4 w-4" /></Link><Link href="/contact" className="btn-secondary">Contact Us</Link></div>
-          </Reveal>
-        </div>
-        <div className="container relative -mt-2 grid gap-0 border-y border-white/10 bg-[#06101f]/80 backdrop-blur md:grid-cols-4">{signals.map((item) => <div key={item.title} className="border-white/10 p-7 md:border-r md:last:border-r-0"><item.icon className="h-7 w-7 text-blue-300" /><h3 className="mt-4 font-heading font-bold text-white">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-400">{item.text}</p></div>)}</div>
-      </section>
+    <div className="premium-dark-page min-h-screen">
+      <Navbar />
+      <main className="pt-[72px]">
+        <section className="surface-dark premium-section border-b">
+          <div className="container grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+            <div className="max-w-2xl">
+              <span className="section-label">Intelligence. Innovation. Impact.</span>
+              <h1 className="mt-5 text-[#111111]">
+                Make AI Work for You.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg text-[#5f6368]">
+                Empowering individuals and small businesses to learn, adopt and
+                build with AI through practical education, expert guidance,
+                intelligent products and innovative solutions.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a className="btn-primary justify-center" href="/training">
+                  Explore Training <ArrowRight size={18} />
+                </a>
+                <a className="btn-outline justify-center" href="/contact">
+                  Book a Discovery Call
+                </a>
+              </div>
+            </div>
+            <div className="premium-media overflow-hidden rounded-2xl border">
+              <img
+                src="/images/african-professional-practical-ai.webp"
+                alt="Black African professional using AI for practical business planning"
+                width={720}
+                height={520}
+                loading="eager"
+                className="h-[340px] w-full object-cover sm:h-[460px]"
+              />
+            </div>
+          </div>
+        </section>
 
-      <section className="section grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-center">
-        <Reveal><span className="eyebrow"><span className="kicker-dot" />Who We Are</span><h2 className="mt-5 font-heading text-4xl font-extrabold tracking-[-0.05em] text-white md:text-6xl">An engineering intelligence partner for high-stakes transformation.</h2><p className="mt-6 text-lg leading-8 text-slate-300">MakZeon helps organisations close the gap between strategy and operational reality. We combine technical engineering understanding, AI-enabled thinking, project governance, and practical capability building into one integrated advisory and delivery model.</p><p className="mt-5 leading-8 text-slate-400">The work is designed for leaders who need more than generic consulting: they need clarity, structure, technical credibility, and implementation pathways that can survive real-world complexity.</p></Reveal>
-        <Reveal className="card-panel p-3"><div className="card-content"><img src={assets.boardroom} alt="Engineering and technology strategy meeting" className="h-[440px] w-full object-cover" /><div className="grid gap-3 border-t border-white/10 bg-[#06101f]/80 p-5 sm:grid-cols-3">{metrics.slice(0,3).map((m) => <div key={m.label}><p className="font-heading text-3xl font-extrabold text-white">{m.value}</p><p className="text-xs uppercase tracking-[0.18em] text-slate-500">{m.label}</p></div>)}</div></div></Reveal>
-      </section>
+        <section className="surface-dark section-py" id="who-its-for">
+          <div className="container">
+            <div className="mx-auto mb-12 max-w-3xl text-center">
+              <span className="section-label">Designed around your goals</span>
+              <h2 className="mt-4 text-[#111111]">
+                AI Skills That Fit Your Life, Your Work and Your Goals
+              </h2>
+              <p className="mt-4 text-[#5f6368]">
+                Whether you are an individual, professional, solopreneur, or
+                business owner, MakZeon helps you move from AI curiosity
+                to confident, practical adoption.
+              </p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {audiences.map(({ icon: Icon, title, copy }) => (
+                <article className="brand-card" key={title}>
+                  <div className="brand-icon">
+                    <Icon size={22} />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <section className="section-tight">
-        <Reveal className="max-w-3xl"><span className="eyebrow"><span className="kicker-dot" />Core Capabilities</span><h2 className="mt-5 font-heading text-4xl font-extrabold tracking-[-0.05em] text-white md:text-5xl">Four connected capabilities. One future-ready operating model.</h2></Reveal>
-        <Stagger className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{capabilities.map((cap) => { const Icon = iconMap[cap.icon]; return <StaggerItem key={cap.title} className="card-panel p-6"><div className="card-content"><Icon className="h-8 w-8 text-blue-300" /><h3 className="mt-6 font-heading text-xl font-bold text-white">{cap.title}</h3><p className="mt-3 text-sm leading-7 text-slate-400">{cap.text}</p><Link href="/services" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-200">Read More <ArrowRight className="h-4 w-4" /></Link></div></StaggerItem>; })}</Stagger>
-      </section>
+        <section className="premium-surface-section section-py">
+          <div className="container">
+            <div className="mb-10 max-w-2xl">
+              <span className="section-label">What you can achieve</span>
+              <h2 className="mt-4 text-[#111111]">Put AI to practical use</h2>
+            </div>
+            <div className="grid gap-6 md:grid-cols-3">
+              {outcomes.map(({ icon: Icon, title, copy }) => (
+                <article className="brand-card" key={title}>
+                  <div className="brand-icon">
+                    <Icon size={22} />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <section className="section grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
-        <Reveal><span className="eyebrow"><span className="kicker-dot" />How We Work</span><h2 className="mt-5 font-heading text-4xl font-extrabold tracking-[-0.05em] text-white">From diagnostic clarity to scalable capability.</h2><p className="mt-5 leading-8 text-slate-400">MakZeon’s approach is built to reduce ambiguity, convert insight into execution, and transfer capability into the client organisation.</p></Reveal>
-        <div className="grid gap-4 md:grid-cols-2">{process.map((item) => <Reveal key={item.step} className="card-panel p-6"><div className="card-content"><span className="font-heading text-5xl font-extrabold text-blue-500/40">{item.step}</span><h3 className="mt-3 font-heading text-2xl font-bold text-white">{item.title}</h3><p className="mt-3 text-sm leading-7 text-slate-400">{item.text}</p></div></Reveal>)}</div>
-      </section>
+        <section className="surface-dark section-py">
+          <div className="container">
+            <div className="mx-auto mb-12 max-w-2xl text-center">
+              <span className="section-label">How it works</span>
+              <h2 className="mt-4 text-[#111111]">
+                A clear path from learning to action
+              </h2>
+            </div>
+            <ol className="grid gap-8 md:grid-cols-3">
+              {[
+                "Choose your goal",
+                "Learn through practical guidance",
+                "Apply AI to real work and life",
+              ].map((step, index) => (
+                <li className="text-center" key={step}>
+                  <span className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#859D30] font-bold text-white">
+                    {index + 1}
+                  </span>
+                  <h3>{step}</h3>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-      <section className="section-tight"><Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><div><span className="eyebrow"><span className="kicker-dot" />Selected Experience</span><h2 className="mt-5 font-heading text-4xl font-extrabold tracking-[-0.05em] text-white md:text-5xl">Proof points across AI, energy, and delivery.</h2></div><Link href="/projects" className="btn-secondary">View All Projects <ArrowRight className="h-4 w-4" /></Link></Reveal><div className="mt-10 grid gap-6 lg:grid-cols-3">{projects.slice(0,3).map((project) => <ProjectCard key={project.title} {...project} />)}</div></section>
+        <section className="premium-surface-section section-py">
+          <div className="container">
+            <div className="mb-10 max-w-2xl">
+              <span className="section-label">What we do</span>
+              <h2 className="mt-4 text-[#111111]">
+                Five ways we help you succeed with AI
+              </h2>
+            </div>
+            <div className="grid gap-6 md:grid-cols-3">
+              {services.map(service => (
+                <article className="brand-card" key={service.title}>
+                  <h3>{service.title}</h3>
+                  <p>{service.copy}</p>
+                  <a className="brand-link mt-auto" href={service.href}>
+                    {service.cta} <ArrowRight size={16} />
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <section className="section-tight"><Reveal className="card-panel p-7 md:p-10"><div className="card-content grid gap-8 lg:grid-cols-[.7fr_1.3fr] lg:items-center"><div><span className="eyebrow"><span className="kicker-dot" />Industries We Serve</span><h2 className="mt-4 font-heading text-3xl font-extrabold text-white">Built for asset-heavy and transformation-critical environments.</h2></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{industries.map((industry, i) => { const IndustryIcon = [Zap, Network, Gauge, Building2][i % 4]; return <div key={industry} className="stat-tile"><IndustryIcon className="mb-4 h-6 w-6 text-blue-300" /><p className="font-bold text-white">{industry}</p></div>; })}</div></div></Reveal></section>
-      <CTABanner />
-    </>
+        <section className="surface-light premium-light-section section-py">
+          <div className="container grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="overflow-hidden rounded-2xl border border-[#e5e7eb]">
+              <img
+                src="/images/solopreneur-ai-productivity.webp"
+                alt="Black female solopreneur using AI to organise business tasks from her home office"
+                width={680}
+                height={480}
+                loading="lazy"
+                className="h-[320px] w-full object-cover sm:h-[420px]"
+              />
+            </div>
+            <div>
+              <span className="section-label">Practical and accessible</span>
+              <h2 className="mt-4 text-[#111111]">
+                Guidance grounded in real work
+              </h2>
+              <p className="mt-4 text-[#5f6368]">
+                MakZeon combines practical teaching, AI and automation
+                expertise, and business experience to support people without
+                technical backgrounds.
+              </p>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {[
+                  "Clear, practical teaching",
+                  "AI and automation expertise",
+                  "Business-focused guidance",
+                  "Accessible learner support",
+                ].map(item => (
+                  <li
+                    className="flex items-center gap-3 text-[#111111]"
+                    key={item}
+                  >
+                    <Check className="text-[#859D30]" size={19} /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#07100B] py-16 text-white sm:py-20">
+          <div className="container text-center">
+            <h2 className="text-white">Ready to Put AI to Work?</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-[#e5e7eb]">
+              Take the next step towards using AI confidently in your life,
+              career, or business.
+            </p>
+            <a className="btn-primary mt-8 justify-center" href="/programs">
+              Get Started <ArrowRight size={18} />
+            </a>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
   );
 }

@@ -1,17 +1,11 @@
 export { COOKIE_NAME, ONE_YEAR_MS } from "@shared/const";
 
-// Generate login URL at runtime so redirect URI reflects the current origin.
-export const getLoginUrl = () => {
-  const oauthPortalUrl = import.meta.env.VITE_OAUTH_PORTAL_URL;
-  const appId = import.meta.env.VITE_APP_ID;
-  const redirectUri = `${window.location.origin}/api/oauth/callback`;
-  const state = btoa(redirectUri);
+export const APP_TITLE = "MakZeon";
 
-  const url = new URL(`${oauthPortalUrl}/app-auth`);
-  url.searchParams.set("appId", appId);
-  url.searchParams.set("redirectUri", redirectUri);
-  url.searchParams.set("state", state);
-  url.searchParams.set("type", "signIn");
-
-  return url.toString();
+/** Sign-in page (Supabase Auth). Returns the visitor to where they were afterwards. */
+export const getLoginUrl = (next?: string) => {
+  const here =
+    next ?? (typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` : "/dashboard");
+  const target = here.startsWith("/login") || here.startsWith("/auth/") ? "/dashboard" : here;
+  return `/login?next=${encodeURIComponent(target)}`;
 };

@@ -1,0 +1,17 @@
+# Local PostgreSQL for development only. Production uses Supabase.
+services:
+  postgres:
+    image: postgres:16
+    container_name: makzeon-postgres-dev
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-makzeon}
+      POSTGRES_USER: ${POSTGRES_USER:-makzeon}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your local .env}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - makzeon_postgres_dev:/var/lib/postgresql/data
+
+volumes:
+  makzeon_postgres_dev:
+    name: makzeon_postgres_dev
