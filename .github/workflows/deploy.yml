@@ -1,9 +1,9 @@
 name: Deploy to Netlify
 
+# Netlify builds and deploys this site directly from Git (including functions).
+# This static-only workflow is kept for manual use and no longer runs on push.
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   deploy:
