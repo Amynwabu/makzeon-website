@@ -61,8 +61,8 @@ export default function Navbar() {
       >
         <Logo variant="dark-background" size="lg" />
 
-        <div className="hidden items-center gap-7 xl:flex">
-          {mainLinks.slice(0, 4).map(link => (
+        <div className="hidden items-center gap-6 xl:flex">
+          {mainLinks.slice(0, 5).map(link => (
             <NavLink key={link.href} {...link} />
           ))}
           <div className="relative">
@@ -87,14 +87,14 @@ export default function Navbar() {
               </div>
             )}
           </div>
-          <NavLink {...mainLinks[4]} />
+          <NavLink {...mainLinks[5]} />
         </div>
 
         <a
           className="btn-primary hidden px-5 py-2.5 text-sm xl:inline-flex"
-          href="/programs"
+          href="/contact"
         >
-          Get Started
+          Book a Call
         </a>
 
         <button
@@ -130,8 +130,8 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
               />
             ))}
-            <a className="btn-primary mt-3 justify-center" href="/programs">
-              Get Started
+            <a className="btn-primary mt-3 justify-center" href="/contact">
+              Book a Call
             </a>
           </div>
         </div>

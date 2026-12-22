@@ -1,8 +1,18 @@
 # MakZeon
 
-![MakZeon Logo](https://makzeon.com/logo.png)
+> Intelligence. Innovation. Impact. MakZeon is an AI education, adoption, innovation and solutions company helping individuals and small businesses learn, adopt and build with AI.
 
-> AI transformation ecosystem offering education, consultancy, community, and business tools to help individuals and organizations adopt AI, automate workflows, and upskill teams.
+This codebase was migrated from the UpskillinTech platform in December 2026 and rebranded as MakZeon. The previous MakZeon marketing site is in this repository's history (commit `4e80a8c`).
+
+## Quick start
+
+```bash
+pnpm install
+cp .env.example .env   # fill in DATABASE_URL and the keys you need
+pnpm dev               # Express + Vite on http://localhost:3000
+```
+
+The masterclass checkout at `/pay` runs as Netlify functions (`netlify/functions/masterclass-*`), so test it with `netlify dev` or on a Netlify deploy preview.
 
 ## 🌟 About MakZeon
 

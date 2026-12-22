@@ -4,10 +4,10 @@ name: Sync with Another Repository
 # Customize the source_repo and paths to match your needs
 
 on:
-  # Run on schedule (daily at midnight)
-  schedule:
-    - cron: '0 0 * * *'
-  
+  # Daily schedule disabled: the source repository below is still a placeholder.
+  # schedule:
+  #   - cron: '0 0 * * *'
+
   # Allow manual triggering
   workflow_dispatch:
   
