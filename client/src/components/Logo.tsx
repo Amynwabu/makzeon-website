@@ -17,13 +17,8 @@ export default function Logo({
     <span
       className={`brand-logo brand-logo--${variant} brand-logo--${size} ${className}`.trim()}
     >
-      <img
-        className="brand-logo__image"
-        src="/icon-only.png?v=2"
-        alt=""
-        aria-hidden="true"
-      />
-      <span className="brand-logo__wordmark">MakZeon</span>
+      {/* The "M" icon is used only as the favicon; the site shows the wordmark. */}
+      <span className="brand-logo__wordmark">MAKZEON</span>
     </span>
   );
 
@@ -31,7 +26,7 @@ export default function Logo({
     <Link
       href={href}
       className="brand-logo__link"
-      aria-label="MakZeon home"
+      aria-label="MAKZEON home"
     >
       {content}
     </Link>

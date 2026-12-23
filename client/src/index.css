@@ -262,6 +262,8 @@
   }
   .brand-logo__wordmark {
     opacity: 1;
+    letter-spacing: 0.14em;
+    font-weight: 800;
   }
   .brand-logo--dark-background .brand-logo__wordmark {
     color: #ffffff;
