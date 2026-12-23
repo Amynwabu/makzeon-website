@@ -177,8 +177,6 @@ export default function WorkflowsPage() {
               <span className="flex items-center gap-1"><Zap size={15} /> 6 Workflows</span>
               <span>·</span>
               <span className="flex items-center gap-1"><Copy size={15} /> Copy-Paste Prompts</span>
-              <span>·</span>
-              <span className="flex items-center gap-1"><Users size={15} /> Used by 1,000+ Professionals</span>
             </div>
           </div>
         </div>

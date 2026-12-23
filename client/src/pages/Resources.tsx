@@ -130,33 +130,6 @@ export default function Resources() {
                 </Link>
               </div>
             </div>
-            <div className="hidden lg:grid grid-cols-2 gap-4 max-w-sm w-full ml-auto">
-              {[
-                { icon: <BookOpen size={28} style={{ color: "#859D30" }} />, label: "AI Guides", count: "12+" },
-                { icon: <FileText size={28} style={{ color: "#859D30" }} />, label: "Blog Articles", count: "40+" },
-                { icon: <Play size={28} style={{ color: "#859D30" }} />, label: "Webinars", count: "20+" },
-                { icon: <Zap size={28} style={{ color: "#859D30" }} />, label: "Workflows", count: "15+" },
-              ].map((item) => (
-                <div key={item.label} className="rounded-xl p-5 text-center" style={{ background: "rgba(255,255,255,0.92)", boxShadow: "0 4px 20px rgba(0,0,0,0.10)" }}>
-                  <div className="flex justify-center mb-2">{item.icon}</div>
-                  <div className="text-3xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{item.count}</div>
-                  <div className="text-xs" style={{ color: "#9CA3AF" }}>{item.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        {/* Stats bar */}
-        <div style={{ background: "linear-gradient(90deg, #859D30 0%, #859D30 100%)" }}>
-          <div className="container py-4">
-            <div className="flex flex-wrap justify-center gap-8 text-center">
-              {[{ v: "40+", l: "Articles Published" }, { v: "12+", l: "AI Guides" }, { v: "20+", l: "Webinar Recordings" }, { v: "15+", l: "Workflow Templates" }].map(s => (
-                <div key={s.l}>
-                  <div className="text-2xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{s.v}</div>
-                  <div className="text-xs font-medium" style={{ color: "rgba(0,0,0,0.65)" }}>{s.l}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
