@@ -11,7 +11,7 @@ import {
   AI_EMPLOYEE_WEBINAR_SLUG,
   webinarRegistrationSchema,
 } from "../../shared/webinar";
-import { adminProcedure, publicProcedure, router } from "../_core/trpc";
+import { adminProcedure, publicProcedure, limitedProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import {
   calendarLinks,
@@ -73,7 +73,7 @@ export const webinarRouter = router({
     .input(z.object({ slug: z.string().min(1).max(255) }))
     .query(({ input }) => getPublicRegistrationCount(input.slug)),
 
-  register: publicProcedure
+  register: limitedProcedure("webinar")
     .input(
       z.union([
         webinarRegistrationSchema.extend({ slug: z.string().min(1).max(255) }),

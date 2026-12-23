@@ -1,8 +1,11 @@
-import { json, parseCheckout, siteUrl, type NetlifyEvent } from "../lib/payments";
+import { json, parseCheckout, siteUrl, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
+import { createPendingBooking } from "../../server/payments/masterclassBookings";
 
-/** Starts a Paystack transaction (NGN) and returns the Paystack payment page URL. */
+/** Starts a Paystack transaction (NGN), records a pending booking and returns the payment page URL. */
 export const handler = async (event: NetlifyEvent) => {
   if (event.httpMethod !== "POST") return json(405, { message: "Method not allowed" });
+  const limited = tooManyCheckouts(event);
+  if (limited) return limited;
 
   const secret = process.env.PAYSTACK_SECRET_KEY;
   if (!secret) return json(503, { message: "Naira payments are not set up yet. Please contact info@makzeon.com." });
@@ -12,29 +15,24 @@ export const handler = async (event: NetlifyEvent) => {
   const { masterclass, name, email, seats } = checkout;
 
   try {
+    const booking = await createPendingBooking({ masterclass, name, email, seats, provider: "paystack" });
     const response = await fetch("https://api.paystack.co/transaction/initialize", {
       method: "POST",
       headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         email,
-        amount: masterclass.priceNgn * seats,
+        amount: booking.amount,
         currency: "NGN",
+        reference: booking.reference,
         callback_url: `${siteUrl()}/pay/success?provider=paystack`,
-        metadata: {
-          masterclass_id: masterclass.id,
-          customer_name: name,
-          seats,
-          custom_fields: [
-            { display_name: "Masterclass", variable_name: "masterclass", value: masterclass.title },
-            { display_name: "Name", variable_name: "customer_name", value: name },
-            { display_name: "Seats", variable_name: "seats", value: String(seats) },
-          ],
-        },
+        metadata: { booking_reference: booking.reference, masterclass_id: masterclass.id, customer_name: name, seats },
       }),
     });
     const data = (await response.json()) as { status?: boolean; message?: string; data?: { authorization_url?: string } };
-    if (!response.ok || !data.status || !data.data?.authorization_url) throw new Error(data.message || `Paystack responded ${response.status}`);
-    return json(200, { url: data.data.authorization_url });
+    if (!response.ok || !data.status || !data.data?.authorization_url) {
+      throw new Error(data.message || `Paystack responded ${response.status}`);
+    }
+    return json(200, { url: data.data.authorization_url, reference: booking.reference });
   } catch (err) {
     console.error("Paystack checkout failed", err);
     return json(502, { message: "We could not start the naira payment. Please try again or contact info@makzeon.com." });

@@ -281,14 +281,14 @@ export default function AdminEmailAnalytics() {
             <Card>
               <CardHeader>
                 <CardTitle>Recent Email Events</CardTitle>
-                <CardDescription>Latest 20 email events received from SendGrid</CardDescription>
+                <CardDescription>Latest 20 email events received from Brevo</CardDescription>
               </CardHeader>
               <CardContent>
                 {recentEvents.length === 0 ? (
                   <div className="py-8 text-center text-gray-500">
                     <Mail className="w-12 h-12 mx-auto mb-4 opacity-50" />
                     <p>No email events recorded yet</p>
-                    <p className="text-sm mt-2">Events will appear here once SendGrid webhook is configured</p>
+                    <p className="text-sm mt-2">Events will appear here once the Brevo webhook is configured</p>
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
@@ -334,14 +334,14 @@ export default function AdminEmailAnalytics() {
             {/* Setup Instructions */}
             <Card className="bg-[#F4F7EA] border-[#859D30]">
               <CardHeader>
-                <CardTitle className="text-[#859D30]">SendGrid Webhook Setup</CardTitle>
+                <CardTitle className="text-[#859D30]">Brevo Webhook Setup</CardTitle>
               </CardHeader>
               <CardContent className="text-[#859D30]">
-                <p className="mb-4">To receive email events, configure the SendGrid Event Webhook:</p>
+                <p className="mb-4">To receive email events, add a transactional webhook in Brevo:</p>
                 <ol className="list-decimal list-inside space-y-2 text-sm">
-                  <li>Go to SendGrid Dashboard → Settings → Mail Settings → Event Webhook</li>
-                  <li>Set HTTP Post URL to: <code className="bg-[#F4F7EA] px-2 py-1 rounded">{window.location.origin}/api/webhooks/sendgrid</code></li>
-                  <li>Select events: Processed, Dropped, Delivered, Deferred, Bounce, Open, Click, Spam Report, Unsubscribe</li>
+                  <li>In Brevo, go to Transactional → Settings → Webhook → Add a new webhook</li>
+                  <li>Set HTTP Post URL to: <code className="bg-[#F4F7EA] px-2 py-1 rounded">{window.location.origin}/api/webhooks/brevo?token=YOUR_BREVO_WEBHOOK_SECRET</code> (the same value as the BREVO_WEBHOOK_SECRET setting in Netlify)</li>
+                  <li>Select events: Delivered, Opened, Clicked, Soft bounce, Hard bounce, Spam, Unsubscribed, Blocked, Deferred</li>
                   <li>Enable the webhook and save</li>
                 </ol>
               </CardContent>

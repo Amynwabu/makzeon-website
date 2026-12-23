@@ -19,7 +19,7 @@ export default function WebinarPrivacy() {
           <h2>Campaign and technical information</h2>
           <p>We may record campaign source fields, the page used to register, browser user-agent information and a one-way hash derived from the request address for attribution and abuse prevention. We do not use the webinar page to store raw IP addresses.</p>
           <h2>Service providers and retention</h2>
-          <p>The application is hosted through Netlify, uses the configured database service, and uses SendGrid for event email. Information is retained only for event delivery, attendance administration, legitimate reporting and any communications you have chosen. A final retention period must be confirmed in MakZeon’s organisation-wide data retention policy.</p>
+          <p>The application is hosted through Netlify, uses the configured database service, and uses Brevo for event email. Information is retained only for event delivery, attendance administration, legitimate reporting and any communications you have chosen. A final retention period must be confirmed in MakZeon’s organisation-wide data retention policy.</p>
           <h2>Your choices</h2>
           <p>Use the secure link in a webinar email to change your preference or cancel. For access, correction or deletion requests, contact the support address included in the webinar email.</p>
           <Link href="/webinar/ai-employee">Return to the webinar</Link>

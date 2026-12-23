@@ -15,6 +15,13 @@
       "when": 1798041563118,
       "tag": "0001_enable_row_level_security",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798042482263,
+      "tag": "0002_v2_testimonials_products_bookings",
+      "breakpoints": true
     }
   ]
 }

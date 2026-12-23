@@ -16,7 +16,7 @@ export default function PaymentSuccess() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const provider = params.get("provider");
-    const ref = provider === "stripe" ? params.get("session_id") : params.get("reference");
+    const ref = provider === "stripe" ? params.get("session_id") : (params.get("reference") || params.get("trxref"));
     if (!provider || !ref) {
       setState("unconfirmed");
       return;

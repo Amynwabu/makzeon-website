@@ -1,10 +1,18 @@
+import { clientIp, hit, RATE_LIMITS, TOO_MANY } from "../../server/_core/rateLimit";
 import { findMasterclass, MAX_SEATS, type Masterclass } from "../../client/src/lib/makzeon/masterclasses";
 
 export type NetlifyEvent = {
   httpMethod: string;
   body: string | null;
+  headers?: Record<string, string | undefined>;
   queryStringParameters?: Record<string, string | undefined> | null;
 };
+
+/** Returns a 429 response when this client has made too many checkout attempts. */
+export function tooManyCheckouts(event: NetlifyEvent) {
+  const wait = hit("checkout", clientIp(event.headers ?? {}), RATE_LIMITS.checkout);
+  return wait ? { ...json(429, { message: TOO_MANY }), headers: { "Content-Type": "application/json", "Retry-After": String(wait) } } : null;
+}
 
 export type CheckoutRequest = {
   masterclass: Masterclass;
