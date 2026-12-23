@@ -1,3 +1,4 @@
+import Honeypot from "@/components/Honeypot";
 /**
  * Newsletter Landing Page — /newsletter
  * Sections: Hero, What You'll Receive, Latest Edition, Past Editions, Subscribe
@@ -76,6 +77,7 @@ export default function Newsletter() {
   const [role, setRole] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const [hp, setHp] = useState("");
   const subscribe = trpc.newsletter.subscribe.useMutation({
     onSuccess: () => {
       setSubmitted(true);
@@ -91,7 +93,7 @@ export default function Newsletter() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) { toast.error("Please enter your email address."); return; }
-    subscribe.mutate({ firstName, email, role });
+    subscribe.mutate({ firstName, email, role, website: hp || undefined });
   };
 
   return (
@@ -115,7 +117,7 @@ export default function Newsletter() {
                 Practical AI insights, workflows, tools, and strategies to help professionals, leaders, and organisations thrive in an AI-powered world.
               </p>
               <p className="mb-8" style={{ color: "#9CA3AF", fontSize: "1rem" }}>
-                Delivered every week. No spam. Join <strong>1,000+ professionals</strong> already subscribed.
+                Delivered every week. No spam. Unsubscribe any time.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="#subscribe"
@@ -276,7 +278,7 @@ export default function Newsletter() {
                 Stay Updated with MakZeon
               </h2>
               <p className="mb-10 text-lg" style={{ color: "rgba(255,255,255,0.65)", lineHeight: 1.75 }}>
-                Join 1,000+ professionals receiving weekly AI insights, practical workflows, and strategies every week — completely free.
+                Get weekly AI insights, practical workflows and strategies — completely free.
               </p>
 
               {submitted ? (
@@ -336,6 +338,7 @@ export default function Newsletter() {
                   <p className="mt-4 text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
                     No spam. Unsubscribe anytime. Your data is safe with us.
                   </p>
+                  <Honeypot value={hp} onChange={setHp} />
                 </form>
               )}
             </div>

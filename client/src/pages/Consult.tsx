@@ -37,6 +37,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
+import Honeypot from "@/components/Honeypot";
 
 export default function Consult() {
   const { user, isAuthenticated } = useAuth();
@@ -50,6 +52,8 @@ export default function Consult() {
     preferredDate: "",
     message: "",
   });
+  const [honeypot, setHoneypot] = useState("");
+  const consultation = trpc.forms.consultation.useMutation();
 
   const services = [
     {
@@ -139,23 +143,34 @@ export default function Consult() {
     setShowBookingModal(true);
   };
 
-  const submitBooking = () => {
-    // Validate form
+  const submitBooking = async () => {
     if (!bookingForm.name || !bookingForm.email || !bookingForm.organization || !bookingForm.preferredDate) {
       toast.error("Please fill in all required fields");
       return;
     }
-
-    toast.success("Consultation request submitted! We'll contact you within 24 hours.");
-    setShowBookingModal(false);
-    setBookingForm({
-      name: user?.name || "",
-      email: user?.email || "",
-      organization: "",
-      serviceType: "",
-      preferredDate: "",
-      message: "",
-    });
+    const service = services.find(item => item.id === bookingForm.serviceType);
+    try {
+      await consultation.mutateAsync({
+        name: bookingForm.name,
+        email: bookingForm.email,
+        organisation: bookingForm.organization,
+        challenge: service?.title,
+        message: [`Preferred date: ${bookingForm.preferredDate}`, bookingForm.message].filter(Boolean).join("\n\n"),
+        website: honeypot || undefined,
+      });
+      toast.success("Thank you. Your request has been sent and we'll reply within two working days.");
+      setShowBookingModal(false);
+      setBookingForm({
+        name: user?.name || "",
+        email: user?.email || "",
+        organization: "",
+        serviceType: "",
+        preferredDate: "",
+        message: "",
+      });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "We couldn't send your request. Please try again or email info@makzeon.com.");
+    }
   };
 
   return (
@@ -300,119 +315,6 @@ export default function Consult() {
           </div>
         </section>
 
-        {/* Success Stories */}
-        <section className="py-16 bg-muted/30">
-          <div className="container">
-            <div className="grid md:grid-cols-2 gap-8 items-center mb-12">
-              <div>
-                <h2 className="text-3xl font-bold mb-4">Success Stories</h2>
-                <p className="text-muted-foreground text-lg">
-                  Real results from organizations we've helped transform with AI integration and custom strategies.
-                </p>
-              </div>
-              <div className="relative">
-                <img
-                  src="/images/small-business-workflow-review.webp"
-                  alt="Black business owner and consultant reviewing an automated workflow"
-                  className="rounded-lg shadow-lg w-full h-auto object-cover"
-                  loading="lazy"
-                  width={1600}
-                  height={1067}
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card>
-                <CardHeader>
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-12 h-12 rounded-full bg-[#F4F7EA] flex items-center justify-center">
-                      <Building2 className="text-[#859D30]" size={24} />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Tech Startup</CardTitle>
-                      <p className="text-sm text-muted-foreground">Lagos, Nigeria</p>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    "MakZeon helped us automate our customer service, reducing response time by 70% and saving 20 hours per week."
-                  </p>
-                  <div className="flex gap-4 text-sm">
-                    <div>
-                      <div className="text-2xl font-bold text-primary">70%</div>
-                      <div className="text-muted-foreground">Faster Response</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-primary">20hrs</div>
-                      <div className="text-muted-foreground">Saved Weekly</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-12 h-12 rounded-full bg-[#F4F7EA] flex items-center justify-center">
-                      <School className="text-[#859D30]" size={24} />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Private School</CardTitle>
-                      <p className="text-sm text-muted-foreground">London, UK</p>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    "Our teachers now use AI tools daily for lesson planning and student assessment. Student engagement increased by 45%."
-                  </p>
-                  <div className="flex gap-4 text-sm">
-                    <div>
-                      <div className="text-2xl font-bold text-primary">45%</div>
-                      <div className="text-muted-foreground">More Engagement</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-primary">100%</div>
-                      <div className="text-muted-foreground">Teacher Adoption</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-                      <Church className="text-green-600" size={24} />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Community Church</CardTitle>
-                      <p className="text-sm text-muted-foreground">Accra, Ghana</p>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    "AI-powered sermon planning and community management tools helped us reach 3x more people with our message."
-                  </p>
-                  <div className="flex gap-4 text-sm">
-                    <div>
-                      <div className="text-2xl font-bold text-primary">3x</div>
-                      <div className="text-muted-foreground">More Reach</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-primary">50%</div>
-                      <div className="text-muted-foreground">Time Saved</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
         {/* CTA */}
         <section className="py-16" style={{ background: "linear-gradient(90deg, #859D30 0%, #859D30 50%, #859D30 100%)" }}>
           <div className="container">
@@ -514,9 +416,10 @@ export default function Consult() {
               />
             </div>
 
+            <Honeypot value={honeypot} onChange={setHoneypot} />
             <div className="flex gap-2 pt-4">
-              <Button onClick={submitBooking} className="flex-1">
-                Submit Request
+              <Button onClick={submitBooking} className="flex-1" disabled={consultation.isPending}>
+                {consultation.isPending ? "Sending…" : "Submit Request"}
               </Button>
               <Button variant="outline" onClick={() => setShowBookingModal(false)}>
                 Cancel

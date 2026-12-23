@@ -1,3 +1,4 @@
+import Honeypot from "@/components/Honeypot";
 /**
  * Contact Page — /contact
  * Design: Green (#859D30) + Golden Green (#859D30) + Accent Yellow (#859D30)
@@ -101,6 +102,7 @@ export default function Contact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [hp, setHp] = useState("");
   const contactMutation = trpc.forms.contact.useMutation({
     onSuccess: () => { setSubmitted(true); toast.success("Message sent! We'll be in touch soon."); },
     onError: (err: { message?: string }) => toast.error(err.message || "Failed to send message. Please try again."),
@@ -125,6 +127,7 @@ export default function Contact() {
       return;
     }
     contactMutation.mutate({
+      website: hp || undefined,
       name: form.name,
       email: form.email,
       organisation: form.organisation,
@@ -468,6 +471,7 @@ export default function Contact() {
                     <p className="text-xs text-center" style={{ color: "#999" }}>
                       We'll respond within 2 business days.
                     </p>
+                    <Honeypot value={hp} onChange={setHp} />
                   </form>
                 </div>
               )}
@@ -563,7 +567,7 @@ export default function Contact() {
               onMouseLeave={e => (e.currentTarget.style.background = "#859D30")}>
               Explore Programs <ArrowRight size={15} />
             </a>
-            <a href="/enterprise"
+            <a href="/training#teams"
               className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm border-2 border-white text-white transition-all"
               onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#859D30"; }}
               onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#fff"; }}>
