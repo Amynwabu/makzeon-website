@@ -1,3 +1,4 @@
+import Honeypot from "@/components/Honeypot";
 /**
  * Individual Newsletter Article Page — /newsletter/:slug
  * Full article content with breadcrumb, body sections, CTA, and related articles
@@ -71,7 +72,7 @@ const ARTICLES: Record<string, {
       {
         type: "insight",
         title: "Featured Insight: The 10-Hour Opportunity",
-        content: `The average knowledge worker spends 28% of their workday on email, 20% on searching for information, and 14% on meetings. That's over 60% of your time on tasks that AI can dramatically accelerate — or eliminate entirely.\n\nThe five workflows below are used by professionals in our community who have reclaimed 10+ hours per week. They're not theoretical — they're battle-tested systems that work across industries, roles, and experience levels with AI.`,
+        content: `The average knowledge worker spends 28% of their workday on email, 20% on searching for information, and 14% on meetings. That's over 60% of your time on tasks that AI can dramatically accelerate — or eliminate entirely.\n\nThe five workflows below are practical systems you can adapt to your own industry, role and experience level with AI.`,
       },
       {
         type: "workflow",
@@ -119,7 +120,7 @@ const ARTICLES: Record<string, {
       {
         type: "tip",
         title: "Practical AI Tip: The Leader's AI Audit",
-        content: `Before you can lead AI adoption in your team, you need to understand where AI is already being used — and where it should be.\n\nSpend 30 minutes this week doing a simple AI audit:\n\n1. List the 10 most time-consuming tasks in your team\n2. For each task, ask: "Could AI do 50% of this work in half the time?"\n3. Identify the top 3 tasks where AI could have the biggest impact\n4. Assign one team member to test an AI workflow for each task over the next two weeks\n\nThis simple audit has helped dozens of managers in our community identify 15–20 hours of weekly team time that could be reclaimed through AI.`,
+        content: `Before you can lead AI adoption in your team, you need to understand where AI is already being used — and where it should be.\n\nSpend 30 minutes this week doing a simple AI audit:\n\n1. List the 10 most time-consuming tasks in your team\n2. For each task, ask: "Could AI do 50% of this work in half the time?"\n3. Identify the top 3 tasks where AI could have the biggest impact\n4. Assign one team member to test an AI workflow for each task over the next two weeks\n\nThis simple audit gives you a concrete, prioritised list of where AI could save your team time.`,
       },
       {
         type: "tool",
@@ -176,8 +177,8 @@ const ARTICLES: Record<string, {
       },
       {
         type: "community",
-        title: "Community Update: January Cohort Results",
-        content: `The January AI-Enabled Professional cohort wrapped up last week with remarkable results. Participants reported an average of 8.5 hours saved per week after completing the 6-week programme. Three participants used their new AI skills to launch side projects. Two received promotions after demonstrating AI-driven productivity improvements to their managers.\n\nThe next cohort starts in March. Places are limited to 50 participants to maintain the quality of coaching and community support. Register at makzeon.com/programs.`,
+        title: "Community Update: New Cohorts",
+        content: `New cohorts of our training programmes are announced on the Training & Events page and in this newsletter. Places are limited so that every participant gets proper coaching and support. See current dates at makzeon.com/training.`,
       },
       {
         type: "resource",
@@ -258,6 +259,7 @@ export default function NewsletterArticle() {
   const [email, setEmail] = useState("");
   const [subDone, setSubDone] = useState(false);
 
+  const [hp, setHp] = useState("");
   const subscribe = trpc.newsletter.subscribe.useMutation({
     onSuccess: () => { setSubDone(true); setEmail(""); },
     onError: (err: { message?: string }) => toast.error(err.message || "Subscription failed."),
@@ -366,7 +368,7 @@ export default function NewsletterArticle() {
                   Ready to go deeper? Join a programme, connect with the community, or subscribe for weekly insights.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Link href="/programs"
+                  <Link href="/training"
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-white transition-all hover:opacity-90"
                     style={{ background: "linear-gradient(135deg, #859D30, #859D30)" }}>
                     Explore Programs <ArrowRight size={16} />
@@ -396,7 +398,7 @@ export default function NewsletterArticle() {
                     <span className="font-semibold">You're subscribed! Check your inbox.</span>
                   </div>
                 ) : (
-                  <form onSubmit={(e) => { e.preventDefault(); if (email) subscribe.mutate({ email }); }}
+                  <form onSubmit={(e) => { e.preventDefault(); if (email) subscribe.mutate({ email, website: hp || undefined }); }}
                     className="flex gap-3">
                     <input
                       type="email" placeholder="Your email address" value={email}
@@ -409,6 +411,7 @@ export default function NewsletterArticle() {
                       style={{ background: "#859D30", whiteSpace: "nowrap" }}>
                       {subscribe.isPending ? "..." : "Subscribe"}
                     </button>
+                    <Honeypot value={hp} onChange={setHp} />
                   </form>
                 )}
               </div>

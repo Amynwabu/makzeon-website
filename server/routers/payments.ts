@@ -4,7 +4,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 import { courses, enrollments, orders } from "../../drizzle/schema";
 import { ENV } from "../_core/env";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, rateLimited, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { stripe } from "../stripe";
 
@@ -36,7 +36,7 @@ export const paymentsRouter = router({
     return { id: course.id, title: course.title, description: course.description, amount: course.price, currency: course.currency };
   }),
 
-  createCheckout: protectedProcedure
+  createCheckout: protectedProcedure.use(rateLimited("checkout"))
     .input(courseInput.extend({ checkoutRequestId: z.string().uuid() }))
     .mutation(async ({ input, ctx }) => {
       const stripeClient = requirePayments();

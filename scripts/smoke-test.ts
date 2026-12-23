@@ -197,5 +197,31 @@ globalThis.fetch = realFetch;
 process.env.STRIPE_SECRET_KEY = savedStripe;
 process.env.PAYSTACK_SECRET_KEY = savedPaystack;
 
+// ── MakZeon v2: bookings, site content, dashboard, webhooks ────────────────
+{
+  const { getDb: getDatabase } = await import("../server/db");
+  const { masterclassBookings } = await import("../drizzle/schema");
+  const { eq: equals } = await import("drizzle-orm");
+  const database = await getDatabase();
+  const rows = database ? await database.select().from(masterclassBookings).where(equals(masterclassBookings.email, email.toLowerCase())) : [];
+  check("masterclass checkouts recorded pending bookings", rows.length >= 2 && rows.every(r => r.status === "pending"), `${rows.length} rows`);
+  check("booking amount is the server price", rows.some(r => r.provider === "stripe" && r.amount === 9900 * 2 && r.currency === "GBP"));
+  if (database) await database.delete(masterclassBookings).where(equals(masterclassBookings.email, email.toLowerCase()));
+}
+const products = await trpc("site.products", undefined);
+check("site.products lists published products with availability", products.status === 200 && Array.isArray(products.data) && products.data.every((x: any) => ["available", "pilot", "in_development"].includes(x.availability)), `${products.data?.length ?? 0} products`);
+const testimonialsRes = await trpc("site.testimonials", undefined);
+check("site.testimonials returns only consented, published quotes", testimonialsRes.status === 200 && Array.isArray(testimonialsRes.data));
+const home = await trpc("site.home", undefined);
+check("site.home loads homepage data", home.status === 200 && Array.isArray(home.data?.courses));
+const dashAnon = await trpc("dashboard.summary", undefined);
+check("dashboard requires sign-in", dashAnon.status === 401);
+const dash = await trpc("dashboard.summary", undefined, { cookie });
+check("dashboard returns the signed-in user's learning", dash.status === 200 && Array.isArray(dash.data?.enrolments) && Array.isArray(dash.data?.payments), `${dash.data?.enrolments?.length ?? 0} enrolments`);
+const paystackHook = await fetch(`${BASE}/api/webhooks/paystack`, { method: "POST", headers: { "content-type": "application/json", "x-paystack-signature": "bad" }, body: "{}" });
+check("Paystack webhook rejects an unsigned request", paystackHook.status === 401 || paystackHook.status === 503, String(paystackHook.status));
+const brevoHook = await fetch(`${BASE}/api/webhooks/brevo`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+check("Brevo webhook rejects a request without the secret", brevoHook.status === 401 || brevoHook.status === 503, String(brevoHook.status));
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

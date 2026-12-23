@@ -7,6 +7,8 @@ import PageHero from "@/components/makzeon/PageHero";
 import CtaPanel from "@/components/makzeon/CtaPanel";
 import { getIcon } from "@/lib/makzeon/icons";
 import { learningFormats, programmeLevels, programmes } from "@/lib/makzeon/data";
+import { UpcomingEvents, VerifiedTestimonials } from "@/components/makzeon/SiteSections";
+import { masterclasses, formatGbp, formatNgn } from "@/lib/makzeon/masterclasses";
 
 const filters = ["All", ...programmeLevels] as const;
 
@@ -17,7 +19,7 @@ export default function Training() {
   return (
     <div className="bg-[#07100B]">
       <PageHero
-        eyebrow="Education & Training"
+        eyebrow="Training & Events"
         title={
           <>
             From AI literacy to <span className="text-gradient">building real solutions.</span>
@@ -25,6 +27,38 @@ export default function Training() {
         }
         intro="Education should be more than teaching people how to prompt ChatGPT. Our programmes build progressive capability — and every one ends with something you can use."
       />
+
+      {/* Upcoming events and masterclasses */}
+      <section id="events" className="scroll-mt-24 py-20 border-b border-[#859D30]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <FadeUp>
+            <div className="mb-10 max-w-2xl">
+              <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-3">Upcoming Events</div>
+              <h2 className="text-3xl font-extrabold text-white">Webinars and live sessions</h2>
+            </div>
+          </FadeUp>
+          <UpcomingEvents emptyText="No webinars are scheduled right now. Subscribe to the newsletter to hear about new dates first." />
+          <div id="masterclasses" className="scroll-mt-24 mt-16">
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-3">Masterclasses</div>
+                <h2 className="text-3xl font-extrabold text-white">Paid live masterclasses</h2>
+              </div>
+              <Link href="/workshops" className="inline-flex items-center gap-1 text-sm font-semibold text-[#9BB63B]">Browse workshops <ChevronRight size={16} /></Link>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {masterclasses.map((m) => (
+                <article key={m.id} className="flex flex-col border border-[#859D30]/15 bg-[#111118] p-6">
+                  <h3 className="font-bold text-white">{m.title}</h3>
+                  <p className="mt-2 flex-1 text-sm text-slate-400">{m.summary}</p>
+                  <p className="mt-4 text-xs text-slate-500">{m.duration} · {m.format} · {formatGbp(m.priceGbp)} or {formatNgn(m.priceNgn)}</p>
+                  <Link href={`/pay?masterclass=${m.id}`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#9BB63B]">Book a place <ChevronRight size={16} /></Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Programmes */}
       <section className="py-20">
@@ -143,6 +177,9 @@ export default function Training() {
         </div>
       </section>
 
+      <VerifiedTestimonials />
+
+      <div id="teams" className="scroll-mt-24">
       <CtaPanel
         eyebrow="Training for teams"
         title="Need training shaped around your organisation?"
@@ -151,7 +188,9 @@ export default function Training() {
         track="team-training"
         secondaryLabel="View Workshops"
         secondaryHref="/workshops"
+        primaryHref="/consult"
       />
+      </div>
     </div>
   );
 }

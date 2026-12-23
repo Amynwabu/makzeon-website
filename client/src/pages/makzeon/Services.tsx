@@ -5,18 +5,19 @@ import PageHero from "@/components/makzeon/PageHero";
 import CtaPanel from "@/components/makzeon/CtaPanel";
 import { getIcon } from "@/lib/makzeon/icons";
 import { faqs, pillars } from "@/lib/makzeon/data";
+import { ProductsGrid } from "@/components/makzeon/SiteSections";
 
 export default function Services() {
   return (
     <div className="bg-[#07100B]">
       <PageHero
-        eyebrow="What We Do"
+        eyebrow="Services & Products"
         title={
           <>
             Learn, adopt and build <span className="text-gradient">with AI.</span>
           </>
         }
-        intro="Five connected services that take you from first steps with AI to intelligent assistants, automated workflows and products of your own."
+        intro="Connected services that take you from first steps with AI to intelligent assistants, automated workflows and products of your own — plus the AI products we build ourselves."
       />
 
       <section className="py-24">
@@ -47,17 +48,30 @@ export default function Services() {
                       ))}
                     </div>
                     <Link
-                      href={pillar.link}
+                      href={pillar.id === "products" ? "/services#our-products" : pillar.link}
                       data-track={`pillar-${pillar.id}`}
                       className="mt-8 inline-flex items-center gap-2 text-[#859D30] text-sm font-semibold hover:gap-3 transition-all"
                     >
-                      {pillar.link === "/training" ? "Browse training programmes" : "Talk to us about this"} <ArrowRight size={16} />
+                      {pillar.link === "/training" ? "Browse training programmes" : pillar.id === "products" ? "See our products" : "Talk to us about this"} <ArrowRight size={16} />
                     </Link>
                   </div>
                 </article>
               </FadeUp>
             );
           })}
+        </div>
+      </section>
+
+      <section id="our-products" className="scroll-mt-24 py-24 border-t border-[#859D30]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <FadeUp>
+            <div className="mb-10 max-w-3xl">
+              <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-3">Our Products</div>
+              <h2 className="text-3xl lg:text-4xl font-extrabold text-white">Products and platforms</h2>
+              <p className="mt-4 text-slate-400">Each product is labelled as available, in pilot or in development.</p>
+            </div>
+          </FadeUp>
+          <ProductsGrid />
         </div>
       </section>
 

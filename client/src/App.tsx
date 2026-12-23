@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Redirect, Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -20,16 +20,13 @@ import CaseStudies from "./pages/CaseStudies";
 import Webinars from "./pages/Webinars";
 import WorkflowsPage from "./pages/Workflows";
 import About from "./pages/About";
-import Enterprise from "./pages/Enterprise";
 import Contact from "./pages/Contact";
-import Programs from "./pages/Programs";
 import Masterclass from "./pages/Masterclass";
 import Challenge from "./pages/Challenge";
 import Community from "./pages/Community";
 import Newsletter from "./pages/Newsletter";
 import NewsletterArticle from "./pages/NewsletterArticle";
 import NewsletterArchive from "./pages/NewsletterArchive";
-import Events from "./pages/Events";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Cookies from "./pages/Cookies";
@@ -50,6 +47,7 @@ import NewsletterPreferences from "./pages/NewsletterPreferences";
 import AdminEmails from "./pages/AdminEmails";
 import AdminEmailAnalytics from "./pages/AdminEmailAnalytics";
 import AdminWebinarRegistrations from "./pages/AdminWebinarRegistrations";
+import AdminContent from "./pages/AdminContent";
 import WebinarAiEmployee from "./pages/WebinarAiEmployee";
 import WebinarRegistered from "./pages/WebinarRegistered";
 import WebinarPrivacy from "./pages/WebinarPrivacy";
@@ -87,11 +85,12 @@ function Router() {
       <Route path={"/blog/:slug"} component={BlogPost} />
 
       {/* Programs & Learning */}
-      <Route path={"/programs"} component={Programs} />
+      {/* Consolidated pages: old URLs redirect (Netlify also sends a 301) */}
+      <Route path={"/programs"}>{() => <Redirect to="/training" replace />}</Route>
       <Route path={"/masterclass"} component={Masterclass} />
       <Route path={"/masterclasses"} component={Masterclass} />
       <Route path={"/challenge"} component={Challenge} />
-      <Route path={"/enterprise"} component={Enterprise} />
+      <Route path={"/enterprise"}>{() => <Redirect to="/training#teams" replace />}</Route>
       <Route path={"/learn"} component={Learn} />
       <Route path={"/learn/:pathId"} component={LearningPath} />
       <Route path={"/learn/:courseId/player"} component={LearningPlayer} />
@@ -102,7 +101,7 @@ function Router() {
 
       {/* Community & Events */}
       <Route path={"/community"} component={Community} />
-      <Route path={"/events"} component={Events} />
+      <Route path={"/events"}>{() => <Redirect to="/training#events" replace />}</Route>
 
       {/* Consulting & AI Tools */}
       <Route path={"/consult"} component={Consult} />
@@ -151,6 +150,11 @@ function Router() {
       <Route path={"/admin/email-analytics"}>
         <ProtectedRoute>
           <AdminEmailAnalytics />
+        </ProtectedRoute>
+      </Route>
+      <Route path={"/admin/content"}>
+        <ProtectedRoute>
+          <AdminContent />
         </ProtectedRoute>
       </Route>
       <Route path={"/admin/webinar-registrations"}>

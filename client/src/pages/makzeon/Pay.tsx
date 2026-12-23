@@ -13,8 +13,10 @@ const providers: { id: Provider; label: string; detail: string; icon: typeof Cre
 ];
 
 export default function Payment() {
-  const cancelled = new URLSearchParams(window.location.search).has("cancelled");
-  const [selectedId, setSelectedId] = useState(masterclasses[0].id);
+  const query = new URLSearchParams(window.location.search);
+  const cancelled = query.has("cancelled");
+  const requested = masterclasses.find((m) => m.id === query.get("masterclass"));
+  const [selectedId, setSelectedId] = useState(requested?.id ?? masterclasses[0].id);
   const [provider, setProvider] = useState<Provider>("stripe");
   const [seats, setSeats] = useState(1);
   const [name, setName] = useState("");

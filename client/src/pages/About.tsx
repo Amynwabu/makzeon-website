@@ -150,19 +150,6 @@ export default function About() {
             </div>
           </div>
         </div>
-        {/* Stats bar */}
-        <div style={{ background: "linear-gradient(90deg, #859D30 0%, #859D30 100%)" }}>
-          <div className="container py-4">
-            <div className="flex flex-wrap gap-8 justify-center text-center">
-              {[{ v: "1,000+", l: "Professionals Trained" }, { v: "50+", l: "Organisations Engaged" }, { v: "2,500+", l: "Community Members" }, { v: "95%", l: "Satisfaction Rate" }].map(s => (
-                <div key={s.l}>
-                  <div className="text-2xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{s.v}</div>
-                  <div className="text-xs font-medium" style={{ color: "rgba(0,0,0,0.65)" }}>{s.l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* ── 2. MISSION ──────────────────────────────────────────────────────── */}

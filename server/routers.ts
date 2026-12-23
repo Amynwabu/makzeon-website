@@ -15,6 +15,8 @@ import { adminRouter } from "./routers/admin";
 import { checkoutRouter } from "./routers/checkout";
 import { aiRouter } from "./routers/ai";
 import { paymentsRouter } from "./routers/payments";
+import { dashboardRouter } from "./routers/dashboard";
+import { siteRouter } from "./routers/site";
 
 export const appRouter = router({
   system: systemRouter,
@@ -57,6 +59,10 @@ export const appRouter = router({
 
   // Admin: email templates, analytics
   admin: adminRouter,
+
+  // Website content: homepage data, testimonials, products, bookings admin
+  site: siteRouter,
+  dashboard: dashboardRouter,
 
   // Stripe checkout for paid products
   checkout: checkoutRouter,

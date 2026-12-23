@@ -5,22 +5,22 @@ import Logo from "@/components/Logo";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 
+/** The five primary sections (MakZeon v2 brief). Resources opens a submenu. */
 const mainLinks = [
   { label: "Home", href: "/" },
-  { label: "What We Do", href: "/services" },
-  { label: "Training", href: "/training" },
-  { label: "Workshops", href: "/workshops" },
-  { label: "AI for Business", href: "/enterprise" },
-  { label: "About", href: "/about" },
+  { label: "Training & Events", href: "/training" },
+  { label: "Services & Products", href: "/services" },
 ];
+const aboutLink = { label: "About", href: "/about" };
 
 const resources = [
   { label: "Resources Hub", href: "/resources" },
-  { label: "Programmes & Courses", href: "/programs" },
-  { label: "Consultancy", href: "/consult" },
-  { label: "AI Guides", href: "/resources/ai-guides" },
-  { label: "Webinars", href: "/resources/webinars" },
   { label: "Blog", href: "/resources/blog" },
+  { label: "AI Guides", href: "/resources/ai-guides" },
+  { label: "Webinar Recordings", href: "/resources/webinars" },
+  { label: "Workflows & Templates", href: "/resources/workflows" },
+  { label: "Case Studies", href: "/resources/case-studies" },
+  { label: "Newsletter", href: "/newsletter" },
 ];
 
 function NavLink({
@@ -57,7 +57,7 @@ export default function Navbar() {
   const { isAuthenticated } = useAuth();
   const account = isAuthenticated
     ? { label: "My Learning", href: "/dashboard" }
-    : { label: "Sign in", href: getLoginUrl() };
+    : { label: "Sign In", href: getLoginUrl() };
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#2a2a33] bg-[#0b0b0f]">
@@ -68,7 +68,7 @@ export default function Navbar() {
         <Logo variant="dark-background" size="lg" />
 
         <div className="hidden items-center gap-6 xl:flex">
-          {mainLinks.slice(0, 5).map(link => (
+          {mainLinks.map(link => (
             <NavLink key={link.href} {...link} />
           ))}
           <div className="relative">
@@ -93,15 +93,15 @@ export default function Navbar() {
               </div>
             )}
           </div>
-          <NavLink {...mainLinks[5]} />
+          <NavLink {...aboutLink} />
         </div>
 
         <div className="hidden items-center gap-5 xl:flex">
           <a href={account.href} className="font-semibold text-[#f5f5f7] hover:text-[#9BB63B]">
             {account.label}
           </a>
-          <a className="btn-primary px-5 py-2.5 text-sm" href="/contact">
-            Book a Call
+          <a className="btn-primary px-5 py-2.5 text-sm" href="/consult">
+            Book a Consultation
           </a>
         </div>
 
@@ -138,11 +138,12 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
               />
             ))}
+            <NavLink {...aboutLink} mobile onClick={() => setMenuOpen(false)} />
             <a className="block rounded-lg px-3 py-3 font-semibold text-[#f5f5f7]" href={account.href}>
               {account.label}
             </a>
-            <a className="btn-primary mt-3 justify-center" href="/contact">
-              Book a Call
+            <a className="btn-primary mt-3 justify-center" href="/consult">
+              Book a Consultation
             </a>
           </div>
         </div>

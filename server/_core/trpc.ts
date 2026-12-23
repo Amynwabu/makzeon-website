@@ -2,6 +2,7 @@ import { NOT_ADMIN_ERR_MSG, UNAUTHED_ERR_MSG } from '@shared/const';
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import type { TrpcContext } from "./context";
+import { clientIp, hit, RATE_LIMITS, TOO_MANY } from "./rateLimit";
 
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
@@ -9,6 +10,19 @@ const t = initTRPC.context<TrpcContext>().create({
 
 export const router = t.router;
 export const publicProcedure = t.procedure;
+
+/** Public procedure limited per client IP; use for anything a bot could spam. */
+export const rateLimited = (bucket: keyof typeof RATE_LIMITS) =>
+    t.middleware(async ({ ctx, next }) => {
+      const wait = hit(bucket, clientIp((ctx.req?.headers ?? {}) as Record<string, string>, ctx.req?.ip), RATE_LIMITS[bucket]);
+      if (wait) {
+        ctx.res?.setHeader?.("Retry-After", String(wait));
+        throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: TOO_MANY });
+      }
+      return next();
+    });
+
+export const limitedProcedure = (bucket: keyof typeof RATE_LIMITS) => t.procedure.use(rateLimited(bucket));
 
 const requireUser = t.middleware(async opts => {
   const { ctx, next } = opts;

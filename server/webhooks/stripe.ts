@@ -1,12 +1,14 @@
 import { and, eq } from "drizzle-orm";
 import type { Request, Response } from "express";
 import type Stripe from "stripe";
-import { enrollments, orders, stripeWebhookEvents } from "../../drizzle/schema";
+import { courses, enrollments, orders, stripeWebhookEvents, users } from "../../drizzle/schema";
+import { sendCourseEnrolmentEmail } from "../email/transactional";
 import { ENV } from "../_core/env";
 import { getDb } from "../db";
 import { stripe } from "../stripe";
 import { canTransitionPayment, type PaymentStatus } from "../payments/state";
 import { verifyStripeSignature } from "./verifyStripeSignature";
+import { markBookingFailed, markBookingPaid } from "../payments/masterclassBookings";
 
 function logPayment(action: string, details: Record<string, unknown>) {
   console.info(`[payments] ${action}`, details);
@@ -30,6 +32,7 @@ export async function processPaidSession(session: Stripe.Checkout.Session, event
   const paymentIntentId = objectId(session.payment_intent);
   const method = await paymentMethodType(paymentIntentId);
 
+  let newlyPaid: { userId: number; courseId: number; amount: number; currency: string } | null = null;
   await db.transaction(async tx => {
     const seen = await tx.select({ id: stripeWebhookEvents.id }).from(stripeWebhookEvents).where(eq(stripeWebhookEvents.id, event.id)).limit(1);
     if (seen.length) {
@@ -64,6 +67,7 @@ export async function processPaidSession(session: Stripe.Checkout.Session, event
     }).where(eq(orders.id, orderId));
 
     if (paid) {
+      newlyPaid = { userId: order.userId, courseId: order.courseId, amount: session.amount_total ?? order.total, currency: order.currency };
       const enrolled = await tx.select({ id: enrollments.id }).from(enrollments).where(and(eq(enrollments.userId, order.userId), eq(enrollments.courseId, order.courseId))).limit(1);
       if (!enrolled.length) {
         await tx.insert(enrollments).values({ userId: order.userId, courseId: order.courseId });
@@ -73,6 +77,19 @@ export async function processPaidSession(session: Stripe.Checkout.Session, event
     await tx.insert(stripeWebhookEvents).values({ id: event.id, type: event.type });
     logPayment(paid ? "order_paid" : "order_processing", { orderId, courseId: order.courseId, userId: order.userId, stripeEventId: event.id, stripeSessionId: session.id });
   });
+  if (newlyPaid) {
+    // The payment is already recorded; a failed confirmation email must not fail the webhook.
+    const paidOrder: { userId: number; courseId: number; amount: number; currency: string } = newlyPaid;
+    try {
+      const [user] = await db.select({ email: users.email, name: users.name }).from(users).where(eq(users.id, paidOrder.userId)).limit(1);
+      const [course] = await db.select({ title: courses.title }).from(courses).where(eq(courses.id, paidOrder.courseId)).limit(1);
+      if (user?.email && course) {
+        await sendCourseEnrolmentEmail({ to: user.email, name: user.name, courseTitle: course.title, courseId: paidOrder.courseId, paid: { amount: paidOrder.amount, currency: paidOrder.currency } });
+      }
+    } catch (error) {
+      console.warn("[payments] Could not send course payment confirmation", error);
+    }
+  }
 }
 
 export async function updateByPaymentIntent(intent: Stripe.PaymentIntent, status: "failed" | "processing", event: Stripe.Event) {
@@ -151,16 +168,39 @@ export async function handleStripeWebhook(req: Request, res: Response) {
   try {
     switch (event.type) {
       case "checkout.session.completed":
-      case "checkout.session.async_payment_succeeded":
-        await processPaidSession(event.data.object as Stripe.Checkout.Session, event);
+      case "checkout.session.async_payment_succeeded": {
+        const session = event.data.object as Stripe.Checkout.Session;
+        const bookingReference = session.metadata?.booking_reference;
+        if (bookingReference) {
+          if (session.payment_status === "paid" && session.amount_total != null && session.currency) {
+            await markBookingPaid({
+              reference: bookingReference,
+              provider: "stripe",
+              amount: session.amount_total,
+              currency: session.currency,
+              providerPaymentId: objectId(session.payment_intent),
+            });
+          }
+          break;
+        }
+        await processPaidSession(session, event);
         break;
+      }
       case "checkout.session.async_payment_failed": {
         const session = event.data.object as Stripe.Checkout.Session;
+        if (session.metadata?.booking_reference) {
+          await markBookingFailed(session.metadata.booking_reference, "failed");
+          break;
+        }
         const intentId = objectId(session.payment_intent);
         if (intentId) await updateByPaymentIntent(await stripe.paymentIntents.retrieve(intentId), "failed", event);
         break;
       }
       case "checkout.session.expired":
+        if ((event.data.object as Stripe.Checkout.Session).metadata?.booking_reference) {
+          await markBookingFailed((event.data.object as Stripe.Checkout.Session).metadata!.booking_reference!, "cancelled");
+          break;
+        }
         await cancelExpiredSession(event.data.object as Stripe.Checkout.Session, event);
         break;
       case "payment_intent.processing":

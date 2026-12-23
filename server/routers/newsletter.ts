@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { publicProcedure, router } from "../_core/trpc";
+import { limitedProcedure, publicProcedure, router } from "../_core/trpc";
 import { notifyOwner } from "../_core/notification";
 import { getDb } from "../db";
 import { newsletterSubscribers } from "../../drizzle/schema";
@@ -12,11 +12,12 @@ import {
 } from "../emailService";
 
 export const newsletterRouter = router({
-  subscribe: publicProcedure
+  subscribe: limitedProcedure("newsletter")
     .input(
       z.object({
         firstName: z.string().optional(),
         email: z.string().email("Please enter a valid email address"),
+        website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         role: z.string().optional(),
       })
     )
@@ -54,6 +55,7 @@ export const newsletterRouter = router({
     .input(
       z.object({
         email: z.string().email().optional(),
+        website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         token: z.string().optional(),
       })
     )
@@ -103,6 +105,7 @@ export const newsletterRouter = router({
     .input(
       z.object({
         email: z.string().email().optional(),
+        website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         token: z.string().optional(),
         prefAiNews: z.boolean(),
         prefCourseUpdates: z.boolean(),
