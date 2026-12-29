@@ -66,7 +66,7 @@ export function ProductsGrid() {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {data.map(product => (
-        <article key={product.id} className="flex flex-col rounded-xl border border-[#859D30]/20 bg-[#111118] p-6">
+        <article key={product.id} id={`product-${product.slug}`} className="flex scroll-mt-28 flex-col rounded-xl border border-[#859D30]/20 bg-[#111118] p-6">
           <div className="mb-4 flex items-start justify-between gap-3">
             <h3 className="text-xl font-extrabold text-white">{product.name}</h3>
             <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${AVAILABILITY_STYLE[product.availability]}`}>

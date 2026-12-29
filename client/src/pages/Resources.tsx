@@ -325,6 +325,24 @@ export default function Resources() {
       </section>
 
       {/* ── 8. SEARCH ── */}
+      {/* Videos and technology demonstrations */}
+      <section id="videos" className="section-py scroll-mt-24" style={{ background: "#07100B" }}>
+        <div className="container grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl p-7" style={{ background: "#111118", border: "1px solid #1F2937" }}>
+            <span className="section-label">Videos</span>
+            <h2 className="mt-2 mb-3 text-2xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>AI educational videos</h2>
+            <p className="mb-5" style={{ color: "#9CA3AF" }}>Recorded webinars and short explainers on using AI in practice. New videos are added after each live session.</p>
+            <Link href="/resources/webinars" className="inline-flex items-center gap-2 font-semibold" style={{ color: "#9BB63B" }}>Watch webinar recordings <ArrowRight size={16} /></Link>
+          </div>
+          <div id="demos" className="scroll-mt-24 rounded-2xl p-7" style={{ background: "#111118", border: "1px solid #1F2937" }}>
+            <span className="section-label">Demonstrations</span>
+            <h2 className="mt-2 mb-3 text-2xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>Technology demonstrations</h2>
+            <p className="mb-5" style={{ color: "#9CA3AF" }}>See MakZeon products and prototypes at work, from AI assistants to robotics and computer vision. Demonstrations are published as each product reaches pilot stage.</p>
+            <Link href="/services#our-products" className="inline-flex items-center gap-2 font-semibold" style={{ color: "#9BB63B" }}>See our products <ArrowRight size={16} /></Link>
+          </div>
+        </div>
+      </section>
+
       <section className="section-py" style={{ background: "#07100B" }}>
         <div className="container max-w-2xl mx-auto text-center">
           <h2 className="text-2xl lg:text-4xl font-bold mb-3" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>Search Resources</h2>

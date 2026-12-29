@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { HASH_EVENT } from "@/components/Navbar";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ChevronRight, Clock3 } from "lucide-react";
@@ -14,6 +15,14 @@ const filters = ["All", ...programmeLevels] as const;
 
 export default function Training() {
   const [active, setActive] = useState<(typeof filters)[number]>("All");
+  // A menu link to one programme must never land on a filtered-out card.
+  useEffect(() => {
+    const reset = () => {
+      if (programmes.some((p) => `#${p.id}` === window.location.hash)) setActive("All");
+    };
+    window.addEventListener(HASH_EVENT, reset);
+    return () => window.removeEventListener(HASH_EVENT, reset);
+  }, []);
   const filtered = active === "All" ? programmes : programmes.filter((p) => p.level === active);
 
   return (
@@ -34,7 +43,7 @@ export default function Training() {
           <FadeUp>
             <div className="mb-10 max-w-2xl">
               <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-3">Upcoming Events</div>
-              <h2 className="text-3xl font-extrabold text-white">Webinars and live sessions</h2>
+              <h2 id="webinars" className="scroll-mt-28 text-3xl font-extrabold text-white">Webinars and live sessions</h2>
             </div>
           </FadeUp>
           <UpcomingEvents emptyText="No webinars are scheduled right now. Subscribe to the newsletter to hear about new dates first." />
@@ -68,7 +77,7 @@ export default function Training() {
             <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
                 <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-3">Training Programmes</div>
-                <h2 className="text-3xl font-extrabold text-white">Nine programmes for every stage</h2>
+                <h2 className="text-3xl font-extrabold text-white">Programmes for every stage</h2>
               </div>
               <div className="flex flex-wrap gap-2">
                 {filters.map((f) => (
@@ -94,17 +103,18 @@ export default function Training() {
               return (
                 <motion.article
                   layout
-                  key={prog.title}
+                  id={prog.id}
+                  key={prog.id}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="flex h-full flex-col border border-[#859D30]/12 bg-[#111118] p-7 card-hover"
+                  className="flex h-full scroll-mt-28 flex-col border border-[#859D30]/12 bg-[#111118] p-7 card-hover target:border-[#859D30]"
                 >
                   <div className="mb-6 flex items-start justify-between">
                     <div className="flex h-12 w-12 items-center justify-center border border-[#859D30]/30 bg-[#859D30]/5">
                       <Icon size={22} className="text-[#859D30]" />
                     </div>
-                    <span className="font-command text-3xl font-bold text-[#859D30]/25">{String(prog.num).padStart(2, "0")}</span>
+                    
                   </div>
                   <div className="mb-3 flex flex-wrap gap-2">
                     <span className="font-command border border-[#859D30]/30 bg-[#859D30]/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#9BB63B]">
@@ -114,17 +124,18 @@ export default function Training() {
                       {prog.audience}
                     </span>
                   </div>
-                  <h3 className="mb-4 text-xl font-extrabold text-white">{prog.title}</h3>
+                  <h3 className="mb-2 text-xl font-extrabold text-white">{prog.title}</h3>
+                  <p className="mb-4 text-sm leading-relaxed text-slate-400">{prog.summary}</p>
                   <div className="flex flex-1 flex-wrap content-start gap-2">
-                    {prog.topics.slice(0, 3).map((t) => (
+                    {prog.topics.map((t) => (
                       <span key={t} className="bg-[#07100B] border border-[#859D30]/10 px-2.5 py-1 text-xs text-slate-300">
                         {t}
                       </span>
                     ))}
                   </div>
                   <Link
-                    href="/contact"
-                    data-track={`programme-${prog.num}`}
+                    href={prog.id === "corporate-ai-training" ? "/consult" : "/contact"}
+                    data-track={`programme-${prog.id}`}
                     className="mt-6 inline-flex w-fit items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#859D30] hover:gap-3 transition-all"
                   >
                     Register interest <ChevronRight size={14} />

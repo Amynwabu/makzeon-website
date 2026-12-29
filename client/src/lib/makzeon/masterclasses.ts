@@ -48,7 +48,7 @@ export const masterclasses: Masterclass[] = [
     icon: "Lightbulb",
     priceGbp: 5000,
     priceNgn: 7500000,
-    sessions: [],
+    sessions: ["2027-01-30T17:00:00Z"],
     sessionMinutes: 120,
   },
   {

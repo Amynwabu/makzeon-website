@@ -1109,3 +1109,8 @@ section[style*="#F7F8F5" i] {
     background-color: rgba(24, 24, 34, 0.92);
   }
 }
+
+/* Leave room for the fixed header when jumping to a #section */
+[id] {
+  scroll-margin-top: 88px;
+}

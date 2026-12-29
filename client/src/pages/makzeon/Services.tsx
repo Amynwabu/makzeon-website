@@ -4,7 +4,7 @@ import FadeUp from "@/components/makzeon/FadeUp";
 import PageHero from "@/components/makzeon/PageHero";
 import CtaPanel from "@/components/makzeon/CtaPanel";
 import { getIcon } from "@/lib/makzeon/icons";
-import { faqs, pillars } from "@/lib/makzeon/data";
+import { faqs, pillars, serviceList } from "@/lib/makzeon/data";
 import { ProductsGrid } from "@/components/makzeon/SiteSections";
 
 export default function Services() {
@@ -59,6 +59,33 @@ export default function Services() {
               </FadeUp>
             );
           })}
+        </div>
+      </section>
+
+      <section id="services" className="scroll-mt-24 py-24 border-t border-[#859D30]/10 bg-[#0B140E]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <FadeUp>
+            <div className="mb-10 max-w-3xl">
+              <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mb-3">Our Services</div>
+              <h2 className="text-3xl lg:text-4xl font-extrabold text-white">Services</h2>
+              <p className="mt-4 text-slate-400">Advice, implementation and technical support, scoped to your goals and budget.</p>
+            </div>
+          </FadeUp>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {serviceList.map((service) => {
+              const Icon = getIcon(service.icon);
+              return (
+                <article key={service.id} id={service.id} className="flex scroll-mt-28 flex-col border border-[#859D30]/15 bg-[#111118] p-6">
+                  <Icon size={22} className="mb-4 text-[#9BB63B]" aria-hidden />
+                  <h3 className="text-lg font-extrabold text-white first-letter:uppercase">{service.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{service.summary}</p>
+                  <Link href="/consult" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#9BB63B] hover:text-[#C8DA7A]">
+                    Book a consultation <ArrowRight size={14} />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 

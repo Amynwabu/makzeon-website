@@ -154,10 +154,11 @@ export const learningFormats = [
 
 export type ProgrammeLevel = "Foundation" | "Applied" | "Builder" | "Advanced";
 
-/** The nine proposed training programmes. */
+/** Training programmes, grouped as in the MakZeon v2 navigation. Each has an anchor on /training. */
 export const programmes: {
-  num: number;
+  id: string;
   title: string;
+  summary: string;
   audience: string;
   level: ProgrammeLevel;
   topics: string[];
@@ -165,79 +166,79 @@ export const programmes: {
   featured?: boolean;
 }[] = [
   {
-    num: 1,
-    title: "AI Foundations",
-    audience: "Beginners",
+    id: "ai-for-beginners",
+    title: "AI for Beginners",
+    summary: "A friendly first step: what AI is, what it can and can't do, and how to start using it safely.",
+    audience: "Complete beginners",
     level: "Foundation",
-    topics: ["AI literacy", "Generative AI", "Prompting", "Critical thinking", "Safety and responsible use"],
+    topics: ["What AI is", "Everyday AI tools", "Prompting basics", "Safe and responsible use"],
     icon: "Lightbulb",
     featured: true,
   },
   {
-    num: 2,
-    title: "AI for Everyday Life",
-    audience: "General public",
+    id: "ai-literacy-and-adoption",
+    title: "AI Literacy and Adoption",
+    summary: "Build the judgement to use AI well at work and bring it into everyday tasks responsibly.",
+    audience: "Professionals and teams",
     level: "Foundation",
-    topics: ["Personal productivity", "Organisation", "Learning", "Creativity", "Everyday problem-solving"],
+    topics: ["AI literacy", "Choosing the right tools", "Evaluating outputs", "Adoption roadmaps"],
+    icon: "Compass",
+  },
+  {
+    id: "generative-ai-and-prompt-engineering",
+    title: "Generative AI and Prompt Engineering",
+    summary: "Get reliable, high-quality results from generative AI for writing, research, analysis and content.",
+    audience: "Professionals and creators",
+    level: "Applied",
+    topics: ["Prompt design", "Research and analysis", "Content creation", "Reusable prompt libraries"],
     icon: "Sparkles",
-  },
-  {
-    num: 3,
-    title: "AI for Professionals",
-    audience: "Working professionals",
-    level: "Applied",
-    topics: ["Research", "Communication", "Data analysis", "Presentations", "Workplace productivity"],
-    icon: "Briefcase",
-  },
-  {
-    num: 4,
-    title: "AI for Small Businesses",
-    audience: "Business owners",
-    level: "Applied",
-    topics: ["Customer service", "Marketing", "Administration", "Operations", "Business growth"],
-    icon: "Store",
     featured: true,
   },
   {
-    num: 5,
-    title: "Build with AI",
-    audience: "Creators and entrepreneurs",
-    level: "Builder",
-    topics: ["Websites", "Applications", "Prototypes", "Digital products", "AI-assisted development"],
-    icon: "Hammer",
-  },
-  {
-    num: 6,
-    title: "AI Agents & Automation",
+    id: "ai-agents-and-automation",
+    title: "AI Agents and Automation",
+    summary: "Design assistants and automated workflows that take repetitive work off your plate.",
     audience: "Professionals and businesses",
     level: "Builder",
-    topics: ["Intelligent assistants", "Connecting applications", "Automating recurring workflows"],
+    topics: ["Intelligent assistants", "Connecting applications", "Automating workflows", "Human oversight"],
     icon: "Bot",
     featured: true,
   },
   {
-    num: 7,
-    title: "AI Entrepreneurship",
-    audience: "Aspiring founders",
-    level: "Builder",
-    topics: ["Spotting opportunities", "Validating ideas", "Developing MVPs", "Commercialising AI solutions"],
-    icon: "Rocket",
-  },
-  {
-    num: 8,
-    title: "Responsible AI",
-    audience: "All audiences",
-    level: "Foundation",
-    topics: ["Data privacy", "Ethics", "Governance", "Output evaluation", "Security", "Human oversight"],
-    icon: "ShieldCheck",
-  },
-  {
-    num: 9,
-    title: "Applied AI & Emerging Technologies",
+    id: "machine-learning-and-data-science",
+    title: "Machine Learning and Data Science",
+    summary: "Understand and apply machine learning and data analysis to real problems.",
     audience: "Technical learners",
     level: "Advanced",
-    topics: ["Machine learning", "Computer vision", "Robotics", "LLMs", "Multimodal AI"],
+    topics: ["Data preparation", "Machine learning models", "Evaluation", "Deep learning foundations"],
+    icon: "Brain",
+  },
+  {
+    id: "robotics-and-stem-education",
+    title: "Robotics and STEM Education",
+    summary: "Hands-on robotics, computer vision and STEM learning for young people, educators and technical learners.",
+    audience: "Students, educators and technical learners",
+    level: "Applied",
+    topics: ["Robotics fundamentals", "Computer vision", "ROS 2", "STEM projects"],
     icon: "Cpu",
+  },
+  {
+    id: "professional-development",
+    title: "Professional Development",
+    summary: "Use AI to grow your career, strengthen your skills and work more effectively.",
+    audience: "Working professionals and educators",
+    level: "Applied",
+    topics: ["Career development", "AI for educators", "Communication", "Productivity"],
+    icon: "Briefcase",
+  },
+  {
+    id: "corporate-ai-training",
+    title: "Corporate AI Training",
+    summary: "Tailored training for teams and organisations, built around your goals, tools and policies.",
+    audience: "Teams and organisations",
+    level: "Applied",
+    topics: ["Needs assessment", "Custom curriculum", "Responsible-use policy", "Team enablement"],
+    icon: "Building2",
   },
 ];
 
@@ -443,5 +444,111 @@ That is why every MakZeon session is built around hands-on practice and a tangib
     readTime: "4 min read",
     featured: false,
     body: "",
+  },
+];
+
+
+/** Services, as listed under Services & Products. Each has an anchor on /services. */
+export const serviceList: { id: string; title: string; summary: string; icon: string }[] = [
+  { id: "ai-consultancy-and-strategy", title: "AI consultancy and strategy", summary: "Where AI fits your goals, and a practical plan to get there.", icon: "Compass" },
+  { id: "ai-readiness-assessments", title: "AI readiness and adoption assessments", summary: "A clear picture of your current position, opportunities and risks.", icon: "ClipboardCheck" },
+  { id: "business-process-automation", title: "Business process automation", summary: "Automate repetitive work across your tools and teams.", icon: "Workflow" },
+  { id: "ai-integration-and-implementation", title: "AI integration and implementation", summary: "Bring AI into the systems and processes you already use.", icon: "Plug" },
+  { id: "custom-ai-applications", title: "Custom AI applications", summary: "Applications and prototypes built around your idea or problem.", icon: "Code2" },
+  { id: "ai-agents-and-intelligent-workflows", title: "AI agents and intelligent workflows", summary: "Assistants and agents that handle recurring tasks, with human oversight.", icon: "Bot" },
+  { id: "responsible-ai-ethics-and-governance", title: "Responsible AI, ethics and governance", summary: "Policies, guardrails and training for safe, fair and transparent AI use.", icon: "ShieldCheck" },
+  { id: "robotics-and-computer-vision", title: "Robotics and computer vision solutions", summary: "Perception, navigation and vision systems drawn from robotics research.", icon: "Cpu" },
+  { id: "research-and-technical-consultancy", title: "Research and technical consultancy", summary: "Technical advice and applied research support from a PhD-qualified team.", icon: "Microscope" },
+];
+
+export type NavGroup = { heading: string; links: { label: string; href: string }[] };
+export type NavSection = { label: string; href: string; groups: NavGroup[] };
+
+/** Main navigation: exactly five primary items (MakZeon v2 brief), four with submenus. */
+export const navSections: NavSection[] = [
+  { label: "Home", href: "/", groups: [] },
+  {
+    label: "Training & Events",
+    href: "/training",
+    groups: [
+      { heading: "Programmes", links: programmes.map((p) => ({ label: p.title, href: `/training#${p.id}` })) },
+      {
+        heading: "Live learning",
+        links: [
+          { label: "Masterclasses", href: "/training#masterclasses" },
+          { label: "Workshops", href: "/workshops" },
+          { label: "Webinars", href: "/training#webinars" },
+          { label: "Upcoming Events", href: "/training#events" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Services & Products",
+    href: "/services",
+    groups: [
+      { heading: "Services", links: serviceList.map((s) => ({ label: s.title.charAt(0).toUpperCase() + s.title.slice(1), href: `/services#${s.id}` })) },
+      {
+        heading: "Products",
+        links: [
+          { label: "CareerPath X", href: "/services#product-careerpath-x" },
+          { label: "Brain2Product", href: "/services#product-brain2product" },
+          { label: "RoboForgeLab", href: "/services#product-roboforgelab" },
+          { label: "AI-powered business tools", href: "/services#our-products" },
+          { label: "Automation templates and digital products", href: "/resources/templates" },
+          { label: "Future MakZeon innovations", href: "/services#our-products" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Resources",
+    href: "/resources",
+    groups: [
+      {
+        heading: "Learn",
+        links: [
+          { label: "AI educational videos", href: "/resources#videos" },
+          { label: "Articles and blog posts", href: "/resources/blog" },
+          { label: "Practical AI guides", href: "/resources/ai-guides" },
+          { label: "Prompt libraries", href: "/resources/workflows" },
+          { label: "Downloadable templates", href: "/resources/templates" },
+        ],
+      },
+      {
+        heading: "Explore",
+        links: [
+          { label: "Research and publications", href: "/resources/research" },
+          { label: "Case studies", href: "/resources/case-studies" },
+          { label: "Technology demonstrations", href: "/resources#demos" },
+          { label: "Webinar recordings", href: "/resources/webinars" },
+          { label: "Newsletter archive", href: "/newsletter/archive" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "About",
+    href: "/about",
+    groups: [
+      {
+        heading: "About MakZeon",
+        links: [
+          { label: "About MakZeon", href: "/about#about" },
+          { label: "Vision, mission and values", href: "/about#vision" },
+          { label: "Founder profile", href: "/about#founder" },
+          { label: "Research and technical expertise", href: "/about#expertise" },
+        ],
+      },
+      {
+        heading: "How we work",
+        links: [
+          { label: "Responsible innovation principles", href: "/about#responsible-innovation" },
+          { label: "Community engagement", href: "/about#community" },
+          { label: "Partnerships", href: "/about#partnerships" },
+          { label: "Contact information", href: "/contact" },
+        ],
+      },
+    ],
   },
 ];

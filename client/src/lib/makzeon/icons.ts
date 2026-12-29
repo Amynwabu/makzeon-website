@@ -21,6 +21,10 @@ import {
   TrendingUp,
   Users,
   Workflow,
+  Building2,
+  ClipboardCheck,
+  Microscope,
+  Plug,
   type LucideIcon,
 } from "lucide-react";
 
@@ -47,6 +51,10 @@ export const iconMap: Record<string, LucideIcon> = {
   TrendingUp,
   Users,
   Workflow,
+  Building2,
+  ClipboardCheck,
+  Microscope,
+  Plug,
 };
 
 export function getIcon(name: string): LucideIcon {

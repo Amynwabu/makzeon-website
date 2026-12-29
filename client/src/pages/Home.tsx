@@ -161,13 +161,12 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="How MakZeon helps" title="From first steps to working solutions" intro="We work with individuals, professionals and small businesses at whatever stage they're at with AI." />
             <div className="grid gap-6 md:grid-cols-3">
-              {helps.map(({ icon: Icon, title, copy, href }) => (
-                <Link key={title} href={href} className="group rounded-xl border border-[#859D30]/20 bg-[#111118] p-7 transition-colors hover:border-[#859D30]">
+              {helps.map(({ icon: Icon, title, copy }) => (
+                <div key={title} className="rounded-xl border border-[#859D30]/20 bg-[#111118] p-7">
                   <Icon className="mb-5 text-[#9BB63B]" size={28} aria-hidden />
                   <h3 className="text-xl font-extrabold text-white">{title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-400">{copy}</p>
-                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#9BB63B] group-hover:gap-2 transition-all">Find out more <ArrowRight size={14} /></span>
-                </Link>
+                </div>
               ))}
             </div>
           </div>
