@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { CheckCircle2, Clock3, CreditCard, Landmark, Loader2, Lock, Minus, Monitor, Plus } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3, CreditCard, Landmark, Loader2, Lock, Minus, Monitor, Plus } from "lucide-react";
 import PageHero from "@/components/makzeon/PageHero";
 import FadeUp from "@/components/makzeon/FadeUp";
 import { getIcon } from "@/lib/makzeon/icons";
-import { formatGbp, formatNgn, masterclasses, MAX_SEATS } from "@/lib/makzeon/masterclasses";
+import { formatGbp, formatNgn, formatSessionDates, formatSessionTime, masterclasses, MAX_SEATS } from "@/lib/makzeon/masterclasses";
 
 type Provider = "stripe" | "paystack";
 
@@ -13,12 +13,16 @@ const providers: { id: Provider; label: string; detail: string; icon: typeof Cre
 ];
 
 export default function Payment() {
-  const cancelled = new URLSearchParams(window.location.search).has("cancelled");
-  const [selectedId, setSelectedId] = useState(masterclasses[0].id);
+  const query = new URLSearchParams(window.location.search);
+  const cancelled = query.has("cancelled");
+  const requested = masterclasses.find((m) => m.id === query.get("masterclass"));
+  const [selectedId, setSelectedId] = useState(requested?.id ?? masterclasses[0].id);
   const [provider, setProvider] = useState<Provider>("stripe");
   const [seats, setSeats] = useState(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(cancelled ? "Payment was cancelled. You have not been charged." : null);
 
@@ -30,13 +34,14 @@ export default function Payment() {
     setError(null);
     if (name.trim().length < 2) return setError("Please enter your full name.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Please enter a valid email address.");
+    if (phone.trim() && !/^\+?[0-9 ()-]{7,20}$/.test(phone.trim())) return setError("Please enter your WhatsApp number with its country code, for example +44 7700 900123.");
 
     setBusy(true);
     try {
       const response = await fetch(`/api/pay/${provider}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ masterclassId: selected.id, name: name.trim(), email: email.trim(), seats }),
+        body: JSON.stringify({ masterclassId: selected.id, name: name.trim(), email: email.trim(), phone: phone.trim() || undefined, marketingOptIn, seats }),
       });
       const data = (await response.json().catch(() => ({}))) as { url?: string; message?: string };
       if (!response.ok || !data.url) throw new Error(data.message || "We could not start the payment. Please try again.");
@@ -99,6 +104,11 @@ export default function Payment() {
                           <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-[#859D30]" />{m.duration}</span>
                           <span className="inline-flex items-center gap-1.5"><Monitor size={14} className="text-[#859D30]" />{m.format}</span>
                         </div>
+                        <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 text-sm text-slate-300">
+                          <CalendarDays size={14} className="text-[#859D30]" />
+                          {formatSessionDates(m)}
+                          {m.sessions.length > 0 && <span className="text-slate-400">· {formatSessionTime(m)}</span>}
+                        </p>
                       </div>
                       {active && <CheckCircle2 size={22} className="shrink-0 text-[#859D30]" aria-hidden />}
                     </label>
@@ -133,6 +143,22 @@ export default function Payment() {
                     required
                     className="border border-[#859D30]/20 bg-[#07100B] px-4 py-3 text-base text-white outline-none focus:border-[#859D30]"
                   />
+                </label>
+                <label className="grid gap-1.5 text-sm text-slate-300">
+                  WhatsApp number (optional)
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    autoComplete="tel"
+                    placeholder="+44 7700 900123"
+                    className="border border-[#859D30]/20 bg-[#07100B] px-4 py-3 text-base text-white outline-none placeholder:text-slate-600 focus:border-[#859D30]"
+                  />
+                  <span className="text-xs text-slate-500">For joining reminders. Include your country code.</span>
+                </label>
+                <label className="flex items-start gap-3 text-sm text-slate-300">
+                  <input type="checkbox" checked={marketingOptIn} onChange={(e) => setMarketingOptIn(e.target.checked)} className="mt-1 h-4 w-4 accent-[#859D30]" />
+                  <span>Send me news about future masterclasses and events by email{phone.trim() ? " and WhatsApp" : ""}. You can unsubscribe at any time.</span>
                 </label>
                 <div className="flex items-center justify-between text-sm text-slate-300">
                   <span>Seats</span>

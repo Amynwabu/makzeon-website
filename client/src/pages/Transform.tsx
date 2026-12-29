@@ -231,18 +231,6 @@ export default function Transform() {
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-4">
-                          {/* Stats */}
-                          <div className="flex items-center gap-4 text-sm">
-                            <div className="flex items-center gap-1">
-                              <Star className="text-[#859D30] fill-[#859D30]" size={16} />
-                              <span className="font-medium">{template.rating}.0</span>
-                            </div>
-                            <div className="flex items-center gap-1 text-muted-foreground">
-                              <Users size={16} />
-                              <span>{template.users.toLocaleString()} users</span>
-                            </div>
-                          </div>
-
                           {/* Integrations */}
                           <div>
                             <p className="text-xs text-muted-foreground mb-2">Integrates with:</p>

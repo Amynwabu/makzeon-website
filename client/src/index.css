@@ -262,6 +262,8 @@
   }
   .brand-logo__wordmark {
     opacity: 1;
+    letter-spacing: 0.14em;
+    font-weight: 800;
   }
   .brand-logo--dark-background .brand-logo__wordmark {
     color: #ffffff;
@@ -1106,4 +1108,9 @@ section[style*="#F7F8F5" i] {
     box-shadow: 0 12px 42px rgba(133, 157, 48, 0.18);
     background-color: rgba(24, 24, 34, 0.92);
   }
+}
+
+/* Leave room for the fixed header when jumping to a #section */
+[id] {
+  scroll-margin-top: 88px;
 }

@@ -130,33 +130,6 @@ export default function Resources() {
                 </Link>
               </div>
             </div>
-            <div className="hidden lg:grid grid-cols-2 gap-4 max-w-sm w-full ml-auto">
-              {[
-                { icon: <BookOpen size={28} style={{ color: "#859D30" }} />, label: "AI Guides", count: "12+" },
-                { icon: <FileText size={28} style={{ color: "#859D30" }} />, label: "Blog Articles", count: "40+" },
-                { icon: <Play size={28} style={{ color: "#859D30" }} />, label: "Webinars", count: "20+" },
-                { icon: <Zap size={28} style={{ color: "#859D30" }} />, label: "Workflows", count: "15+" },
-              ].map((item) => (
-                <div key={item.label} className="rounded-xl p-5 text-center" style={{ background: "rgba(255,255,255,0.92)", boxShadow: "0 4px 20px rgba(0,0,0,0.10)" }}>
-                  <div className="flex justify-center mb-2">{item.icon}</div>
-                  <div className="text-3xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{item.count}</div>
-                  <div className="text-xs" style={{ color: "#9CA3AF" }}>{item.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        {/* Stats bar */}
-        <div style={{ background: "linear-gradient(90deg, #859D30 0%, #859D30 100%)" }}>
-          <div className="container py-4">
-            <div className="flex flex-wrap justify-center gap-8 text-center">
-              {[{ v: "40+", l: "Articles Published" }, { v: "12+", l: "AI Guides" }, { v: "20+", l: "Webinar Recordings" }, { v: "15+", l: "Workflow Templates" }].map(s => (
-                <div key={s.l}>
-                  <div className="text-2xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{s.v}</div>
-                  <div className="text-xs font-medium" style={{ color: "rgba(0,0,0,0.65)" }}>{s.l}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -352,6 +325,24 @@ export default function Resources() {
       </section>
 
       {/* ── 8. SEARCH ── */}
+      {/* Videos and technology demonstrations */}
+      <section id="videos" className="section-py scroll-mt-24" style={{ background: "#07100B" }}>
+        <div className="container grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl p-7" style={{ background: "#111118", border: "1px solid #1F2937" }}>
+            <span className="section-label">Videos</span>
+            <h2 className="mt-2 mb-3 text-2xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>AI educational videos</h2>
+            <p className="mb-5" style={{ color: "#9CA3AF" }}>Recorded webinars and short explainers on using AI in practice. New videos are added after each live session.</p>
+            <Link href="/resources/webinars" className="inline-flex items-center gap-2 font-semibold" style={{ color: "#9BB63B" }}>Watch webinar recordings <ArrowRight size={16} /></Link>
+          </div>
+          <div id="demos" className="scroll-mt-24 rounded-2xl p-7" style={{ background: "#111118", border: "1px solid #1F2937" }}>
+            <span className="section-label">Demonstrations</span>
+            <h2 className="mt-2 mb-3 text-2xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>Technology demonstrations</h2>
+            <p className="mb-5" style={{ color: "#9CA3AF" }}>See MakZeon products and prototypes at work, from AI assistants to robotics and computer vision. Demonstrations are published as each product reaches pilot stage.</p>
+            <Link href="/services#our-products" className="inline-flex items-center gap-2 font-semibold" style={{ color: "#9BB63B" }}>See our products <ArrowRight size={16} /></Link>
+          </div>
+        </div>
+      </section>
+
       <section className="section-py" style={{ background: "#07100B" }}>
         <div className="container max-w-2xl mx-auto text-center">
           <h2 className="text-2xl lg:text-4xl font-bold mb-3" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>Search Resources</h2>

@@ -1,0 +1,104 @@
+import { isBrevoConfigured, sendBrevoEmail } from "../_core/brevo";
+
+/**
+ * Branded transactional emails (booking, enrolment, payment, consultation).
+ * Sending never throws: a failed email is logged and must not break the request
+ * that triggered it.
+ */
+export type TransactionalEmail = {
+  to: string;
+  subject: string;
+  heading: string;
+  paragraphs: string[];
+  details?: Array<[label: string, value: string]>;
+  cta?: { label: string; url: string };
+};
+
+const escape = (value: string) =>
+  value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+export function siteUrl() {
+  return (process.env.SITE_URL || process.env.APP_URL || "https://makzeon.com").replace(/\/$/, "");
+}
+
+export function renderTransactional(email: TransactionalEmail) {
+  const rows = (email.details ?? [])
+    .map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#6b6b74">${escape(k)}</td><td style="padding:6px 0;color:#111">${escape(v)}</td></tr>`)
+    .join("");
+  const html = `<!doctype html><html><body style="margin:0;background:#f4f7ea;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden">
+<tr><td style="background:#07100b;padding:20px 28px;color:#ffffff;font-weight:800;letter-spacing:.14em">MAKZEON</td></tr>
+<tr><td style="padding:28px">
+<h1 style="margin:0 0 16px;font-size:22px;color:#111">${escape(email.heading)}</h1>
+${email.paragraphs.map(p => `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#333">${escape(p)}</p>`).join("")}
+${rows ? `<table role="presentation" style="margin:8px 0 18px;font-size:14px">${rows}</table>` : ""}
+${email.cta ? `<p style="margin:20px 0"><a href="${escape(email.cta.url)}" style="background:#859d30;color:#07100b;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;display:inline-block">${escape(email.cta.label)}</a></p>` : ""}
+<p style="margin:24px 0 0;font-size:13px;color:#6b6b74">Questions? Reply to this email or write to info@makzeon.com.</p>
+</td></tr>
+<tr><td style="padding:16px 28px;background:#f7f8f5;font-size:12px;color:#6b6b74">MAKZEON · Transforming intelligence into practical impact.</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = [
+    email.heading,
+    "",
+    ...email.paragraphs,
+    "",
+    ...(email.details ?? []).map(([k, v]) => `${k}: ${v}`),
+    email.cta ? `\n${email.cta.label}: ${email.cta.url}` : "",
+    "\nQuestions? Reply to this email or write to info@makzeon.com.",
+  ].join("\n");
+  return { html, text };
+}
+
+export async function sendTransactional(email: TransactionalEmail): Promise<boolean> {
+  if (!isBrevoConfigured()) {
+    console.warn(`[email] Brevo not configured; not sent: ${email.subject}`);
+    return false;
+  }
+  try {
+    const { html, text } = renderTransactional(email);
+    await sendBrevoEmail({ to: email.to, subject: email.subject, html, text });
+    return true;
+  } catch (error) {
+    console.warn(`[email] Failed to send "${email.subject}"`, error);
+    return false;
+  }
+}
+
+export function formatMoney(amountMinor: number, currency: string) {
+  const code = currency.toUpperCase();
+  return new Intl.NumberFormat(code === "NGN" ? "en-NG" : "en-GB", { style: "currency", currency: code }).format(amountMinor / 100);
+}
+
+const firstName = (name?: string | null) => (name?.trim().split(/\s+/)[0] || "there");
+
+export function sendCourseEnrolmentEmail(input: { to: string; name?: string | null; courseTitle: string; courseId: number; paid?: { amount: number; currency: string } }) {
+  return sendTransactional({
+    to: input.to,
+    subject: input.paid ? `Payment received: ${input.courseTitle}` : `You're enrolled: ${input.courseTitle}`,
+    heading: `Welcome to ${input.courseTitle}, ${firstName(input.name)}`,
+    paragraphs: [
+      input.paid
+        ? "Thank you for your payment. Your enrolment is confirmed and the course is ready in My Learning."
+        : "Your enrolment is confirmed. You can start whenever you're ready, and your progress is saved as you go.",
+    ],
+    details: [
+      ["Course", input.courseTitle],
+      ...(input.paid ? ([["Amount paid", formatMoney(input.paid.amount, input.paid.currency)]] as Array<[string, string]>) : []),
+    ],
+    cta: { label: "Start learning", url: `${siteUrl()}/courses/${input.courseId}` },
+  });
+}
+
+export function sendConsultationAcknowledgement(input: { to: string; name: string; organisation?: string | null }) {
+  return sendTransactional({
+    to: input.to,
+    subject: "We've received your consultation request",
+    heading: `Thank you, ${firstName(input.name)}`,
+    paragraphs: [
+      `We've received your consultation request${input.organisation ? ` for ${input.organisation}` : ""}.`,
+      "Dr Amaka Adiuku or a member of the MakZeon team will reply within two working days to arrange a time.",
+    ],
+    cta: { label: "Explore our services", url: `${siteUrl()}/services` },
+  });
+}

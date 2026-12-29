@@ -63,7 +63,6 @@ const PAST = [
     duration: "90 minutes",
     speaker: "Dr. Amaka Adiuku",
     speakerRole: "Founder, MakZeon",
-    views: "1,200+",
     description: "The most-watched MakZeon webinar. Dr. Amaka walks through the exact AI productivity system used by programme graduates to save 10+ hours every week — with live demonstrations and Q&A.",
     highlights: ["Live ChatGPT demonstration", "5-step productivity framework", "Real examples from graduates", "Q&A"],
     color: "#859D30",
@@ -75,7 +74,6 @@ const PAST = [
     duration: "75 minutes",
     speaker: "MakZeon Team",
     speakerRole: "AI Workflow Specialists",
-    views: "850+",
     description: "A hands-on session covering how to design, test, and roll out AI workflows across a team. Includes templates, a live workflow build, and a framework for measuring impact.",
     highlights: ["Live workflow build", "Team rollout framework", "Downloadable templates", "Real case study walkthrough"],
     color: "#859D30",
@@ -87,7 +85,6 @@ const PAST = [
     duration: "60 minutes",
     speaker: "Dr. Amaka Adiuku",
     speakerRole: "Founder, MakZeon",
-    views: "620+",
     description: "Specifically designed for pastors, church administrators, and faith community leaders. Covers how AI can support sermon preparation, communication, administration, and community engagement.",
     highlights: ["Sermon preparation with AI", "Church communication templates", "Admin automation tools", "Ethical considerations for ministry AI use"],
     color: "#859D30",
@@ -99,7 +96,6 @@ const PAST = [
     duration: "60 minutes",
     speaker: "MakZeon Team",
     speakerRole: "AI Education Specialists",
-    views: "940+",
     description: "A practical session on writing effective AI prompts for real professional tasks. Includes live examples, common mistakes, and a walkthrough of the 50 AI Prompts Library.",
     highlights: ["Live prompt demonstrations", "Common prompt mistakes", "Prompt templates by use case", "Q&A session"],
     color: "#859D30",
@@ -111,7 +107,6 @@ const PAST = [
     duration: "90 minutes",
     speaker: "Dr. Amaka Adiuku",
     speakerRole: "Founder, MakZeon",
-    views: "780+",
     description: "A foundational session for professionals and leaders who are new to AI strategy. Covers the AI landscape, common adoption mistakes, and a simple framework for getting started.",
     highlights: ["AI landscape overview", "Strategy framework", "Common adoption mistakes", "Getting started checklist"],
     color: "#859D30",
@@ -155,18 +150,6 @@ export default function Webinars() {
               <span className="flex items-center gap-1"><Calendar size={15} /> Monthly Live Sessions</span>
               <span>·</span>
               <span className="flex items-center gap-1"><Users size={15} /> 4,000+ Attendees</span>
-            </div>
-          </div>
-        </div>
-        <div style={{ background: "linear-gradient(90deg, #859D30 0%, #859D30 100%)" }}>
-          <div className="container py-4">
-            <div className="flex flex-wrap gap-8 justify-center text-center">
-              {[{ v: "8+", l: "Past Recordings" }, { v: "4", l: "Upcoming Sessions" }, { v: "4,000+", l: "Total Attendees" }, { v: "Free", l: "To Register" }].map(s => (
-                <div key={s.l}>
-                  <div className="text-2xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{s.v}</div>
-                  <div className="text-xs font-medium" style={{ color: "rgba(0,0,0,0.65)" }}>{s.l}</div>
-                </div>
-              ))}
             </div>
           </div>
         </div>
@@ -297,9 +280,7 @@ export default function Webinars() {
                     <span className="text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full" style={{ background: "#07100B", color: "#9CA3AF", border: "1px solid #1F2937" }}>
                       {w.date}
                     </span>
-                    <span className="text-xs flex items-center gap-1" style={{ color: "#9CA3AF" }}>
-                      <Users size={12} /> {w.views} views
-                    </span>
+
                   </div>
                   <h3 className="font-bold mb-2 leading-snug" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{w.title}</h3>
                   <div className="flex items-center gap-3 text-xs mb-3" style={{ color: "#9CA3AF" }}>

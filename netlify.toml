@@ -31,6 +31,27 @@
   status = 200
   force = true
 
+# MakZeon v2: duplicate pages consolidated into the five main sections
+[[redirects]]
+  from = "/programs"
+  to = "/training"
+  status = 301
+
+[[redirects]]
+  from = "/enterprise"
+  to = "/training#teams"
+  status = 301
+
+[[redirects]]
+  from = "/events"
+  to = "/training#events"
+  status = 301
+
+[[redirects]]
+  from = "/what-we-do"
+  to = "/services"
+  status = 301
+
 [[redirects]]
   from = "/projects"
   to = "/workshops"

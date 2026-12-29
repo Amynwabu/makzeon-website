@@ -5,10 +5,10 @@ const groups = [
   {
     title: "Learn",
     links: [
-      ["Training Programmes", "/training"],
+      ["Training & Events", "/training"],
       ["Workshops", "/workshops"],
       ["Book a Masterclass", "/pay"],
-      ["Webinars", "/resources/webinars"],
+      ["My Learning", "/dashboard"],
     ],
   },
   {
@@ -17,14 +17,15 @@ const groups = [
       ["Resources Hub", "/resources"],
       ["AI Guides", "/resources/ai-guides"],
       ["Blog", "/resources/blog"],
+      ["Newsletter", "/newsletter"],
     ],
   },
   {
     title: "Company",
     links: [
       ["About", "/about"],
-      ["What We Do", "/services"],
-      ["Consultancy", "/consult"],
+      ["Services & Products", "/services"],
+      ["Book a Consultation", "/consult"],
       ["Contact", "/contact"],
     ],
   },

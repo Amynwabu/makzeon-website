@@ -737,3 +737,76 @@ export type Webinar = typeof webinars.$inferSelect;
 export type InsertWebinar = typeof webinars.$inferInsert;
 export type WebinarEmailQueueItem = typeof webinarEmailQueue.$inferSelect;
 export type WebinarEmailEvent = typeof webinarEmailEvents.$inferSelect;
+
+// ── MakZeon v2: testimonials, products and masterclass bookings ─────────────
+
+/** Testimonials are shown publicly only when approved and consent is recorded. */
+export const testimonials = pgTable("testimonials", {
+  id: integer("id").primaryKey().generatedByDefaultAsIdentity(),
+  name: varchar("name", { length: 120 }).notNull(),
+  role: varchar("role", { length: 160 }),
+  organisation: varchar("organisation", { length: 160 }),
+  quote: text("quote").notNull(),
+  context: varchar("context", { length: 160 }),
+  consentToPublish: boolean("consentToPublish").default(false).notNull(),
+  status: text("status", { enum: ["draft", "published", "archived"] }).default("draft").notNull(),
+  displayOrder: integer("displayOrder").default(0).notNull(),
+  createdAt: ts("createdAt").defaultNow().notNull(),
+  updatedAt: ts("updatedAt").defaultNow().$onUpdate(() => new Date()).notNull(),
+}, table => [index("testimonials_status_idx").on(table.status, table.displayOrder)]);
+
+export type Testimonial = typeof testimonials.$inferSelect;
+
+/** MakZeon products and their availability, editable by admins. */
+export const products = pgTable("products", {
+  id: integer("id").primaryKey().generatedByDefaultAsIdentity(),
+  slug: varchar("slug", { length: 80 }).notNull(),
+  name: varchar("name", { length: 120 }).notNull(),
+  summary: text("summary").notNull(),
+  url: varchar("url", { length: 500 }),
+  availability: text("availability", { enum: ["available", "pilot", "in_development"] }).default("in_development").notNull(),
+  status: text("status", { enum: ["draft", "published", "archived"] }).default("draft").notNull(),
+  waitlistEnabled: boolean("waitlistEnabled").default(true).notNull(),
+  displayOrder: integer("displayOrder").default(0).notNull(),
+  createdAt: ts("createdAt").defaultNow().notNull(),
+  updatedAt: ts("updatedAt").defaultNow().$onUpdate(() => new Date()).notNull(),
+}, table => [uniqueIndex("products_slug_unique").on(table.slug)]);
+
+export type Product = typeof products.$inferSelect;
+
+export const productWaitlist = pgTable("product_waitlist", {
+  id: integer("id").primaryKey().generatedByDefaultAsIdentity(),
+  productId: integer("productId").notNull().references(() => products.id, { onDelete: "cascade" }),
+  email: varchar("email", { length: 320 }).notNull(),
+  name: varchar("name", { length: 120 }),
+  createdAt: ts("createdAt").defaultNow().notNull(),
+}, table => [uniqueIndex("product_waitlist_unique").on(table.productId, table.email)]);
+
+/** Masterclass and workshop bookings paid through Stripe (GBP) or Paystack (NGN). */
+export const masterclassBookings = pgTable("masterclass_bookings", {
+  id: integer("id").primaryKey().generatedByDefaultAsIdentity(),
+  reference: varchar("reference", { length: 64 }).notNull(),
+  masterclassId: varchar("masterclassId", { length: 80 }).notNull(),
+  masterclassTitle: varchar("masterclassTitle", { length: 200 }).notNull(),
+  name: varchar("name", { length: 120 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 40 }),
+  seats: integer("seats").default(1).notNull(),
+  provider: text("provider", { enum: ["stripe", "paystack"] }).notNull(),
+  currency: varchar("currency", { length: 3 }).notNull(),
+  amount: integer("amount").notNull(),
+  status: text("status", { enum: ["pending", "paid", "failed", "cancelled"] }).default("pending").notNull(),
+  providerSessionId: varchar("providerSessionId", { length: 255 }),
+  providerPaymentId: varchar("providerPaymentId", { length: 255 }),
+  userId: integer("userId").references(() => users.id, { onDelete: "set null" }),
+  confirmationEmailSentAt: ts("confirmationEmailSentAt"),
+  paidAt: ts("paidAt"),
+  createdAt: ts("createdAt").defaultNow().notNull(),
+  updatedAt: ts("updatedAt").defaultNow().$onUpdate(() => new Date()).notNull(),
+}, table => [
+  uniqueIndex("masterclass_bookings_reference_unique").on(table.reference),
+  index("masterclass_bookings_email_idx").on(table.email),
+  index("masterclass_bookings_status_idx").on(table.status),
+]);
+
+export type MasterclassBooking = typeof masterclassBookings.$inferSelect;

@@ -1,22 +1,34 @@
+import { syncReachContact, toE164 } from "../integrations/hostingerReach";
 /**
  * Forms Router — handles all form submissions and sends email notifications
  * to info@makzeon.com via the notifyOwner helper.
  */
+import { sendConsultationAcknowledgement } from "../email/transactional";
 import { z } from "zod";
-import { publicProcedure, router } from "../_core/trpc";
+import { limitedProcedure, router } from "../_core/trpc";
 import { notifyOwner } from "../_core/notification";
 
 export const formsRouter = router({
   /** Newsletter subscription */
-  subscribe: publicProcedure
+  subscribe: limitedProcedure("newsletter")
     .input(
       z.object({
         firstName: z.string().optional(),
         email: z.string().email("Please enter a valid email address"),
+        website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         role: z.string().optional(),
+        phone: z.string().max(30).optional().refine(v => !v || toE164(v) !== null, "Please enter your WhatsApp number with its country code, for example +44 7700 900123"), // optional WhatsApp number
       })
     )
     .mutation(async ({ input }) => {
+      // Opted-in newsletter subscribers go to Hostinger Reach for email (and WhatsApp, if a number was given).
+      await syncReachContact({
+        email: input.email,
+        phone: input.phone,
+        name: input.firstName,
+        tags: ["Newsletter", "Website", ...(input.phone ? ["WhatsApp"] : [])],
+        note: input.role ? `Role: ${input.role}` : undefined,
+      });
       const name = input.firstName ? `${input.firstName}` : "New subscriber";
       const role = input.role ? `\nRole: ${input.role}` : "";
 
@@ -29,11 +41,12 @@ export const formsRouter = router({
     }),
 
   /** General contact form */
-  contact: publicProcedure
+  contact: limitedProcedure("form")
     .input(
       z.object({
         name: z.string().min(2, "Please enter your name"),
         email: z.string().email("Please enter a valid email address"),
+        website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         inquiryType: z.string().optional(),
         subject: z.string().optional(),
         message: z.string().min(10, "Please enter a message (at least 10 characters)"),
@@ -67,11 +80,12 @@ export const formsRouter = router({
     }),
 
   /** Lead magnet / free guide download */
-  leadMagnet: publicProcedure
+  leadMagnet: limitedProcedure("form")
     .input(
       z.object({
         name: z.string().optional(),
         email: z.string().email("Please enter a valid email address"),
+        website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         guide: z.string().optional(),
       })
     )
@@ -87,11 +101,12 @@ export const formsRouter = router({
     }),
 
   /** Enterprise consultation request */
-  consultation: publicProcedure
+  consultation: limitedProcedure("form")
     .input(
       z.object({
         name: z.string().min(2, "Please enter your name"),
         email: z.string().email("Please enter a valid email address"),
+        website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         organisation: z.string().min(2, "Please enter your organisation"),
         role: z.string().optional(),
         teamSize: z.string().optional(),
@@ -120,16 +135,18 @@ export const formsRouter = router({
         title: `🏢 Enterprise Consultation Request — ${input.name} at ${input.organisation}`,
         content: lines,
       });
+      await sendConsultationAcknowledgement({ to: input.email, name: input.name, organisation: input.organisation });
 
       return { success: true };
     }),
 
   /** Program enrollment interest */
-  programEnrollment: publicProcedure
+  programEnrollment: limitedProcedure("form")
     .input(
       z.object({
         name: z.string().min(2, "Please enter your name"),
         email: z.string().email("Please enter a valid email address"),
+        website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         program: z.string(),
         phone: z.string().optional(),
         message: z.string().optional(),
@@ -145,11 +162,12 @@ export const formsRouter = router({
     }),
 
   /** Community join request */
-  communityJoin: publicProcedure
+  communityJoin: limitedProcedure("form")
     .input(
       z.object({
         name: z.string().optional(),
         email: z.string().email("Please enter a valid email address"),
+        website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         role: z.string().optional(),
         industry: z.string().optional(),
       })

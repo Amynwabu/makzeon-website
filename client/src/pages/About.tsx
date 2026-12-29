@@ -5,7 +5,6 @@
  * Font: Sora (headings) + Inter (body)
  * 8 Sections: Hero, Mission, Founder, Vision, Ecosystem, Partnerships, Impact, Final CTA
  */
-import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
   Brain, Zap, Users, Lightbulb, BookOpen, Target, Globe, Handshake,
@@ -16,33 +15,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { toast } from "sonner";
 
-// ─── Animated Counter ────────────────────────────────────────────────────────
-function CountUp({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const started = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !started.current) {
-        started.current = true;
-        const startTime = performance.now();
-        const step = (now: number) => {
-          const progress = Math.min((now - startTime) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setCount(Math.floor(eased * end));
-          if (progress < 1) requestAnimationFrame(step);
-          else setCount(end);
-        };
-        requestAnimationFrame(step);
-      }
-    }, { threshold: 0.3 });
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [end, duration]);
-
-  return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
-}
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 const MISSION_PILLARS = [
@@ -53,10 +25,10 @@ const MISSION_PILLARS = [
 ];
 
 const FOUNDER_EXPERTISE = [
-  { icon: <Brain size={22} />, label: "AI Expertise", desc: "Research and development in artificial intelligence and machine learning systems, with a focus on practical applications in professional environments.", color: "#859D30" },
-  { icon: <Microscope size={22} />, label: "Robotics & Automation", desc: "Work in robotics and autonomous systems, exploring how intelligent systems perceive and interact with complex environments.", color: "#859D30" },
-  { icon: <Award size={22} />, label: "Research Leadership", desc: "Experience leading research initiatives and developing AI-driven solutions that bridge academic rigour with industry relevance.", color: "#859D30" },
-  { icon: <Handshake size={22} />, label: "Industry Collaboration", desc: "Collaboration with organisations and research partners to develop practical AI applications that create measurable impact.", color: "#859D30" },
+  { icon: <Brain size={22} />, label: "AI & Deep Learning", desc: "PhD in Robotics and Deep Learning from Cranfield University; teaches deep learning at MSc level.", color: "#859D30" },
+  { icon: <Microscope size={22} />, label: "Robotics & Computer Vision", desc: "Developed NAV-YOLO, a deep-learning perception framework for ROS navigation of autonomous inspection robots.", color: "#859D30" },
+  { icon: <Award size={22} />, label: "Education", desc: "Lecturer in AI and Robotics and Fellow of the Higher Education Academy; co-author of a #1 Amazon new release on education after AI.", color: "#859D30" },
+  { icon: <Handshake size={22} />, label: "Professional Recognition", desc: "Member of the IET (MIET) and peer reviewer for Springer and Nature publications.", color: "#859D30" },
 ];
 
 const VISION_POINTS = [
@@ -79,11 +51,21 @@ const PARTNERSHIP_TYPES = [
   { icon: <Network size={20} />, label: "Community Technology", desc: "Technology and AI programmes for community organisations, faith communities, and social enterprises." },
 ];
 
-const IMPACT_STATS = [
-  { value: 1000, suffix: "+", label: "Professionals Trained", desc: "Individuals who have completed MakZeon programmes or attended live sessions." },
-  { value: 50, suffix: "+", label: "Organisations Engaged", desc: "Businesses, institutions, and community organisations supported with AI training and strategy." },
-  { value: 2500, suffix: "+", label: "Community Members", desc: "Professionals and leaders in the MakZeon network, sharing AI insights and workflows." },
-  { value: 95, suffix: "%", label: "Satisfaction Rate", desc: "Of programme graduates report improved AI confidence and measurable productivity gains." },
+
+const EXPERTISE_AREAS = [
+  { icon: <Brain size={20} />, label: "Deep learning and computer vision", desc: "Perception systems that let machines see and interpret their surroundings." },
+  { icon: <Microscope size={20} />, label: "Robotics and autonomous navigation", desc: "Robot navigation and inspection using ROS and ROS 2." },
+  { icon: <GraduationCap size={20} />, label: "AI in education", desc: "AI literacy, curriculum design and teaching from schools to MSc level." },
+  { icon: <Zap size={20} />, label: "Applied AI for organisations", desc: "Practical AI adoption, automation and assistants for individuals and small businesses." },
+];
+
+const RESPONSIBLE_PRINCIPLES = [
+  { icon: <Users size={20} />, label: "People stay in charge", desc: "AI supports human judgement; important decisions keep a person in the loop." },
+  { icon: <Lightbulb size={20} />, label: "Practical and honest", desc: "We recommend AI only where it genuinely helps, and we are clear about its limits." },
+  { icon: <Target size={20} />, label: "Privacy by design", desc: "We collect only the data a solution needs and protect it in line with UK data protection law." },
+  { icon: <Globe size={20} />, label: "Fair and inclusive", desc: "We test for bias and design for people of different backgrounds, abilities and levels of experience." },
+  { icon: <Network size={20} />, label: "Transparent", desc: "People should know when they are dealing with AI and how its outputs are produced." },
+  { icon: <Handshake size={20} />, label: "Secure and accountable", desc: "Systems are tested, monitored and owned, with clear responsibility when something goes wrong." },
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -93,7 +75,7 @@ export default function About() {
       <Navbar />
 
       {/* ── 1. HERO ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-16" style={{ background: "linear-gradient(135deg, #07100B 0%, #07100B 40%, #07100B 100%)" }}>
+      <section id="about" className="relative overflow-hidden pt-16" style={{ background: "linear-gradient(135deg, #07100B 0%, #07100B 40%, #07100B 100%)" }}>
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 20% 50%, #fff 1px, transparent 1px), radial-gradient(circle at 80% 20%, #fff 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
         <div className="container relative z-10 py-24">
@@ -107,10 +89,10 @@ export default function About() {
                 MakZeon helps professionals, leaders, and organisations integrate AI into real work, decision-making, and productivity systems — not just as a concept, but as a daily practice.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/#programs" className="font-bold px-6 py-3 rounded-lg flex items-center gap-2 text-sm" style={{ background: "#1C1C1C", color: "#F3F4F6", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
+                <Link href="/training" className="font-bold px-6 py-3 rounded-lg flex items-center gap-2 text-sm" style={{ background: "#1C1C1C", color: "#F3F4F6", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
                   <ArrowRight size={16} /> Explore Programs
                 </Link>
-                <Link href="/#community" className="font-bold px-6 py-3 rounded-lg flex items-center gap-2 text-sm" style={{ background: "rgba(133, 157, 48,0.10)", color: "#F3F4F6", border: "1.5px solid rgba(255,255,255,0.40)", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
+                <Link href="/community" className="font-bold px-6 py-3 rounded-lg flex items-center gap-2 text-sm" style={{ background: "rgba(133, 157, 48,0.10)", color: "#F3F4F6", border: "1.5px solid rgba(255,255,255,0.40)", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
                   <Users size={16} /> Join Community
                 </Link>
               </div>
@@ -150,23 +132,10 @@ export default function About() {
             </div>
           </div>
         </div>
-        {/* Stats bar */}
-        <div style={{ background: "linear-gradient(90deg, #859D30 0%, #859D30 100%)" }}>
-          <div className="container py-4">
-            <div className="flex flex-wrap gap-8 justify-center text-center">
-              {[{ v: "1,000+", l: "Professionals Trained" }, { v: "50+", l: "Organisations Engaged" }, { v: "2,500+", l: "Community Members" }, { v: "95%", l: "Satisfaction Rate" }].map(s => (
-                <div key={s.l}>
-                  <div className="text-2xl font-bold" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{s.v}</div>
-                  <div className="text-xs font-medium" style={{ color: "rgba(0,0,0,0.65)" }}>{s.l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* ── 2. MISSION ──────────────────────────────────────────────────────── */}
-      <section className="section-py" style={{ background: "#07100B" }}>
+      <section id="vision" className="section-py" style={{ background: "#07100B" }}>
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -197,7 +166,7 @@ export default function About() {
       </section>
 
       {/* ── 3. FOUNDER ──────────────────────────────────────────────────────── */}
-      <section className="section-py" style={{ background: "#07100B" }}>
+      <section id="founder" className="section-py" style={{ background: "#07100B" }}>
         <div className="container">
           <div className="text-center mb-14">
             <span className="section-label">Founder</span>
@@ -225,7 +194,7 @@ export default function About() {
                   />
                 </div>
                 <div className="absolute -bottom-3 -right-3 px-3 py-1.5 rounded-full text-xs font-bold" style={{ background: "#859D30", color: "#F3F4F6", fontFamily: "'Sora', sans-serif" }}>
-                  Founder & CEO
+                  Founder
                 </div>
               </div>
               <h3 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>Dr. Amaka Adiuku</h3>
@@ -294,13 +263,13 @@ export default function About() {
       </section>
 
       {/* ── 5. ECOSYSTEM ────────────────────────────────────────────────────── */}
-      <section className="section-py" style={{ background: "#07100B" }}>
+      <section id="community" className="section-py" style={{ background: "#07100B" }}>
         <div className="container">
           <div className="text-center mb-14">
-            <span className="section-label">Platform Structure</span>
+            <span className="section-label">Community engagement</span>
             <h2 className="text-4xl lg:text-5xl font-bold mt-2 mb-4" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>The MakZeon Ecosystem</h2>
             <p className="text-lg max-w-xl mx-auto" style={{ color: "#9CA3AF" }}>
-              A four-stage journey from AI awareness to community — designed to take professionals from curious to capable.
+              From free resources to live learning and a community of people exploring AI together — designed to take people from curious to capable.
             </p>
           </div>
           {/* Flow diagram */}
@@ -321,7 +290,7 @@ export default function About() {
             ))}
           </div>
           <div className="text-center mt-12">
-            <Link href="/#programs" className="inline-flex items-center gap-2 font-bold px-6 py-3 rounded-lg text-sm" style={{ background: "#859D30", color: "#fff", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
+            <Link href="/training" className="inline-flex items-center gap-2 font-bold px-6 py-3 rounded-lg text-sm" style={{ background: "#859D30", color: "#fff", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
               Explore Programs <ChevronRight size={16} />
             </Link>
           </div>
@@ -329,7 +298,7 @@ export default function About() {
       </section>
 
       {/* ── 6. PARTNERSHIPS ─────────────────────────────────────────────────── */}
-      <section className="section-py" style={{ background: "#07100B" }}>
+      <section id="partnerships" className="section-py" style={{ background: "#07100B" }}>
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -338,7 +307,7 @@ export default function About() {
                 Collaborating to Advance AI Literacy
               </h2>
               <p className="text-lg leading-relaxed mb-6" style={{ color: "#D1D5DB" }}>
-                MakZeon collaborates with educational institutions, organisations, and industry partners committed to advancing AI literacy and responsible technology adoption.
+                MakZeon welcomes collaboration with educational institutions, organisations and industry partners who want to advance AI literacy and responsible technology adoption.
               </p>
               <p className="leading-relaxed mb-8" style={{ color: "#9CA3AF" }}>
                 We believe that AI transformation is most effective when it is community-driven. Our partnerships extend the reach of AI education to professionals and organisations who need it most.
@@ -375,40 +344,42 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── 7. IMPACT ───────────────────────────────────────────────────────── */}
-      <section className="section-py" style={{ background: "linear-gradient(135deg, #07100B 0%, #07100B 40%, #07100B 100%)" }}>
+      {/* ── 7. RESEARCH AND TECHNICAL EXPERTISE ─────────────────────────────── */}
+      <section id="expertise" className="section-py scroll-mt-24" style={{ background: "#0B140E" }}>
         <div className="container">
-          <div className="text-center mb-14">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4" style={{ background: "rgba(255,255,255,0.20)", color: "#fff", border: "1px solid rgba(255,255,255,0.35)" }}>Our Impact</span>
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4" style={{ fontFamily: "'Sora', sans-serif", color: "#fff" }}>
-              Real Impact, Measurable Results
-            </h2>
-            <p className="text-lg max-w-xl mx-auto" style={{ color: "rgba(255,255,255,0.85)" }}>
-              MakZeon programmes and initiatives support professionals, leaders, and organisations across industries and communities.
+          <div className="text-center mb-12">
+            <span className="section-label">Research and technical expertise</span>
+            <h2 className="text-4xl lg:text-5xl font-bold mt-2 mb-4" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>Grounded in research, focused on practice</h2>
+            <p className="text-lg max-w-2xl mx-auto" style={{ color: "#9CA3AF" }}>
+              MakZeon's work draws on doctoral research and university teaching in artificial intelligence and robotics.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {IMPACT_STATS.map((s) => (
-              <div key={s.label} className="p-6 rounded-2xl text-center" style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.25)", backdropFilter: "blur(8px)" }}>
-                <div className="text-4xl font-bold mb-1" style={{ fontFamily: "'Sora', sans-serif", color: "#fff" }}>
-                  <CountUp end={s.value} suffix={s.suffix} />
-                </div>
-                <h4 className="font-bold text-sm mb-2" style={{ fontFamily: "'Sora', sans-serif", color: "rgba(255,255,255,0.90)" }}>{s.label}</h4>
-                <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>{s.desc}</p>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {EXPERTISE_AREAS.map((area) => (
+              <div key={area.label} className="p-6 rounded-2xl" style={{ background: "#111118", border: "1px solid #1F2937" }}>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4" style={{ background: "rgba(133,157,48,0.12)", color: "#9BB63B" }}>{area.icon}</div>
+                <h3 className="font-bold mb-2" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{area.label}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "#9CA3AF" }}>{area.desc}</p>
               </div>
             ))}
           </div>
-          <div className="mt-14 grid md:grid-cols-3 gap-6">
-            {[
-              { icon: <Users size={22} />, title: "Professionals", desc: "Building AI productivity skills that save hours every week and improve the quality of their work and decisions." },
-              { icon: <GraduationCap size={22} />, title: "Educators & Leaders", desc: "Integrating AI into teaching, community development, and leadership — with tools and frameworks designed for their context." },
-              { icon: <Building2 size={22} />, title: "Organisations", desc: "Exploring AI adoption strategies that align with their goals, culture, and capacity — supported by practical training and guidance." },
-            ].map((item) => (
-              <div key={item.title} className="p-6 rounded-2xl flex gap-4" style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.20)" }}>
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(255,255,255,0.20)", color: "#fff" }}>{item.icon}</div>
+        </div>
+      </section>
+
+      {/* ── 8. RESPONSIBLE INNOVATION ───────────────────────────────────────── */}
+      <section id="responsible-innovation" className="section-py scroll-mt-24" style={{ background: "#07100B" }}>
+        <div className="container">
+          <div className="text-center mb-12">
+            <span className="section-label">Responsible innovation principles</span>
+            <h2 className="text-4xl lg:text-5xl font-bold mt-2 mb-4" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>How we build and teach AI</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {RESPONSIBLE_PRINCIPLES.map((principle) => (
+              <div key={principle.label} className="p-6 rounded-2xl flex gap-4" style={{ background: "#111118", border: "1px solid #1F2937" }}>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ background: "rgba(133,157,48,0.12)", color: "#9BB63B" }}>{principle.icon}</div>
                 <div>
-                  <h4 className="font-bold mb-1" style={{ fontFamily: "'Sora', sans-serif", color: "#fff" }}>{item.title}</h4>
-                  <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.70)" }}>{item.desc}</p>
+                  <h3 className="font-bold mb-1" style={{ fontFamily: "'Sora', sans-serif", color: "#F3F4F6" }}>{principle.label}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "#9CA3AF" }}>{principle.desc}</p>
                 </div>
               </div>
             ))}
@@ -430,10 +401,10 @@ export default function About() {
             Whether you are a professional looking to save time, a leader building an AI-ready team, or an organisation developing an AI strategy — MakZeon has a path for you.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/#programs" className="font-bold px-8 py-4 rounded-lg flex items-center gap-2" style={{ background: "#859D30", color: "#fff", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
+            <Link href="/training" className="font-bold px-8 py-4 rounded-lg flex items-center gap-2" style={{ background: "#859D30", color: "#fff", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
               <ArrowRight size={18} /> Explore Programs
             </Link>
-            <Link href="/#community" className="font-bold px-8 py-4 rounded-lg flex items-center gap-2" style={{ background: "rgba(255,255,255,0.08)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.20)", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
+            <Link href="/community" className="font-bold px-8 py-4 rounded-lg flex items-center gap-2" style={{ background: "rgba(255,255,255,0.08)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.20)", fontFamily: "'Sora', sans-serif", textDecoration: "none" }}>
               <Users size={18} /> Join the Community
             </Link>
           </div>

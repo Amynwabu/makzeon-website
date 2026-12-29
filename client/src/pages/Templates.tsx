@@ -181,14 +181,6 @@ export default function Templates() {
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <CardTitle className="text-lg mb-1">{template.title}</CardTitle>
-                        <div className="flex items-center gap-2 mb-2">
-                          <div className="flex items-center gap-1">
-                            <Star className="text-accent fill-accent" size={14} />
-                            <span className="text-sm font-medium">{template.rating}</span>
-                          </div>
-                          <span className="text-sm text-muted-foreground">•</span>
-                          <span className="text-sm text-muted-foreground">{template.users} users</span>
-                        </div>
                       </div>
                       <Badge variant={template.price === "Free" ? "secondary" : "default"}>
                         {template.price}

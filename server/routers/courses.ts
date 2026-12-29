@@ -3,6 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { sql, and, asc, desc, eq } from "drizzle-orm";
 import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
+import { sendCourseEnrolmentEmail } from "../email/transactional";
 import {
   courses,
   courseModules,
@@ -149,6 +150,13 @@ export const coursesRouter = router({
         .set({ enrollmentCount: sql`${courses.enrollmentCount} + 1` })
         .where(eq(courses.id, input.courseId))
         .catch((err) => console.warn("[Courses] Failed to update enrollment count:", err));
+
+      if (ctx.user.email) {
+        const [course] = await db.select({ title: courses.title }).from(courses).where(eq(courses.id, input.courseId)).limit(1);
+        if (course) {
+          void sendCourseEnrolmentEmail({ to: ctx.user.email, name: ctx.user.name, courseTitle: course.title, courseId: input.courseId });
+        }
+      }
 
       return { success: true, alreadyEnrolled: false };
     }),

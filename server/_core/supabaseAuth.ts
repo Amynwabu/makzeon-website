@@ -4,6 +4,7 @@ import * as db from "../db";
 import { getSessionCookieOptions } from "./cookies";
 import { ENV } from "./env";
 import { sdk } from "./sdk";
+import { rateLimitMiddleware } from "./rateLimit";
 
 type SupabaseUser = {
   id: string;
@@ -33,7 +34,7 @@ export const supabaseOpenId = (id: string) => `supabase:${id}`;
  * creating or updating the user record. All other auth checks stay unchanged.
  */
 export function registerSupabaseAuthRoutes(app: Express) {
-  app.post("/api/auth/supabase", async (req: Request, res: Response) => {
+  app.post("/api/auth/supabase", rateLimitMiddleware("signIn"), async (req: Request, res: Response) => {
     const accessToken = typeof req.body?.accessToken === "string" ? req.body.accessToken : "";
     if (!accessToken || accessToken.length > 4096) {
       res.status(400).json({ error: "accessToken is required" });

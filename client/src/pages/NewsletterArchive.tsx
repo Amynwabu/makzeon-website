@@ -1,9 +1,10 @@
+import Honeypot from "@/components/Honeypot";
 /**
  * Newsletter Archive Page — /newsletter/archive
  * Full searchable archive of all newsletter editions
  */
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
@@ -28,8 +29,10 @@ export default function NewsletterArchive() {
   const [email, setEmail] = useState("");
   const [subDone, setSubDone] = useState(false);
 
+  const [hp, setHp] = useState("");
+  const [, navigate] = useLocation();
   const subscribe = trpc.newsletter.subscribe.useMutation({
-    onSuccess: () => { setSubDone(true); setEmail(""); },
+    onSuccess: () => { setSubDone(true); setEmail(""); navigate("/thank-you?type=newsletter"); },
     onError: (err: { message?: string }) => toast.error(err.message || "Subscription failed."),
   });
 
@@ -180,7 +183,7 @@ export default function NewsletterArchive() {
                   <span className="font-semibold text-lg text-white">You're subscribed!</span>
                 </div>
               ) : (
-                <form onSubmit={(e) => { e.preventDefault(); if (email) subscribe.mutate({ email }); }}
+                <form onSubmit={(e) => { e.preventDefault(); if (email) subscribe.mutate({ email, website: hp || undefined }); }}
                   className="flex gap-3">
                   <input
                     type="email" placeholder="Your email address" value={email}
@@ -193,6 +196,7 @@ export default function NewsletterArchive() {
                     style={{ background: "linear-gradient(135deg, #859D30, #859D30)", whiteSpace: "nowrap" }}>
                     {subscribe.isPending ? "..." : "Subscribe"}
                   </button>
+                  <Honeypot value={hp} onChange={setHp} />
                 </form>
               )}
             </div>
