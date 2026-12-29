@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Honeypot from "@/components/Honeypot";
 import { ProductsGrid, UpcomingEvents, VerifiedTestimonials } from "@/components/makzeon/SiteSections";
-import { masterclasses, formatGbp } from "@/lib/makzeon/masterclasses";
+import { masterclasses, formatGbp, formatNgn } from "@/lib/makzeon/masterclasses";
 import { trpc } from "@/lib/trpc";
 
 const helps = [
@@ -143,7 +143,7 @@ export default function Home() {
                 <article key={m.id} className="flex flex-col rounded-xl border border-[#859D30]/20 bg-[#111118] p-6">
                   <h4 className="font-bold text-white">{m.title}</h4>
                   <p className="mt-2 flex-1 text-sm text-slate-400">{m.summary}</p>
-                  <p className="mt-4 text-xs text-slate-500">{m.duration} · {m.format} · from {formatGbp(m.priceGbp)}</p>
+                  <p className="mt-4 text-xs text-slate-500">{m.duration} · {m.format} · {formatGbp(m.priceGbp)} or {formatNgn(m.priceNgn)}</p>
                   <Link href={`/pay?masterclass=${m.id}`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#9BB63B]">Book a place <ArrowRight size={14} /></Link>
                 </article>
               ))}

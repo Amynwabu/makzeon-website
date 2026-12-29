@@ -27,8 +27,8 @@ export const masterclasses: Masterclass[] = [
     duration: "2 hours",
     format: "Live online",
     icon: "Lightbulb",
-    priceGbp: 4900,
-    priceNgn: 3500000,
+    priceGbp: 5000,
+    priceNgn: 7500000,
   },
   {
     id: "build-your-first-ai-agent",
@@ -37,7 +37,7 @@ export const masterclasses: Masterclass[] = [
     duration: "3 hours",
     format: "Live online",
     icon: "Bot",
-    priceGbp: 9900,
+    priceGbp: 5000,
     priceNgn: 7500000,
   },
   {
@@ -47,7 +47,7 @@ export const masterclasses: Masterclass[] = [
     duration: "3 hours",
     format: "Live online",
     icon: "Workflow",
-    priceGbp: 9900,
+    priceGbp: 5000,
     priceNgn: 7500000,
   },
 ];

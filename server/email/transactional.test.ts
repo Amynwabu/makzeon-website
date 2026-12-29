@@ -19,7 +19,7 @@ describe("transactional email rendering", () => {
   });
 
   it("formats minor units as currency", () => {
-    expect(formatMoney(4900, "gbp")).toBe("£49.00");
+    expect(formatMoney(5000, "gbp")).toBe("£50.00");
     expect(formatMoney(7500000, "NGN")).toMatch(/75,000/);
   });
 });

@@ -12,7 +12,7 @@ const MASTERCLASS_TITLE = "Build, Brand & Grow with AI";
 const MASTERCLASS_SUBTITLE = "Transform Your Knowledge into a Business, Brand & Revenue Stream";
 const MASTERCLASS_TIME = "2PM – 4PM Europe/London";
 const MASTERCLASS_DURATION = "2-hour live hands-on session";
-const MASTERCLASS_PRICE = "£50 / ₦50,000";
+const MASTERCLASS_PRICE = "£50 / ₦75,000";
 
 const SESSIONS = [
   {

@@ -66,7 +66,7 @@ function ReserveSeatButton({ className, style }: { className?: string; style?: R
       className={className}
       style={style}
     >
-      {checkout.isPending ? "Redirecting to payment…" : <>Reserve Your Seat — ₦50,000 / £50 <ArrowRight size={18} /></>}
+      {checkout.isPending ? "Redirecting to payment…" : <>Reserve Your Seat — ₦75,000 / £50 <ArrowRight size={18} /></>}
     </button>
   );
 }
@@ -241,7 +241,7 @@ export default function Masterclass() {
               {/* Pricing strip */}
               <div className="flex flex-wrap justify-center gap-4 mt-10">
                 <div className="rounded-2xl px-6 py-4 text-center" style={{ background: "rgba(255,255,255,0.9)", boxShadow: "0 10px 28px rgba(0,0,0,0.08)" }}>
-                  <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: "1.5rem", color: "#859D30" }}>₦50,000</div>
+                  <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: "1.5rem", color: "#859D30" }}>₦75,000</div>
                   <div style={{ fontSize: "0.85rem", color: "#9CA3AF" }}>Nigeria</div>
                 </div>
                 <div className="rounded-2xl px-6 py-4 text-center" style={{ background: "rgba(255,255,255,0.9)", boxShadow: "0 10px 28px rgba(0,0,0,0.08)" }}>
