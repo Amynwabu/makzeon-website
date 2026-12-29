@@ -1,5 +1,5 @@
 import { json, parseCheckout, siteUrl, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
-import { attachProviderSession, createPendingBooking } from "../../server/payments/masterclassBookings";
+import { attachProviderSession, createPendingBooking, markBookingFailed } from "../../server/payments/masterclassBookings";
 
 /** Creates a Stripe Checkout session (GBP), records a pending booking and returns the payment page URL. */
 export const handler = async (event: NetlifyEvent) => {
@@ -16,15 +16,17 @@ export const handler = async (event: NetlifyEvent) => {
   if (typeof checkout === "string") return json(400, { message: checkout });
   const { masterclass, name, email, phone, seats } = checkout;
 
+  let reference: string | null = null;
   try {
     const booking = await createPendingBooking({ masterclass, name, email, phone, seats, provider: "stripe" });
+    reference = booking.reference;
     await syncBookerToReach(checkout);
     const form = new URLSearchParams({
       mode: "payment",
       customer_email: email,
       client_reference_id: booking.reference,
       success_url: `${siteUrl()}/pay/success?provider=stripe&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${siteUrl()}/pay?cancelled=1`,
+      cancel_url: `${siteUrl()}/pay?cancelled=1&reference=${booking.reference}`,
       "line_items[0][quantity]": String(seats),
       "line_items[0][price_data][currency]": "gbp",
       "line_items[0][price_data][unit_amount]": String(masterclass.priceGbp),
@@ -52,6 +54,8 @@ export const handler = async (event: NetlifyEvent) => {
     return json(200, { url: data.url, reference: booking.reference });
   } catch (err) {
     console.error("Stripe checkout failed", err);
-    return json(502, { message: "We could not start the card payment. Please try again or contact info@makzeon.com." });
+    // The registration is kept (marked failed) so the customer can be followed up.
+    if (reference) await markBookingFailed(reference, "failed").catch(() => undefined);
+    return json(502, { message: "We could not start the card payment. Please try again or contact info@makzeon.com.", reference });
   }
 };

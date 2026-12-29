@@ -131,3 +131,37 @@ export function sendTransferInstructions(input: {
     cta: { label: "View payment details", url: `${siteUrl()}/pay/transfer?reference=${input.reference}` },
   });
 }
+
+/**
+ * Sent when the customer asks for it after a payment did not go through: their registration is
+ * kept, and the email gives them a one-click way back to finish, plus other ways to pay.
+ */
+export function sendPaymentIssueEmail(input: {
+  to: string;
+  name: string;
+  masterclassTitle: string;
+  masterclassId: string;
+  seats: number;
+  amount: number;
+  currency: string;
+  reference: string;
+  when?: string | null;
+}) {
+  return sendTransactional({
+    to: input.to,
+    subject: `Your payment for ${input.masterclassTitle} didn't go through`,
+    heading: `We've saved your registration, ${firstName(input.name)}`,
+    paragraphs: [
+      `Your payment for ${input.masterclassTitle} wasn't completed, so you haven't been charged. Your registration is saved, and you can finish booking whenever you're ready.`,
+      "If your card was declined, you can try again, pay with PayPal, or pay by bank transfer if it's available. If money did leave your account, please don't pay again — reply to this email with your reference and we'll sort it out.",
+    ],
+    details: [
+      ["Masterclass", input.masterclassTitle],
+      ...(input.when ? ([["When", input.when]] as Array<[string, string]>) : []),
+      ["Seats", String(input.seats)],
+      ["Amount", formatMoney(input.amount, input.currency)],
+      ["Your reference", input.reference],
+    ],
+    cta: { label: "Finish my booking", url: `${siteUrl()}/pay?masterclass=${encodeURIComponent(input.masterclassId)}` },
+  });
+}

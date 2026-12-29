@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { Building, CalendarDays, CheckCircle2, Clock3, CreditCard, Landmark, Wallet, Loader2, Lock, Minus, Monitor, Plus } from "lucide-react";
 import PageHero from "@/components/makzeon/PageHero";
+import PaymentIssuePanel from "@/components/makzeon/PaymentIssuePanel";
 import FadeUp from "@/components/makzeon/FadeUp";
 import { getIcon } from "@/lib/makzeon/icons";
 import { formatGbp, formatNgn, formatSessionDates, formatSessionTime, masterclasses, MAX_SEATS } from "@/lib/makzeon/masterclasses";
@@ -53,7 +54,11 @@ export default function Payment() {
   const [phone, setPhone] = useState("");
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(cancelled ? "Payment was cancelled. You have not been charged." : null);
+  const [error, setError] = useState<string | null>(cancelled && !query.get("reference") ? "Payment was cancelled. You have not been charged." : null);
+  // A saved registration whose payment didn't go through: offers the follow-up email.
+  const [issue, setIssue] = useState<{ reference: string; reason: "cancelled" | "failed" } | null>(
+    cancelled && query.get("reference") ? { reference: query.get("reference")!, reason: "cancelled" } : null,
+  );
 
   const selected = masterclasses.find((m) => m.id === selectedId) ?? masterclasses[0];
   const total = current.currency === "GBP" ? formatGbp(selected.priceGbp * seats) : formatNgn(selected.priceNgn * seats);
@@ -82,7 +87,8 @@ export default function Payment() {
           ...(isTransfer ? { currency: current.currency } : {}),
         }),
       });
-      const data = (await response.json().catch(() => ({}))) as { url?: string; message?: string };
+      const data = (await response.json().catch(() => ({}))) as { url?: string; message?: string; reference?: string | null };
+      if (!response.ok && data.reference) setIssue({ reference: data.reference, reason: "failed" });
       if (!response.ok || !data.url) throw new Error(data.message || "We could not start the payment. Please try again.");
       if (isTransfer) navigate(data.url);
       else window.location.assign(data.url);
@@ -249,6 +255,12 @@ export default function Payment() {
                 <span className="text-slate-300">Total</span>
                 <span className="text-2xl font-extrabold text-white">{total}</span>
               </div>
+
+              {issue && (
+                <div className="mt-4">
+                  <PaymentIssuePanel key={issue.reference} reference={issue.reference} reason={issue.reason} />
+                </div>
+              )}
 
               {error && (
                 <p role="alert" className="mt-4 border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
