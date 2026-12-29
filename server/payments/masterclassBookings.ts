@@ -1,11 +1,26 @@
 import { randomBytes } from "node:crypto";
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, isNull, ne } from "drizzle-orm";
 import { masterclassBookings, users } from "../../drizzle/schema";
 import { getDb } from "../db";
 import { findMasterclass, formatSessionDates, formatSessionTime, type Masterclass } from "../../client/src/lib/makzeon/masterclasses";
 import { formatMoney, sendTransactional, siteUrl } from "../email/transactional";
 
-export type Provider = "stripe" | "paystack";
+export type Provider = "stripe" | "paystack" | "paypal" | "bank_transfer";
+export type Currency = "GBP" | "NGN";
+
+/** Stripe and PayPal charge in pounds, Paystack in naira; a bank transfer can be either. */
+export function currencyFor(provider: Provider, requested?: Currency): Currency {
+  if (provider === "paystack") return "NGN";
+  if (provider === "bank_transfer") return requested ?? "GBP";
+  return "GBP";
+}
+
+/** Short reference customers can type into a bank transfer (UK references allow 18 characters). */
+export function transferReference() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = randomBytes(8);
+  return `MZ${Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("")}`;
+}
 
 export function newReference() {
   return `mz_${Date.now().toString(36)}_${randomBytes(6).toString("hex")}`;
@@ -19,12 +34,13 @@ export async function createPendingBooking(input: {
   phone?: string | null;
   seats: number;
   provider: Provider;
+  currency?: Currency;
 }) {
   const db = await getDb();
   if (!db) throw new Error("Database unavailable");
-  const currency = input.provider === "stripe" ? "GBP" : "NGN";
-  const unit = input.provider === "stripe" ? input.masterclass.priceGbp : input.masterclass.priceNgn;
-  const reference = newReference();
+  const currency = currencyFor(input.provider, input.currency);
+  const unit = currency === "GBP" ? input.masterclass.priceGbp : input.masterclass.priceNgn;
+  const reference = input.provider === "bank_transfer" ? transferReference() : newReference();
   const [existingUser] = await db.select({ id: users.id }).from(users).where(eq(users.email, input.email.toLowerCase())).limit(1);
   await db.insert(masterclassBookings).values({
     reference,
@@ -111,4 +127,30 @@ export async function markBookingFailed(reference: string, status: "failed" | "c
     .update(masterclassBookings)
     .set({ status })
     .where(and(eq(masterclassBookings.reference, reference), eq(masterclassBookings.status, "pending")));
+}
+
+export async function findBooking(reference: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+  const [booking] = await db.select().from(masterclassBookings).where(eq(masterclassBookings.reference, reference)).limit(1);
+  return booking ?? null;
+}
+
+/** Records that a bank-transfer customer says they have sent the money (first time only). */
+export async function markTransferReported(reference: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+  const updated = await db
+    .update(masterclassBookings)
+    .set({ transferReportedAt: new Date() })
+    .where(
+      and(
+        eq(masterclassBookings.reference, reference),
+        eq(masterclassBookings.provider, "bank_transfer"),
+        eq(masterclassBookings.status, "pending"),
+        isNull(masterclassBookings.transferReportedAt),
+      ),
+    )
+    .returning({ id: masterclassBookings.id });
+  return updated.length > 0;
 }

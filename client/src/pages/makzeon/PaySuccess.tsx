@@ -16,12 +16,13 @@ export default function PaymentSuccess() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const provider = params.get("provider");
-    const ref = provider === "stripe" ? params.get("session_id") : (params.get("reference") || params.get("trxref"));
+    const refParam = provider === "stripe" ? "session_id" : provider === "paypal" ? "token" : "reference";
+    const ref = provider === "stripe" ? params.get("session_id") : provider === "paypal" ? params.get("token") : (params.get("reference") || params.get("trxref"));
     if (!provider || !ref) {
       setState("unconfirmed");
       return;
     }
-    const query = new URLSearchParams({ provider, [provider === "stripe" ? "session_id" : "reference"]: ref });
+    const query = new URLSearchParams({ provider, [refParam]: ref });
     fetch(`/api/pay/verify?${query}`)
       .then((r) => r.json() as Promise<Result>)
       .then((data) => {

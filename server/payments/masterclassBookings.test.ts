@@ -71,3 +71,21 @@ describe.skipIf(!hasTestDatabase)("masterclass bookings (database)", () => {
     expect(row.status).toBe("paid");
   });
 });
+
+describe.skipIf(!hasTestDatabase)("bank transfer bookings (database)", () => {
+  it("uses a short reference, the chosen currency, and records the customer's 'I've paid' once", async () => {
+    const { markTransferReported } = await import("./masterclassBookings");
+    const masterclass = findMasterclass("idea-to-income")!;
+    const booking = await createPendingBooking({ masterclass, name: "Transfer Tester", email: "transfer@example.com", seats: 1, provider: "bank_transfer", currency: "NGN" });
+    created.push(booking.reference);
+    expect(booking.reference).toMatch(/^MZ[A-Z2-9]{8}$/);
+    expect(booking.currency).toBe("NGN");
+    expect(booking.amount).toBe(masterclass.priceNgn);
+    expect(await markTransferReported(booking.reference)).toBe(true);
+    expect(await markTransferReported(booking.reference)).toBe(false);
+    vi.mocked(sendTransactional).mockClear();
+    const paid = await markBookingPaid({ reference: booking.reference, provider: "bank_transfer", amount: booking.amount, currency: "NGN", providerPaymentId: "manual" });
+    expect(paid.status).toBe("paid");
+    expect(sendTransactional).toHaveBeenCalledTimes(1);
+  });
+});

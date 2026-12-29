@@ -1,5 +1,6 @@
 import { json, type NetlifyEvent } from "../lib/payments";
-import { markBookingPaid } from "../../server/payments/masterclassBookings";
+import { findBooking, markBookingPaid } from "../../server/payments/masterclassBookings";
+import { capturePaypalOrder, isPaypalConfigured } from "../../server/payments/paypal";
 import { findMasterclass } from "../../client/src/lib/makzeon/masterclasses";
 
 /**
@@ -66,6 +67,26 @@ export const handler = async (event: NetlifyEvent) => {
         email: p.data.customer?.email ?? null,
         amount: p.data.amount ?? null,
         currency: p.data.currency ?? null,
+      });
+    }
+
+    // PayPal sends the customer back with ?token=<order ID>; capturing takes the money.
+    if (q.provider === "paypal" && q.token) {
+      if (!/^[A-Z0-9]{5,40}$/.test(q.token)) return json(400, { paid: false, message: "Invalid PayPal reference." });
+      if (!isPaypalConfigured()) return json(503, { message: "PayPal is not set up." });
+      const result = await capturePaypalOrder(q.token);
+      const outcome =
+        result.completed && result.reference && result.amount != null && result.currency
+          ? await markBookingPaid({ reference: result.reference, provider: "paypal", amount: result.amount, currency: result.currency, providerPaymentId: result.captureId })
+          : null;
+      const booking = result.reference ? await findBooking(result.reference) : null;
+      return json(200, {
+        paid: Boolean(outcome && (outcome.status === "paid" || outcome.status === "already_paid")),
+        reference: result.reference,
+        masterclass: booking?.masterclassTitle ?? null,
+        email: booking?.email ?? null,
+        amount: result.amount,
+        currency: result.currency,
       });
     }
 

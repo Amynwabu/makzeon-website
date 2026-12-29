@@ -56,6 +56,27 @@ async function startServer() {
   );
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
+    // Locally, serve the /api/pay/* Netlify functions too, so the booking page works with `pnpm dev`.
+    const payFunctions: Record<string, string> = {
+      stripe: "masterclass-stripe-checkout",
+      paystack: "masterclass-paystack-checkout",
+      paypal: "masterclass-paypal-checkout",
+      transfer: "masterclass-bank-transfer",
+      options: "masterclass-payment-options",
+      verify: "masterclass-payment-verify",
+    };
+    app.all("/api/pay/:name", async (req, res) => {
+      const file = payFunctions[req.params.name];
+      if (!file) return res.status(404).json({ message: "Not found" });
+      const { handler } = await import(`../../netlify/functions/${file}.ts`);
+      const result = await handler({
+        httpMethod: req.method,
+        body: req.method === "GET" ? null : JSON.stringify(req.body ?? {}),
+        headers: req.headers as Record<string, string>,
+        queryStringParameters: req.query as Record<string, string>,
+      });
+      res.status(result.statusCode).set(result.headers ?? {}).send(result.body);
+    });
     await setupVite(app, server);
   } else {
     serveStatic(app);

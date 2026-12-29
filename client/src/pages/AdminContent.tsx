@@ -226,8 +226,17 @@ function ProductsTab() {
 }
 
 function BookingsTab() {
-  const [status, setStatus] = useState<"" | "pending" | "paid" | "failed" | "cancelled">("paid");
+  const [status, setStatus] = useState<"" | "pending" | "paid" | "failed" | "cancelled">("");
   const list = trpc.site.adminBookings.useQuery(status ? { status } : undefined);
+  const utils = trpc.useUtils();
+  const markPaid = trpc.site.markBookingPaid.useMutation({
+    onSuccess: async (result) => {
+      toast.success(result.status === "already_paid" ? "This booking was already paid." : "Marked as paid. The confirmation email has been sent.");
+      await utils.site.adminBookings.invalidate();
+    },
+    onError: (error) => toast.error(error.message),
+  });
+  const providerLabel: Record<string, string> = { stripe: "Stripe", paystack: "Paystack", paypal: "PayPal", bank_transfer: "Bank transfer" };
   return (
     <Card>
       <CardHeader>
@@ -240,7 +249,7 @@ function BookingsTab() {
       </CardHeader>
       <CardContent className="overflow-x-auto">
         <Table>
-          <TableHeader><TableRow><TableHead>Date</TableHead><TableHead>Customer</TableHead><TableHead>Masterclass</TableHead><TableHead>Seats</TableHead><TableHead>Amount</TableHead><TableHead>Status</TableHead><TableHead>Email sent</TableHead></TableRow></TableHeader>
+          <TableHeader><TableRow><TableHead>Date</TableHead><TableHead>Customer</TableHead><TableHead>Masterclass</TableHead><TableHead>Seats</TableHead><TableHead>Amount</TableHead><TableHead>Status</TableHead><TableHead>Email sent</TableHead><TableHead></TableHead></TableRow></TableHeader>
           <TableBody>
             {(list.data ?? []).map(b => (
               <TableRow key={b.id}>
@@ -248,9 +257,29 @@ function BookingsTab() {
                 <TableCell>{b.name}<div className="text-xs text-muted-foreground">{b.email}</div></TableCell>
                 <TableCell>{b.masterclassTitle}<div className="text-xs text-muted-foreground">{b.reference}</div></TableCell>
                 <TableCell>{b.seats}</TableCell>
-                <TableCell>{money(b.amount, b.currency)} <span className="text-xs text-muted-foreground">({b.provider})</span></TableCell>
-                <TableCell><Badge variant={b.status === "paid" ? "default" : "secondary"}>{b.status}</Badge></TableCell>
+                <TableCell>{money(b.amount, b.currency)} <span className="text-xs text-muted-foreground">({providerLabel[b.provider] ?? b.provider})</span></TableCell>
+                <TableCell>
+                  <Badge variant={b.status === "paid" ? "default" : "secondary"}>{b.status}</Badge>
+                  {b.provider === "bank_transfer" && b.status === "pending" && b.transferReportedAt && (
+                    <div className="mt-1 text-xs text-amber-600">Customer says sent {new Date(b.transferReportedAt).toLocaleDateString("en-GB")}</div>
+                  )}
+                </TableCell>
                 <TableCell>{b.confirmationEmailSentAt ? "Yes" : "—"}</TableCell>
+                <TableCell>
+                  {b.provider === "bank_transfer" && b.status === "pending" && (
+                    <Button
+                      size="sm"
+                      disabled={markPaid.isPending}
+                      onClick={() => {
+                        if (window.confirm(`Only confirm once ${money(b.amount, b.currency)} with reference ${b.reference} is in the bank account. Mark as paid and email ${b.email}?`)) {
+                          markPaid.mutate({ reference: b.reference });
+                        }
+                      }}
+                    >
+                      Mark as paid
+                    </Button>
+                  )}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

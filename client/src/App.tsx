@@ -13,6 +13,7 @@ import MzTraining from "./pages/makzeon/Training";
 import MzWorkshops from "./pages/makzeon/Workshops";
 import MzPay from "./pages/makzeon/Pay";
 import MzPaySuccess from "./pages/makzeon/PaySuccess";
+import MzPayTransfer from "./pages/makzeon/PayTransfer";
 import Resources from "./pages/Resources";
 import Blog from "./pages/Blog";
 import AIGuides from "./pages/AIGuides";
@@ -72,6 +73,7 @@ function Router() {
       <Route path={"/workshops"}>{() => <MzLayout><MzWorkshops /></MzLayout>}</Route>
       <Route path={"/pay"}>{() => <MzLayout><MzPay /></MzLayout>}</Route>
       <Route path={"/pay/success"}>{() => <MzLayout><MzPaySuccess /></MzLayout>}</Route>
+      <Route path={"/pay/transfer"}>{() => <MzLayout><MzPayTransfer /></MzLayout>}</Route>
       <Route path={"/contact"} component={Contact} />
 
       {/* Resources & Content */}

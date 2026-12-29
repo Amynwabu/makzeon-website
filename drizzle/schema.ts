@@ -792,7 +792,7 @@ export const masterclassBookings = pgTable("masterclass_bookings", {
   email: varchar("email", { length: 320 }).notNull(),
   phone: varchar("phone", { length: 40 }),
   seats: integer("seats").default(1).notNull(),
-  provider: text("provider", { enum: ["stripe", "paystack"] }).notNull(),
+  provider: text("provider", { enum: ["stripe", "paystack", "paypal", "bank_transfer"] }).notNull(),
   currency: varchar("currency", { length: 3 }).notNull(),
   amount: integer("amount").notNull(),
   status: text("status", { enum: ["pending", "paid", "failed", "cancelled"] }).default("pending").notNull(),
@@ -800,6 +800,8 @@ export const masterclassBookings = pgTable("masterclass_bookings", {
   providerPaymentId: varchar("providerPaymentId", { length: 255 }),
   userId: integer("userId").references(() => users.id, { onDelete: "set null" }),
   confirmationEmailSentAt: ts("confirmationEmailSentAt"),
+  /** Bank transfer: when the customer told us they had sent the money. */
+  transferReportedAt: ts("transferReportedAt"),
   paidAt: ts("paidAt"),
   createdAt: ts("createdAt").defaultNow().notNull(),
   updatedAt: ts("updatedAt").defaultNow().$onUpdate(() => new Date()).notNull(),

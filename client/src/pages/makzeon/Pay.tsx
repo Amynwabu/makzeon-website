@@ -1,23 +1,52 @@
-import { useState } from "react";
-import { CalendarDays, CheckCircle2, Clock3, CreditCard, Landmark, Loader2, Lock, Minus, Monitor, Plus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useLocation } from "wouter";
+import { Building, CalendarDays, CheckCircle2, Clock3, CreditCard, Landmark, Wallet, Loader2, Lock, Minus, Monitor, Plus } from "lucide-react";
 import PageHero from "@/components/makzeon/PageHero";
 import FadeUp from "@/components/makzeon/FadeUp";
 import { getIcon } from "@/lib/makzeon/icons";
 import { formatGbp, formatNgn, formatSessionDates, formatSessionTime, masterclasses, MAX_SEATS } from "@/lib/makzeon/masterclasses";
 
-type Provider = "stripe" | "paystack";
+type Method = "stripe" | "paystack" | "paypal" | "transfer-gbp" | "transfer-ngn";
+type Options = { stripe: boolean; paystack: boolean; paypal: boolean; transferGbp: boolean; transferNgn: boolean };
 
-const providers: { id: Provider; label: string; detail: string; icon: typeof CreditCard }[] = [
-  { id: "stripe", label: "Pay in GBP (£)", detail: "Card, Apple Pay or Google Pay via Stripe", icon: CreditCard },
-  { id: "paystack", label: "Pay in Naira (₦)", detail: "Card, bank transfer or USSD via Paystack", icon: Landmark },
+const methods: { id: Method; label: string; detail: string; icon: typeof CreditCard; currency: "GBP" | "NGN"; option: keyof Options }[] = [
+  { id: "stripe", label: "Card in GBP (£)", detail: "Card, Apple Pay or Google Pay via Stripe", icon: CreditCard, currency: "GBP", option: "stripe" },
+  { id: "paypal", label: "PayPal (£)", detail: "Pay with your PayPal account or a card through PayPal", icon: Wallet, currency: "GBP", option: "paypal" },
+  { id: "paystack", label: "Pay in Naira (₦)", detail: "Card, bank transfer or USSD via Paystack", icon: Landmark, currency: "NGN", option: "paystack" },
+  { id: "transfer-gbp", label: "Bank transfer (£, UK bank)", detail: "We'll show our bank details and a reference to quote", icon: Building, currency: "GBP", option: "transferGbp" },
+  { id: "transfer-ngn", label: "Bank transfer (₦, Nigerian bank)", detail: "We'll show our bank details and a reference to quote", icon: Building, currency: "NGN", option: "transferNgn" },
 ];
+
+const finishText: Record<Method, string> = {
+  stripe: "You'll finish paying on Stripe's secure page. MakZeon never sees your card details.",
+  paypal: "You'll finish paying on PayPal's secure page.",
+  paystack: "You'll finish paying on Paystack's secure page. MakZeon never sees your card details.",
+  "transfer-gbp": "Next, you'll see our bank details. Your seat is held while we wait for the transfer.",
+  "transfer-ngn": "Next, you'll see our bank details. Your seat is held while we wait for the transfer.",
+};
 
 export default function Payment() {
   const query = new URLSearchParams(window.location.search);
   const cancelled = query.has("cancelled");
   const requested = masterclasses.find((m) => m.id === query.get("masterclass"));
   const [selectedId, setSelectedId] = useState(requested?.id ?? masterclasses[0].id);
-  const [provider, setProvider] = useState<Provider>("stripe");
+  const [method, setMethod] = useState<Method>("stripe");
+  const [options, setOptions] = useState<Options | null>(null);
+  const [, navigate] = useLocation();
+
+  useEffect(() => {
+    fetch("/api/pay/options")
+      .then((r) => (r.ok ? (r.json() as Promise<Options>) : Promise.reject()))
+      .then((o) => {
+        setOptions(o);
+        const first = methods.find((m) => o[m.option]);
+        if (first) setMethod(first.id);
+      })
+      .catch(() => setOptions({ stripe: true, paystack: true, paypal: false, transferGbp: false, transferNgn: false }));
+  }, []);
+
+  const available = options ? methods.filter((m) => options[m.option]) : [];
+  const current = methods.find((m) => m.id === method) ?? methods[0];
   const [seats, setSeats] = useState(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -27,7 +56,8 @@ export default function Payment() {
   const [error, setError] = useState<string | null>(cancelled ? "Payment was cancelled. You have not been charged." : null);
 
   const selected = masterclasses.find((m) => m.id === selectedId) ?? masterclasses[0];
-  const total = provider === "stripe" ? formatGbp(selected.priceGbp * seats) : formatNgn(selected.priceNgn * seats);
+  const total = current.currency === "GBP" ? formatGbp(selected.priceGbp * seats) : formatNgn(selected.priceNgn * seats);
+  const isTransfer = method === "transfer-gbp" || method === "transfer-ngn";
 
   async function handlePay(e: React.FormEvent) {
     e.preventDefault();
@@ -38,14 +68,24 @@ export default function Payment() {
 
     setBusy(true);
     try {
-      const response = await fetch(`/api/pay/${provider}`, {
+      const endpoint = isTransfer ? "transfer" : method;
+      const response = await fetch(`/api/pay/${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ masterclassId: selected.id, name: name.trim(), email: email.trim(), phone: phone.trim() || undefined, marketingOptIn, seats }),
+        body: JSON.stringify({
+          masterclassId: selected.id,
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim() || undefined,
+          marketingOptIn,
+          seats,
+          ...(isTransfer ? { currency: current.currency } : {}),
+        }),
       });
       const data = (await response.json().catch(() => ({}))) as { url?: string; message?: string };
       if (!response.ok || !data.url) throw new Error(data.message || "We could not start the payment. Please try again.");
-      window.location.assign(data.url);
+      if (isTransfer) navigate(data.url);
+      else window.location.assign(data.url);
     } catch (err) {
       setError(err instanceof Error ? err.message : "We could not start the payment. Please try again.");
       setBusy(false);
@@ -61,7 +101,7 @@ export default function Payment() {
             Reserve your seat. <span className="text-gradient">Pay securely.</span>
           </>
         }
-        intro="Choose a masterclass, then pay in pounds with Stripe or in naira with Paystack. You'll get a payment receipt straight away, and we'll email your joining details before the session."
+        intro="Choose a masterclass, then pay by card, PayPal or bank transfer, in pounds or naira. We'll email your confirmation and joining details before the session."
       />
 
       <section className="pb-24">
@@ -176,15 +216,21 @@ export default function Payment() {
 
               <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mt-8 mb-4">3 · How you'd like to pay</div>
               <div className="grid gap-3" role="radiogroup" aria-label="Payment method">
-                {providers.map((p) => {
-                  const active = p.id === provider;
+                {options === null && <p className="text-sm text-slate-400">Loading payment options…</p>}
+                {options !== null && available.length === 0 && (
+                  <p className="border border-[#859D30]/20 p-4 text-sm text-slate-300">
+                    Online payment is being set up. To book now, email <a className="text-[#9BB63B] underline" href="mailto:info@makzeon.com">info@makzeon.com</a> and we'll reserve your seat.
+                  </p>
+                )}
+                {available.map((p) => {
+                  const active = p.id === method;
                   return (
                     <button
                       key={p.id}
                       type="button"
                       role="radio"
                       aria-checked={active}
-                      onClick={() => setProvider(p.id)}
+                      onClick={() => setMethod(p.id)}
                       className={`flex items-center gap-4 border p-4 text-left transition-colors ${
                         active ? "border-[#859D30] bg-[#859D30]/10" : "border-[#859D30]/15 hover:border-[#859D30]/50"
                       }`}
@@ -212,15 +258,15 @@ export default function Payment() {
 
               <button
                 type="submit"
-                disabled={busy}
-                data-track={`pay-${provider}`}
+                disabled={busy || available.length === 0}
+                data-track={`pay-${method}`}
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-[#859D30] px-7 py-4 font-bold uppercase tracking-wide text-[#07100B] blue-glow transition-colors hover:bg-[#9BB63B] disabled:cursor-wait disabled:opacity-70"
               >
                 {busy ? <Loader2 size={18} className="animate-spin" /> : <Lock size={16} />}
-                {busy ? "Opening secure checkout…" : `Pay ${total}`}
+                {busy ? (isTransfer ? "Reserving your seat…" : "Opening secure checkout…") : isTransfer ? `Reserve and pay ${total} by transfer` : `Pay ${total}`}
               </button>
               <p className="mt-4 text-center text-sm text-slate-500">
-                You'll finish paying on {provider === "stripe" ? "Stripe" : "Paystack"}'s secure page. MakZeon never sees your card details.
+                {finishText[method]}
               </p>
             </div>
           </FadeUp>
