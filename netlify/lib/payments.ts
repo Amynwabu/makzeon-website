@@ -71,3 +71,48 @@ export async function syncBookerToReach(checkout: CheckoutRequest) {
     note: `Started booking ${checkout.masterclass.title} on makzeon.com`,
   });
 }
+
+export type BankDetails = { currency: "GBP" | "NGN"; lines: Array<[label: string, value: string]> };
+
+/**
+ * Bank details shown to customers who choose to pay by transfer. They live in Netlify
+ * environment variables, not in the code:
+ *   UK (pounds):    BANK_GBP_ACCOUNT_NAME, BANK_GBP_SORT_CODE, BANK_GBP_ACCOUNT_NUMBER, optional BANK_GBP_BANK_NAME, BANK_GBP_IBAN
+ *   Nigeria (naira): BANK_NGN_ACCOUNT_NAME, BANK_NGN_BANK_NAME, BANK_NGN_ACCOUNT_NUMBER
+ */
+export function bankDetails(currency: "GBP" | "NGN"): BankDetails | null {
+  const e = process.env;
+  if (currency === "GBP") {
+    if (!e.BANK_GBP_ACCOUNT_NAME || !e.BANK_GBP_SORT_CODE || !e.BANK_GBP_ACCOUNT_NUMBER) return null;
+    return {
+      currency,
+      lines: [
+        ["Account name", e.BANK_GBP_ACCOUNT_NAME],
+        ...(e.BANK_GBP_BANK_NAME ? ([["Bank", e.BANK_GBP_BANK_NAME]] as Array<[string, string]>) : []),
+        ["Sort code", e.BANK_GBP_SORT_CODE],
+        ["Account number", e.BANK_GBP_ACCOUNT_NUMBER],
+        ...(e.BANK_GBP_IBAN ? ([["IBAN", e.BANK_GBP_IBAN]] as Array<[string, string]>) : []),
+      ],
+    };
+  }
+  if (!e.BANK_NGN_ACCOUNT_NAME || !e.BANK_NGN_BANK_NAME || !e.BANK_NGN_ACCOUNT_NUMBER) return null;
+  return {
+    currency,
+    lines: [
+      ["Account name", e.BANK_NGN_ACCOUNT_NAME],
+      ["Bank", e.BANK_NGN_BANK_NAME],
+      ["Account number", e.BANK_NGN_ACCOUNT_NUMBER],
+    ],
+  };
+}
+
+/** Which payment methods are switched on, so the booking page only offers those. */
+export function paymentOptions() {
+  return {
+    stripe: Boolean(process.env.STRIPE_SECRET_KEY),
+    paystack: Boolean(process.env.PAYSTACK_SECRET_KEY),
+    paypal: Boolean(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET),
+    transferGbp: bankDetails("GBP") !== null,
+    transferNgn: bankDetails("NGN") !== null,
+  };
+}

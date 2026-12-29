@@ -1,3 +1,4 @@
+import { markBookingPaid } from "../payments/masterclassBookings";
 import { syncReachContact } from "../integrations/hostingerReach";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
@@ -214,6 +215,19 @@ export const siteRouter = router({
       .orderBy(desc(productWaitlist.createdAt))
   ),
 
+  /** Confirms a bank-transfer booking once the money is in the account; sends the confirmation email. */
+  markBookingPaid: adminProcedure
+    .input(z.object({ reference: z.string().min(1).max(100) }))
+    .mutation(async ({ input }) => {
+      const database = await db();
+      const [booking] = await database.select().from(masterclassBookings).where(eq(masterclassBookings.reference, input.reference)).limit(1);
+      if (!booking) throw new TRPCError({ code: "NOT_FOUND", message: "Booking not found" });
+      if (booking.provider !== "bank_transfer") {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Only bank-transfer bookings are confirmed by hand; card and PayPal payments confirm themselves." });
+      }
+      const result = await markBookingPaid({ reference: booking.reference, provider: "bank_transfer", amount: booking.amount, currency: booking.currency, providerPaymentId: "manual" });
+      return { status: result.status };
+    }),
   adminBookings: adminProcedure
     .input(z.object({ status: z.enum(["pending", "paid", "failed", "cancelled"]).optional() }).optional())
     .query(async ({ input }) => {

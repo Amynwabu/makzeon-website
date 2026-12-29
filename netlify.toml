@@ -26,6 +26,24 @@
   force = true
 
 [[redirects]]
+  from = "/api/pay/paypal"
+  to = "/.netlify/functions/masterclass-paypal-checkout"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pay/transfer"
+  to = "/.netlify/functions/masterclass-bank-transfer"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pay/options"
+  to = "/.netlify/functions/masterclass-payment-options"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/pay/verify"
   to = "/.netlify/functions/masterclass-payment-verify"
   status = 200

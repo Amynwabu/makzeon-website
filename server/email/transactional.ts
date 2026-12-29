@@ -102,3 +102,32 @@ export function sendConsultationAcknowledgement(input: { to: string; name: strin
     cta: { label: "Explore our services", url: `${siteUrl()}/services` },
   });
 }
+
+/** Tells a customer how to pay by bank transfer, with the amount and the reference to quote. */
+export function sendTransferInstructions(input: {
+  to: string;
+  name: string;
+  masterclass: { title: string; sessions: string[] };
+  seats: number;
+  amount: number;
+  currency: string;
+  reference: string;
+  bank: Array<[string, string]>;
+}) {
+  return sendTransactional({
+    to: input.to,
+    subject: `How to pay for ${input.masterclass.title}`,
+    heading: `Your seat is reserved, ${firstName(input.name)}`,
+    paragraphs: [
+      `To confirm your place on ${input.masterclass.title}, please send the amount below by bank transfer and use your booking reference as the payment reference.`,
+      "We'll email your confirmation as soon as the money arrives. Transfers usually reach us within one working day.",
+    ],
+    details: [
+      ["Amount", formatMoney(input.amount, input.currency)],
+      ["Payment reference", input.reference],
+      ["Seats", String(input.seats)],
+      ...input.bank,
+    ],
+    cta: { label: "View payment details", url: `${siteUrl()}/pay/transfer?reference=${input.reference}` },
+  });
+}
