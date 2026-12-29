@@ -115,12 +115,12 @@ export default function PayTransfer() {
                 {details.bank ? (
                   details.bank.map(([label, value]) => <CopyRow key={label} label={label} value={value} />)
                 ) : (
-                  <p className="py-4 text-sm text-amber-300">Bank details are being updated. Please email info@makzeon.com and we'll send them to you.</p>
+                  <p className="py-4 text-sm text-slate-300">We'll email our bank details to you within one working day. Please quote your reference when you pay.</p>
                 )}
               </div>
 
               <ol className="mt-6 list-decimal space-y-1 pl-5 text-sm text-slate-400">
-                <li>Open your banking app and make a transfer to the account above.</li>
+                <li>{details.bank ? "Open your banking app and make a transfer to the account above." : "When our bank details arrive by email, make the transfer from your banking app."}</li>
                 <li>Enter <strong className="text-slate-200">{details.reference}</strong> as the payment reference.</li>
                 <li>Press the button below once you've sent it. We'll email your confirmation when the money arrives, usually within one working day.</li>
               </ol>

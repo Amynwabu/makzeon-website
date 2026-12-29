@@ -14,16 +14,16 @@ const methods: { id: Method; label: string; detail: string; icon: typeof CreditC
   { id: "stripe", label: "Card in GBP (£)", detail: "Card, Apple Pay or Google Pay via Stripe", icon: CreditCard, currency: "GBP", option: "stripe" },
   { id: "paypal", label: "PayPal (£)", detail: "Pay with your PayPal account or a card through PayPal", icon: Wallet, currency: "GBP", option: "paypal" },
   { id: "paystack", label: "Pay in Naira (₦)", detail: "Card, bank transfer or USSD via Paystack", icon: Landmark, currency: "NGN", option: "paystack" },
-  { id: "transfer-gbp", label: "Bank transfer (£, UK bank)", detail: "We'll show our bank details and a reference to quote", icon: Building, currency: "GBP", option: "transferGbp" },
-  { id: "transfer-ngn", label: "Bank transfer (₦, Nigerian bank)", detail: "We'll show our bank details and a reference to quote", icon: Building, currency: "NGN", option: "transferNgn" },
+  { id: "transfer-gbp", label: "Bank transfer (UK bank)", detail: "Reserve now; we'll give you our bank details and a reference to quote", icon: Building, currency: "GBP", option: "transferGbp" },
+  { id: "transfer-ngn", label: "Bank transfer (Nigerian bank)", detail: "Reserve now; we'll give you our bank details and a reference to quote", icon: Building, currency: "NGN", option: "transferNgn" },
 ];
 
 const finishText: Record<Method, string> = {
   stripe: "You'll finish paying on Stripe's secure page. MakZeon never sees your card details.",
   paypal: "You'll finish paying on PayPal's secure page.",
   paystack: "You'll finish paying on Paystack's secure page. MakZeon never sees your card details.",
-  "transfer-gbp": "Next, you'll see our bank details. Your seat is held while we wait for the transfer.",
-  "transfer-ngn": "Next, you'll see our bank details. Your seat is held while we wait for the transfer.",
+  "transfer-gbp": "Your seat is held while we wait for the transfer. We'll email you your payment reference and our bank details.",
+  "transfer-ngn": "Your seat is held while we wait for the transfer. We'll email you your payment reference and our bank details.",
 };
 
 export default function Payment() {
@@ -31,22 +31,26 @@ export default function Payment() {
   const cancelled = query.has("cancelled");
   const requested = masterclasses.find((m) => m.id === query.get("masterclass"));
   const [selectedId, setSelectedId] = useState(requested?.id ?? masterclasses[0].id);
-  const [method, setMethod] = useState<Method>("stripe");
+  const [currency, setCurrency] = useState<"GBP" | "NGN">(query.get("currency") === "NGN" ? "NGN" : "GBP");
+  const [method, setMethod] = useState<Method>("transfer-gbp");
   const [options, setOptions] = useState<Options | null>(null);
   const [, navigate] = useLocation();
 
   useEffect(() => {
     fetch("/api/pay/options")
       .then((r) => (r.ok ? (r.json() as Promise<Options>) : Promise.reject()))
-      .then((o) => {
-        setOptions(o);
-        const first = methods.find((m) => o[m.option]);
-        if (first) setMethod(first.id);
-      })
-      .catch(() => setOptions({ stripe: true, paystack: true, paypal: false, transferGbp: false, transferNgn: false }));
+      .then((o) => setOptions(o))
+      .catch(() => setOptions({ stripe: false, paystack: false, paypal: false, transferGbp: false, transferNgn: false }));
   }, []);
 
-  const available = options ? methods.filter((m) => options[m.option]) : [];
+  // Online methods appear when they are switched on; bank transfer is always offered, so a
+  // customer can always reserve a seat (bank details are emailed if not yet on the site).
+  const available = options
+    ? methods.filter((m) => m.currency === currency && (m.id.startsWith("transfer") || options[m.option]))
+    : [];
+  useEffect(() => {
+    if (available.length && !available.some((m) => m.id === method)) setMethod(available[0].id);
+  }, [currency, options]); // eslint-disable-line react-hooks/exhaustive-deps
   const current = methods.find((m) => m.id === method) ?? methods[0];
   const [seats, setSeats] = useState(1);
   const [name, setName] = useState("");
@@ -61,7 +65,7 @@ export default function Payment() {
   );
 
   const selected = masterclasses.find((m) => m.id === selectedId) ?? masterclasses[0];
-  const total = current.currency === "GBP" ? formatGbp(selected.priceGbp * seats) : formatNgn(selected.priceNgn * seats);
+  const total = currency === "GBP" ? formatGbp(selected.priceGbp * seats) : formatNgn(selected.priceNgn * seats);
   const isTransfer = method === "transfer-gbp" || method === "transfer-ngn";
 
   async function handlePay(e: React.FormEvent) {
@@ -221,13 +225,24 @@ export default function Payment() {
               </div>
 
               <div className="font-command text-[#859D30] text-xs font-semibold uppercase tracking-[0.24em] mt-8 mb-4">3 · How you'd like to pay</div>
-              <div className="grid gap-3" role="radiogroup" aria-label="Payment method">
+              <div className="grid gap-3">
+                <div className="mb-2 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Currency">
+                  {(["GBP", "NGN"] as const).map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      role="radio"
+                      aria-checked={currency === c}
+                      onClick={() => setCurrency(c)}
+                      className={`border p-4 text-left transition-colors ${currency === c ? "border-[#859D30] bg-[#859D30]/10" : "border-[#859D30]/15 hover:border-[#859D30]/50"}`}
+                    >
+                      <span className="block text-lg font-bold text-white">{c === "GBP" ? "Pay in Pounds (£)" : "Pay in Naira (₦)"}</span>
+                      <span className="block text-sm text-slate-400">{c === "GBP" ? formatGbp(selected.priceGbp * seats) : formatNgn(selected.priceNgn * seats)}</span>
+                    </button>
+                  ))}
+                </div>
                 {options === null && <p className="text-sm text-slate-400">Loading payment options…</p>}
-                {options !== null && available.length === 0 && (
-                  <p className="border border-[#859D30]/20 p-4 text-sm text-slate-300">
-                    Online payment is being set up. To book now, email <a className="text-[#9BB63B] underline" href="mailto:info@makzeon.com">info@makzeon.com</a> and we'll reserve your seat.
-                  </p>
-                )}
+                <div className="grid gap-3" role="radiogroup" aria-label="Payment method">
                 {available.map((p) => {
                   const active = p.id === method;
                   return (
@@ -249,6 +264,7 @@ export default function Payment() {
                     </button>
                   );
                 })}
+                </div>
               </div>
 
               <div className="mt-8 flex items-baseline justify-between border-t border-[#859D30]/15 pt-5">

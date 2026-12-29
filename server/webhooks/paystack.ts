@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { Request, Response } from "express";
-import { markBookingFailed, markBookingPaid } from "../payments/masterclassBookings";
+import { markBookingPaid } from "../payments/masterclassBookings";
+import { failBookingAndNotify } from "../payments/paymentIssue";
 
 /** Paystack signs the raw request body with HMAC-SHA512 using the secret key. */
 export function verifyPaystackSignature(rawBody: Buffer | string, signature: string | undefined, secret: string) {
@@ -45,7 +46,7 @@ export async function handlePaystackWebhook(req: Request, res: Response) {
         });
       }
     } else if (reference && event.event === "charge.failed") {
-      await markBookingFailed(reference, "failed");
+      await failBookingAndNotify(reference, "failed", "failed");
     }
     return res.json({ received: true });
   } catch (error) {

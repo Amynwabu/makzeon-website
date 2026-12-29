@@ -14,6 +14,7 @@ import MzWorkshops from "./pages/makzeon/Workshops";
 import MzPay from "./pages/makzeon/Pay";
 import MzPaySuccess from "./pages/makzeon/PaySuccess";
 import MzPayTransfer from "./pages/makzeon/PayTransfer";
+import MasterclassSeries from "./pages/makzeon/MasterclassSeries";
 import Resources from "./pages/Resources";
 import Blog from "./pages/Blog";
 import AIGuides from "./pages/AIGuides";
@@ -90,8 +91,9 @@ function Router() {
       {/* Programs & Learning */}
       {/* Consolidated pages: old URLs redirect (Netlify also sends a 301) */}
       <Route path={"/programs"}>{() => <Redirect to="/training" replace />}</Route>
-      <Route path={"/masterclass"} component={Masterclass} />
-      <Route path={"/masterclasses"} component={Masterclass} />
+      <Route path={"/masterclass"}>{() => <MzLayout><MasterclassSeries /></MzLayout>}</Route>
+      <Route path={"/masterclass/from-idea-to-income"} component={Masterclass} />
+      <Route path={"/masterclasses"}>{() => <Redirect to="/training#masterclasses" replace />}</Route>
       <Route path={"/challenge"} component={Challenge} />
       <Route path={"/enterprise"}>{() => <Redirect to="/training#teams" replace />}</Route>
       <Route path={"/learn"} component={Learn} />

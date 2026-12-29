@@ -1,5 +1,6 @@
+import { failBookingAndNotify } from "../../server/payments/paymentIssue";
 import { json, parseCheckout, siteUrl, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
-import { attachProviderSession, createPendingBooking, markBookingFailed } from "../../server/payments/masterclassBookings";
+import { attachProviderSession, createPendingBooking } from "../../server/payments/masterclassBookings";
 
 /** Creates a Stripe Checkout session (GBP), records a pending booking and returns the payment page URL. */
 export const handler = async (event: NetlifyEvent) => {
@@ -55,7 +56,7 @@ export const handler = async (event: NetlifyEvent) => {
   } catch (err) {
     console.error("Stripe checkout failed", err);
     // The registration is kept (marked failed) so the customer can be followed up.
-    if (reference) await markBookingFailed(reference, "failed").catch(() => undefined);
+    if (reference) await failBookingAndNotify(reference, "failed", "checkout_error").catch(() => undefined);
     return json(502, { message: "We could not start the card payment. Please try again or contact info@makzeon.com.", reference });
   }
 };
