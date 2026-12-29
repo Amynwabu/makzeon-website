@@ -12,7 +12,7 @@ const MASTERCLASS_TITLE = "Build, Brand & Grow with AI";
 const MASTERCLASS_SUBTITLE = "Transform Your Knowledge into a Business, Brand & Revenue Stream";
 const MASTERCLASS_TIME = "2PM – 4PM Europe/London";
 const MASTERCLASS_DURATION = "2-hour live hands-on session";
-const MASTERCLASS_PRICE = "£100 / ₦100,000";
+const MASTERCLASS_PRICE = "£60 / ₦100,000";
 
 const SESSIONS = [
   {
@@ -136,7 +136,7 @@ export default function WebinarRegistration() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: "rgba(133, 157, 48,0.20)", border: "1px solid rgba(133, 157, 48,0.35)" }}>
               <Sparkles size={14} style={{ color: "#859D30" }} />
               <span style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.8rem", fontWeight: 700, color: "#5EEAD4" }}>
-                From Idea to Income Master Class — January 2027
+                AI Masterclass Series 2027 — January 2027
               </span>
             </div>
 

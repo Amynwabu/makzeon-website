@@ -23,9 +23,37 @@ export type Masterclass = {
   sessionMinutes: number;
   /** Promoted on the homepage. */
   featured?: boolean;
+  /** Its own page, if it has one. */
+  pageHref?: string;
+  /** Headline and outcomes for its page and the homepage promotion. */
+  headline?: string;
+  outcomes?: string[];
 };
 
 export const masterclasses: Masterclass[] = [
+  {
+    id: "ai-masterclass-2027",
+    title: "AI Masterclass Series 2027",
+    headline: "Don't just learn AI. Put it to work.",
+    summary: "Practical AI for individuals, professionals and small businesses, led by Dr Amaka Adiuku.",
+    duration: "2 Saturdays, 2 hours each",
+    format: "Live online",
+    icon: "Sparkles",
+    priceGbp: 6000,
+    priceNgn: 10000000,
+    sessions: ["2027-01-23T14:00:00Z", "2027-01-30T14:00:00Z"],
+    sessionMinutes: 120,
+    featured: true,
+    pageHref: "/masterclass",
+    outcomes: [
+      "Create your own AI assistant for everyday life and work.",
+      "Create professional documents, presentations and marketing content.",
+      "Turn your ideas into websites and simple apps.",
+      "Automate repetitive tasks and save valuable time.",
+      "Create engaging images and videos to promote your business.",
+      "Research faster, analyse data and use AI responsibly.",
+    ],
+  },
   {
     id: "idea-to-income",
     title: "From Idea to Income",
@@ -35,9 +63,9 @@ export const masterclasses: Masterclass[] = [
     icon: "Rocket",
     priceGbp: 10000,
     priceNgn: 10000000,
-    sessions: ["2027-01-23T14:00:00Z", "2027-01-30T14:00:00Z"],
+    sessions: [],
     sessionMinutes: 120,
-    featured: true,
+    pageHref: "/masterclass/from-idea-to-income",
   },
   {
     id: "ai-made-simple",

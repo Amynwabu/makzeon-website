@@ -55,7 +55,7 @@ export default function Training() {
               </div>
               <Link href="/workshops" className="inline-flex items-center gap-1 text-sm font-semibold text-[#9BB63B]">Browse workshops <ChevronRight size={16} /></Link>
             </div>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {masterclasses.map((m) => (
                 <article key={m.id} className="flex flex-col border border-[#859D30]/15 bg-[#111118] p-6">
                   <h3 className="font-bold text-white">{m.title}</h3>

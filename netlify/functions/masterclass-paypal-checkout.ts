@@ -1,5 +1,6 @@
+import { failBookingAndNotify } from "../../server/payments/paymentIssue";
 import { json, parseCheckout, siteUrl, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
-import { attachProviderSession, createPendingBooking, markBookingFailed } from "../../server/payments/masterclassBookings";
+import { attachProviderSession, createPendingBooking } from "../../server/payments/masterclassBookings";
 import { createPaypalOrder, isPaypalConfigured } from "../../server/payments/paypal";
 
 /** Creates a PayPal order (GBP), records a pending booking and returns PayPal's approval page. */
@@ -31,7 +32,7 @@ export const handler = async (event: NetlifyEvent) => {
   } catch (err) {
     console.error("PayPal checkout failed", err);
     // The registration is kept (marked failed) so the customer can be followed up.
-    if (reference) await markBookingFailed(reference, "failed").catch(() => undefined);
+    if (reference) await failBookingAndNotify(reference, "failed", "checkout_error").catch(() => undefined);
     return json(502, { message: "We could not start the PayPal payment. Please try again or contact info@makzeon.com.", reference });
   }
 };

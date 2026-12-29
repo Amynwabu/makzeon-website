@@ -63,8 +63,9 @@ export const handler = async (event: NetlifyEvent) => {
   }
 
   const currency = payload.currency === "NGN" ? "NGN" : "GBP";
+  // Without bank details on the site yet, the seat is still reserved and the owner is asked to
+  // email the customer the details.
   const bank = bankDetails(currency);
-  if (!bank) return json(503, { message: "Bank transfer is not available for this currency yet. Please choose another way to pay." });
 
   const checkout = parseCheckout(event);
   if (typeof checkout === "string") return json(400, { message: checkout });
@@ -81,7 +82,7 @@ export const handler = async (event: NetlifyEvent) => {
       amount: booking.amount,
       currency,
       reference: booking.reference,
-      bank: bank.lines,
+      bank: bank?.lines ?? null,
     });
     await notifyOwner({
       title: `🏦 New bank-transfer booking: ${masterclass.title} — ${name}`,
@@ -89,6 +90,7 @@ export const handler = async (event: NetlifyEvent) => {
         `${name} (${email}) chose to pay by bank transfer.`,
         `Amount due: ${formatMoney(booking.amount, currency)} for ${seats} seat(s)`,
         `Reference: ${booking.reference}`,
+        ...(bank ? [] : [`ACTION NEEDED: your ${currency === "GBP" ? "UK" : "Nigerian"} bank details aren't on the website yet, so please email them to ${email} with the reference above.`]),
         "The booking stays pending until you mark it paid in the admin Bookings tab.",
       ].join("\n"),
     }).catch((error) => console.warn("Owner notification failed", error));

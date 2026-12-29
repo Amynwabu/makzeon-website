@@ -8,7 +8,8 @@ import { getDb } from "../db";
 import { stripe } from "../stripe";
 import { canTransitionPayment, type PaymentStatus } from "../payments/state";
 import { verifyStripeSignature } from "./verifyStripeSignature";
-import { markBookingFailed, markBookingPaid } from "../payments/masterclassBookings";
+import { markBookingPaid } from "../payments/masterclassBookings";
+import { failBookingAndNotify } from "../payments/paymentIssue";
 
 function logPayment(action: string, details: Record<string, unknown>) {
   console.info(`[payments] ${action}`, details);
@@ -189,7 +190,7 @@ export async function handleStripeWebhook(req: Request, res: Response) {
       case "checkout.session.async_payment_failed": {
         const session = event.data.object as Stripe.Checkout.Session;
         if (session.metadata?.booking_reference) {
-          await markBookingFailed(session.metadata.booking_reference, "failed");
+          await failBookingAndNotify(session.metadata.booking_reference, "failed", "failed");
           break;
         }
         const intentId = objectId(session.payment_intent);
@@ -198,7 +199,7 @@ export async function handleStripeWebhook(req: Request, res: Response) {
       }
       case "checkout.session.expired":
         if ((event.data.object as Stripe.Checkout.Session).metadata?.booking_reference) {
-          await markBookingFailed((event.data.object as Stripe.Checkout.Session).metadata!.booking_reference!, "cancelled");
+          await failBookingAndNotify((event.data.object as Stripe.Checkout.Session).metadata!.booking_reference!, "cancelled", "cancelled");
           break;
         }
         await cancelExpiredSession(event.data.object as Stripe.Checkout.Session, event);

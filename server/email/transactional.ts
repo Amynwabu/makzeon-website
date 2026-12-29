@@ -112,7 +112,7 @@ export function sendTransferInstructions(input: {
   amount: number;
   currency: string;
   reference: string;
-  bank: Array<[string, string]>;
+  bank: Array<[string, string]> | null;
 }) {
   return sendTransactional({
     to: input.to,
@@ -120,13 +120,15 @@ export function sendTransferInstructions(input: {
     heading: `Your seat is reserved, ${firstName(input.name)}`,
     paragraphs: [
       `To confirm your place on ${input.masterclass.title}, please send the amount below by bank transfer and use your booking reference as the payment reference.`,
-      "We'll email your confirmation as soon as the money arrives. Transfers usually reach us within one working day.",
+      input.bank
+        ? "We'll email your confirmation as soon as the money arrives. Transfers usually reach us within one working day."
+        : "We'll email you our bank details within one working day. Once the money arrives, we'll send your confirmation.",
     ],
     details: [
       ["Amount", formatMoney(input.amount, input.currency)],
       ["Payment reference", input.reference],
       ["Seats", String(input.seats)],
-      ...input.bank,
+      ...(input.bank ?? []),
     ],
     cta: { label: "View payment details", url: `${siteUrl()}/pay/transfer?reference=${input.reference}` },
   });

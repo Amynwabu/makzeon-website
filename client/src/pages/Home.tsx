@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, BookOpen, CalendarDays, Clock3, Bot, Boxes, CalendarCheck, GraduationCap, Lightbulb, Mail, Wrench } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, Clock3, Bot, Boxes, CalendarCheck, GraduationCap, Lightbulb, Mail, Wrench } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Honeypot from "@/components/Honeypot";
@@ -126,32 +126,44 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Featured masterclass promotion */}
+        {/* Featured masterclass promotion (from the masterclass marked featured) */}
         {featured && (
-          <section className="border-y border-[#859D30]/25 bg-[linear-gradient(100deg,rgba(133,157,48,0.18),rgba(7,16,11,0.6)_60%)]" aria-labelledby="featured-masterclass">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <section className="border-y border-[#D4AF37]/30 bg-[linear-gradient(100deg,rgba(133,157,48,0.22),rgba(7,16,11,0.7)_60%)]" aria-labelledby="featured-masterclass">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 lg:grid-cols-[1.5fr_0.9fr] lg:items-center">
               <div>
-                <p className="font-command text-xs font-semibold uppercase tracking-[0.24em] text-[#C8DA7A]">Live masterclass · Booking open</p>
-                <h2 id="featured-masterclass" className="mt-2 text-3xl font-extrabold text-white lg:text-4xl">{featured.title}</h2>
+                <span className="inline-block rounded-full bg-[#D4AF37] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#07100B]">{featured.title} · Booking open</span>
+                <h2 id="featured-masterclass" className="mt-4 text-3xl font-extrabold text-white lg:text-4xl">{featured.headline ?? featured.title}</h2>
                 <p className="mt-3 max-w-2xl text-slate-300">{featured.summary}</p>
                 <ul className="mt-5 flex flex-col gap-2 text-sm text-slate-200 sm:flex-row sm:flex-wrap sm:gap-6">
-                  <li className="inline-flex items-center gap-2"><CalendarDays size={16} className="text-[#9BB63B]" aria-hidden />{formatSessionDates(featured)}</li>
-                  <li className="inline-flex items-center gap-2"><Clock3 size={16} className="text-[#9BB63B]" aria-hidden />{formatSessionTime(featured)}</li>
-                  <li className="inline-flex items-center gap-2"><GraduationCap size={16} className="text-[#9BB63B]" aria-hidden />{featured.duration} · {featured.format}</li>
+                  <li className="inline-flex items-center gap-2"><CalendarDays size={16} className="text-[#E5C76B]" aria-hidden />{formatSessionDates(featured)}</li>
+                  <li className="inline-flex items-center gap-2"><Clock3 size={16} className="text-[#E5C76B]" aria-hidden />{formatSessionTime(featured)}</li>
+                  <li className="inline-flex items-center gap-2"><GraduationCap size={16} className="text-[#E5C76B]" aria-hidden />{featured.duration} · {featured.format}</li>
                 </ul>
-              </div>
-              <div className="border border-[#859D30]/30 bg-[#0B140E]/80 p-6">
-                <p className="text-sm text-slate-400">Per seat</p>
-                <p className="mt-1 text-3xl font-extrabold text-white">{formatGbp(featured.priceGbp)} <span className="text-lg font-semibold text-slate-400">or</span> {formatNgn(featured.priceNgn)}</p>
-                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                  <Link href={`/pay?masterclass=${featured.id}`} data-track="home-featured-masterclass" className="inline-flex flex-1 items-center justify-center gap-2 bg-[#859D30] px-6 py-3 font-bold text-[#07100B] hover:bg-[#9BB63B]">
-                    Reserve your seat <ArrowRight size={16} />
+                {featured.outcomes && (
+                  <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+                    {featured.outcomes.map((o) => (
+                      <li key={o} className="flex items-start gap-2 text-sm text-slate-300">
+                        <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#D4AF37]" aria-hidden />{o}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Link href={`/pay?masterclass=${featured.id}`} data-track="home-featured-masterclass" className="inline-flex items-center justify-center gap-2 bg-[#D4AF37] px-7 py-3.5 font-extrabold text-[#07100B] hover:bg-[#E5C76B]">
+                    Register now · {formatGbp(featured.priceGbp)} / {formatNgn(featured.priceNgn)} <ArrowRight size={16} />
                   </Link>
-                  <Link href="/masterclass" className="inline-flex items-center justify-center border border-[#859D30]/40 px-5 py-3 font-semibold text-white hover:border-[#859D30]">
-                    Details
-                  </Link>
+                  {featured.pageHref && (
+                    <Link href={featured.pageHref} className="inline-flex items-center justify-center border border-[#D4AF37]/50 px-6 py-3.5 font-semibold text-white hover:border-[#D4AF37]">
+                      See full details
+                    </Link>
+                  )}
                 </div>
               </div>
+              {featured.id === "ai-masterclass-2027" && (
+                <Link href={featured.pageHref ?? "/masterclass"} className="block" aria-label={`${featured.title} details`}>
+                  <img src="/masterclass-2027-flyer-sm.webp" alt={`${featured.title} flyer`} width={560} height={700} loading="lazy" className="mx-auto w-full max-w-xs rounded-lg border border-[#D4AF37]/30 shadow-2xl" />
+                </Link>
+              )}
             </div>
           </section>
         )}
@@ -177,7 +189,7 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="Training & Events" title="Featured training and upcoming events" />
             <h3 className="mb-4 text-lg font-bold text-white">Masterclasses</h3>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4 mb-12">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-12">
               {masterclasses.map(m => (
                 <article key={m.id} className="flex flex-col rounded-xl border border-[#859D30]/20 bg-[#111118] p-6">
                   <h4 className="font-bold text-white">{m.title}</h4>
