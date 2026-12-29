@@ -8,7 +8,7 @@ import CtaPanel from "@/components/makzeon/CtaPanel";
 import { getIcon } from "@/lib/makzeon/icons";
 import { learningFormats, programmeLevels, programmes } from "@/lib/makzeon/data";
 import { UpcomingEvents, VerifiedTestimonials } from "@/components/makzeon/SiteSections";
-import { masterclasses, formatGbp, formatNgn } from "@/lib/makzeon/masterclasses";
+import { masterclasses, formatGbp, formatNgn, formatSessionDates, formatSessionTime } from "@/lib/makzeon/masterclasses";
 
 const filters = ["All", ...programmeLevels] as const;
 
@@ -51,7 +51,8 @@ export default function Training() {
                 <article key={m.id} className="flex flex-col border border-[#859D30]/15 bg-[#111118] p-6">
                   <h3 className="font-bold text-white">{m.title}</h3>
                   <p className="mt-2 flex-1 text-sm text-slate-400">{m.summary}</p>
-                  <p className="mt-4 text-xs text-slate-500">{m.duration} · {m.format} · {formatGbp(m.priceGbp)} or {formatNgn(m.priceNgn)}</p>
+                  <p className="mt-4 text-xs text-slate-300">{formatSessionDates(m)}{m.sessions.length > 0 ? ` · ${formatSessionTime(m)}` : ""}</p>
+                  <p className="mt-1 text-xs text-slate-500">{m.duration} · {m.format} · {formatGbp(m.priceGbp)} or {formatNgn(m.priceNgn)}</p>
                   <Link href={`/pay?masterclass=${m.id}`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#9BB63B]">Book a place <ChevronRight size={16} /></Link>
                 </article>
               ))}

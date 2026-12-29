@@ -4,7 +4,7 @@ import Honeypot from "@/components/Honeypot";
  * Sections: Hero, What You'll Receive, Latest Edition, Past Editions, Subscribe
  */
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
@@ -76,11 +76,13 @@ export default function Newsletter() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [, navigate] = useLocation();
 
   const [hp, setHp] = useState("");
   const subscribe = trpc.newsletter.subscribe.useMutation({
     onSuccess: () => {
       setSubmitted(true);
+      navigate("/thank-you?type=newsletter");
       setFirstName("");
       setEmail("");
       setRole("");

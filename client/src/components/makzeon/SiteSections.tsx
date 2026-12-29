@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ArrowRight, CalendarDays, ExternalLink, Quote } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import Honeypot from "@/components/Honeypot";
@@ -27,7 +27,8 @@ const dateTime = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "nume
 function WaitlistForm({ productId, productName }: { productId: number; productName: string }) {
   const [email, setEmail] = useState("");
   const [hp, setHp] = useState("");
-  const join = trpc.site.joinWaitlist.useMutation();
+  const [, navigate] = useLocation();
+  const join = trpc.site.joinWaitlist.useMutation({ onSuccess: () => navigate("/thank-you?type=waitlist") });
   if (join.isSuccess) return <p className="mt-4 text-sm text-[#C8DA7A]" role="status">Thanks — we'll email you when {productName} opens up.</p>;
   return (
     <form

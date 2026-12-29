@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Link } from "wouter";
-import { ArrowRight, BookOpen, Bot, Boxes, CalendarCheck, GraduationCap, Lightbulb, Mail, Wrench } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { ArrowRight, BookOpen, CalendarDays, Clock3, Bot, Boxes, CalendarCheck, GraduationCap, Lightbulb, Mail, Wrench } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Honeypot from "@/components/Honeypot";
 import { ProductsGrid, UpcomingEvents, VerifiedTestimonials } from "@/components/makzeon/SiteSections";
-import { masterclasses, formatGbp, formatNgn } from "@/lib/makzeon/masterclasses";
+import { masterclasses, formatGbp, formatNgn, formatSessionDates, formatSessionTime, featuredMasterclass } from "@/lib/makzeon/masterclasses";
 import { trpc } from "@/lib/trpc";
 
 const helps = [
@@ -40,8 +40,10 @@ function SectionHeading({ eyebrow, title, intro, id }: { eyebrow: string; title:
 function HomeNewsletter() {
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
+  const [phone, setPhone] = useState("");
   const [hp, setHp] = useState("");
-  const subscribe = trpc.newsletter.subscribe.useMutation();
+  const [, navigate] = useLocation();
+  const subscribe = trpc.newsletter.subscribe.useMutation({ onSuccess: () => navigate("/thank-you?type=newsletter") });
   return (
     <section className="py-20 bg-[#111118]" aria-labelledby="newsletter-heading">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -52,10 +54,11 @@ function HomeNewsletter() {
           <p className="mt-8 text-[#C8DA7A]" role="status">Thank you for subscribing. Please check your inbox.</p>
         ) : (
           <form
+            id="home-newsletter-form"
             className="relative mt-8 flex flex-col gap-3 sm:flex-row"
             onSubmit={e => {
               e.preventDefault();
-              subscribe.mutate({ email, firstName: firstName || undefined, website: hp || undefined });
+              subscribe.mutate({ email, firstName: firstName || undefined, phone: phone.trim() || undefined, website: hp || undefined });
             }}
           >
             <label className="sr-only" htmlFor="home-first-name">First name</label>
@@ -68,6 +71,12 @@ function HomeNewsletter() {
             <Honeypot value={hp} onChange={setHp} />
           </form>
         )}
+        {!subscribe.isSuccess && (
+          <div className="mx-auto mt-3 max-w-md text-left">
+            <label className="block text-sm text-slate-400" htmlFor="home-whatsapp">WhatsApp number (optional) — for event reminders and updates on WhatsApp</label>
+            <input id="home-whatsapp" type="tel" form="home-newsletter-form" value={phone} onChange={e => setPhone(e.target.value)} placeholder="+44 7700 900123" className="mt-1 w-full rounded-md border border-white/15 bg-[#07100B] px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-[#859D30] focus:outline-none" />
+          </div>
+        )}
         {subscribe.error && <p className="mt-3 text-sm text-red-300">{subscribe.error.message}</p>}
       </div>
     </section>
@@ -78,6 +87,7 @@ export default function Home() {
   const { data } = trpc.site.home.useQuery();
   const courses = data?.courses ?? [];
   const articles = data?.articles ?? [];
+  const featured = featuredMasterclass();
 
   return (
     <div className="mz-page min-h-screen bg-[#07100B] text-white">
@@ -116,6 +126,36 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Featured masterclass promotion */}
+        {featured && (
+          <section className="border-y border-[#859D30]/25 bg-[linear-gradient(100deg,rgba(133,157,48,0.18),rgba(7,16,11,0.6)_60%)]" aria-labelledby="featured-masterclass">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+              <div>
+                <p className="font-command text-xs font-semibold uppercase tracking-[0.24em] text-[#C8DA7A]">Live masterclass · Booking open</p>
+                <h2 id="featured-masterclass" className="mt-2 text-3xl font-extrabold text-white lg:text-4xl">{featured.title}</h2>
+                <p className="mt-3 max-w-2xl text-slate-300">{featured.summary}</p>
+                <ul className="mt-5 flex flex-col gap-2 text-sm text-slate-200 sm:flex-row sm:flex-wrap sm:gap-6">
+                  <li className="inline-flex items-center gap-2"><CalendarDays size={16} className="text-[#9BB63B]" aria-hidden />{formatSessionDates(featured)}</li>
+                  <li className="inline-flex items-center gap-2"><Clock3 size={16} className="text-[#9BB63B]" aria-hidden />{formatSessionTime(featured)}</li>
+                  <li className="inline-flex items-center gap-2"><GraduationCap size={16} className="text-[#9BB63B]" aria-hidden />{featured.duration} · {featured.format}</li>
+                </ul>
+              </div>
+              <div className="border border-[#859D30]/30 bg-[#0B140E]/80 p-6">
+                <p className="text-sm text-slate-400">Per seat</p>
+                <p className="mt-1 text-3xl font-extrabold text-white">{formatGbp(featured.priceGbp)} <span className="text-lg font-semibold text-slate-400">or</span> {formatNgn(featured.priceNgn)}</p>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                  <Link href={`/pay?masterclass=${featured.id}`} data-track="home-featured-masterclass" className="inline-flex flex-1 items-center justify-center gap-2 bg-[#859D30] px-6 py-3 font-bold text-[#07100B] hover:bg-[#9BB63B]">
+                    Reserve your seat <ArrowRight size={16} />
+                  </Link>
+                  <Link href="/masterclass" className="inline-flex items-center justify-center border border-[#859D30]/40 px-5 py-3 font-semibold text-white hover:border-[#859D30]">
+                    Details
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* 2. How MakZeon helps */}
         <section className="py-20 bg-[#0B140E]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -143,7 +183,8 @@ export default function Home() {
                 <article key={m.id} className="flex flex-col rounded-xl border border-[#859D30]/20 bg-[#111118] p-6">
                   <h4 className="font-bold text-white">{m.title}</h4>
                   <p className="mt-2 flex-1 text-sm text-slate-400">{m.summary}</p>
-                  <p className="mt-4 text-xs text-slate-500">{m.duration} · {m.format} · {formatGbp(m.priceGbp)} or {formatNgn(m.priceNgn)}</p>
+                  <p className="mt-4 text-xs text-slate-400">{formatSessionDates(m)}{m.sessions.length > 0 ? ` · ${formatSessionTime(m)}` : ""}</p>
+                  <p className="mt-1 text-xs text-slate-500">{m.duration} · {formatGbp(m.priceGbp)} or {formatNgn(m.priceNgn)}</p>
                   <Link href={`/pay?masterclass=${m.id}`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#9BB63B]">Book a place <ArrowRight size={14} /></Link>
                 </article>
               ))}

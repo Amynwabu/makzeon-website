@@ -48,6 +48,7 @@ import AdminEmails from "./pages/AdminEmails";
 import AdminEmailAnalytics from "./pages/AdminEmailAnalytics";
 import AdminWebinarRegistrations from "./pages/AdminWebinarRegistrations";
 import AdminContent from "./pages/AdminContent";
+import ThankYou from "./pages/ThankYou";
 import WebinarAiEmployee from "./pages/WebinarAiEmployee";
 import WebinarRegistered from "./pages/WebinarRegistered";
 import WebinarPrivacy from "./pages/WebinarPrivacy";
@@ -152,6 +153,7 @@ function Router() {
           <AdminEmailAnalytics />
         </ProtectedRoute>
       </Route>
+      <Route path={"/thank-you"} component={ThankYou} />
       <Route path={"/admin/content"}>
         <ProtectedRoute>
           <AdminContent />

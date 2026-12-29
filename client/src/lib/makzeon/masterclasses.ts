@@ -4,7 +4,7 @@
  * server always charges the price listed here, never an amount sent by the browser.
  *
  * Prices are in the smallest unit: pence for GBP (Stripe), kobo for NGN (Paystack).
- * PLACEHOLDER PRICES AND DATES: replace them with your real ones before taking payments.
+ * Session times are stored in UTC; UK times are GMT in January (Lagos is one hour ahead).
  */
 export type Masterclass = {
   id: string;
@@ -17,6 +17,12 @@ export type Masterclass = {
   priceGbp: number;
   /** Price in kobo, charged through Paystack. */
   priceNgn: number;
+  /** Live session start times (ISO, UTC). Empty when dates are still to be announced. */
+  sessions: string[];
+  /** Length of each session in minutes. */
+  sessionMinutes: number;
+  /** Promoted on the homepage. */
+  featured?: boolean;
 };
 
 export const masterclasses: Masterclass[] = [
@@ -24,41 +30,50 @@ export const masterclasses: Masterclass[] = [
     id: "idea-to-income",
     title: "From Idea to Income",
     summary: "Build a real business with AI in 10 steps: find your idea, plan it, and create your website and marketing.",
-    duration: "10 modules over 2 Saturdays",
-    format: "Live, hands-on",
+    duration: "2 Saturdays, 2 hours each",
+    format: "Live online, hands-on",
     icon: "Rocket",
-    priceGbp: 5000,
-    priceNgn: 7500000,
+    priceGbp: 10000,
+    priceNgn: 10000000,
+    sessions: ["2027-01-23T14:00:00Z", "2027-01-30T14:00:00Z"],
+    sessionMinutes: 120,
+    featured: true,
   },
   {
     id: "ai-made-simple",
     title: "AI Made Simple",
     summary: "Understand AI and start using it confidently in everyday work and life.",
-    duration: "2 hours",
+    duration: "1 Saturday, 2 hours",
     format: "Live online",
     icon: "Lightbulb",
     priceGbp: 5000,
     priceNgn: 7500000,
+    sessions: [],
+    sessionMinutes: 120,
   },
   {
     id: "build-your-first-ai-agent",
     title: "Build Your First AI Agent",
     summary: "Design and build a working intelligent assistant, no coding background needed.",
-    duration: "3 hours",
+    duration: "2 Saturdays, 2 hours each",
     format: "Live online",
     icon: "Bot",
-    priceGbp: 5000,
-    priceNgn: 7500000,
+    priceGbp: 10000,
+    priceNgn: 10000000,
+    sessions: [],
+    sessionMinutes: 120,
   },
   {
     id: "automate-your-business",
     title: "Automate Your Business with AI",
     summary: "Find the repetitive work in your business and automate it with AI tools.",
-    duration: "3 hours",
+    duration: "2 Saturdays, 2 hours each",
     format: "Live online",
     icon: "Workflow",
-    priceGbp: 5000,
-    priceNgn: 7500000,
+    priceGbp: 10000,
+    priceNgn: 10000000,
+    sessions: [],
+    sessionMinutes: 120,
   },
 ];
 
@@ -74,4 +89,26 @@ export function formatGbp(pence: number) {
 
 export function formatNgn(kobo: number) {
   return new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(kobo / 100);
+}
+
+const dayFmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London" });
+const timeFmt = (timeZone: string) => new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone });
+
+/** "Sat 23 Jan 2027 & Sat 30 Jan 2027" or "Dates to be announced". */
+export function formatSessionDates(m: Masterclass) {
+  if (m.sessions.length === 0) return "Dates to be announced";
+  return m.sessions.map((iso) => dayFmt.format(new Date(iso))).join(" & ");
+}
+
+/** "2:00–4:00 pm UK (3:00–5:00 pm Lagos)" for the first session. */
+export function formatSessionTime(m: Masterclass) {
+  if (m.sessions.length === 0) return "";
+  const start = new Date(m.sessions[0]);
+  const end = new Date(start.getTime() + m.sessionMinutes * 60_000);
+  const range = (tz: string) => `${timeFmt(tz).format(start).replace(/\s?[ap]m/i, "")}–${timeFmt(tz).format(end)}`;
+  return `${range("Europe/London")} UK (${range("Africa/Lagos")} Lagos)`;
+}
+
+export function featuredMasterclass() {
+  return masterclasses.find((m) => m.featured && m.sessions.length > 0);
 }

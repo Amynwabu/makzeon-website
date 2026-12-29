@@ -4,7 +4,7 @@ import Honeypot from "@/components/Honeypot";
  * Full article content with breadcrumb, body sections, CTA, and related articles
  */
 import { useState } from "react";
-import { Link, useParams } from "wouter";
+import { Link, useParams, useLocation } from "wouter";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
@@ -260,8 +260,9 @@ export default function NewsletterArticle() {
   const [subDone, setSubDone] = useState(false);
 
   const [hp, setHp] = useState("");
+  const [, navigate] = useLocation();
   const subscribe = trpc.newsletter.subscribe.useMutation({
-    onSuccess: () => { setSubDone(true); setEmail(""); },
+    onSuccess: () => { setSubDone(true); setEmail(""); navigate("/thank-you?type=newsletter"); },
     onError: (err: { message?: string }) => toast.error(err.message || "Subscription failed."),
   });
 

@@ -1,4 +1,4 @@
-import { json, parseCheckout, siteUrl, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
+import { json, parseCheckout, siteUrl, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
 import { createPendingBooking } from "../../server/payments/masterclassBookings";
 
 /** Starts a Paystack transaction (NGN), records a pending booking and returns the payment page URL. */
@@ -12,10 +12,11 @@ export const handler = async (event: NetlifyEvent) => {
 
   const checkout = parseCheckout(event);
   if (typeof checkout === "string") return json(400, { message: checkout });
-  const { masterclass, name, email, seats } = checkout;
+  const { masterclass, name, email, phone, seats } = checkout;
 
   try {
-    const booking = await createPendingBooking({ masterclass, name, email, seats, provider: "paystack" });
+    const booking = await createPendingBooking({ masterclass, name, email, phone, seats, provider: "paystack" });
+    await syncBookerToReach(checkout);
     const response = await fetch("https://api.paystack.co/transaction/initialize", {
       method: "POST",
       headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },

@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { and, eq, ne } from "drizzle-orm";
 import { masterclassBookings, users } from "../../drizzle/schema";
 import { getDb } from "../db";
-import { findMasterclass, type Masterclass } from "../../client/src/lib/makzeon/masterclasses";
+import { findMasterclass, formatSessionDates, formatSessionTime, type Masterclass } from "../../client/src/lib/makzeon/masterclasses";
 import { formatMoney, sendTransactional, siteUrl } from "../email/transactional";
 
 export type Provider = "stripe" | "paystack";
@@ -16,6 +16,7 @@ export async function createPendingBooking(input: {
   masterclass: Masterclass;
   name: string;
   email: string;
+  phone?: string | null;
   seats: number;
   provider: Provider;
 }) {
@@ -31,6 +32,7 @@ export async function createPendingBooking(input: {
     masterclassTitle: input.masterclass.title,
     name: input.name,
     email: input.email.toLowerCase(),
+    phone: input.phone ?? null,
     seats: input.seats,
     provider: input.provider,
     currency,
@@ -84,7 +86,12 @@ export async function markBookingPaid(input: {
     ],
     details: [
       ["Masterclass", booking.masterclassTitle],
-      ...(masterclass ? ([["Format", `${masterclass.duration} · ${masterclass.format}`]] as Array<[string, string]>) : []),
+      ...(masterclass
+        ? ([
+            ["When", masterclass.sessions.length ? `${formatSessionDates(masterclass)}, ${formatSessionTime(masterclass)}` : "Dates to be announced — we'll email you"],
+            ["Format", `${masterclass.duration} · ${masterclass.format}`],
+          ] as Array<[string, string]>)
+        : []),
       ["Seats", String(booking.seats)],
       ["Amount paid", formatMoney(booking.amount, booking.currency)],
       ["Reference", booking.reference],

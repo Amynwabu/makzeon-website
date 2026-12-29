@@ -4,8 +4,19 @@ import superjson from "superjson";
 import type { TrpcContext } from "./context";
 import { clientIp, hit, RATE_LIMITS, TOO_MANY } from "./rateLimit";
 
+import { ZodError } from "zod";
+
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
+  // Show visitors the first validation message ("Please enter a valid email address")
+  // instead of the raw list of validation issues.
+  errorFormatter({ shape, error }) {
+    if (error.cause instanceof ZodError) {
+      const first = error.cause.issues[0]?.message;
+      return { ...shape, message: first || shape.message, data: { ...shape.data, zodError: error.cause.flatten() } };
+    }
+    return shape;
+  },
 });
 
 export const router = t.router;

@@ -59,7 +59,7 @@ const SYSTEM_PROMPT =
 function ReserveSeatButton({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <Link href="/pay?masterclass=idea-to-income" className={className} style={style}>
-      Reserve Your Seat — £50 / ₦75,000 <ArrowRight size={18} />
+      Reserve Your Seat — £100 / ₦100,000 <ArrowRight size={18} />
     </Link>
   );
 }
@@ -199,7 +199,7 @@ export default function Masterclass() {
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{ background: "rgba(133, 157, 48,0.10)", border: "1px solid rgba(133, 157, 48,0.20)" }}>
                 <Sparkles size={16} style={{ color: "#859D30" }} />
                 <span style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.85rem", fontWeight: 700, color: "#859D30" }}>
-                  AI Transformation Master Class · July 2025
+                  From Idea to Income Master Class · January 2027
                 </span>
               </div>
               <h1 className="mb-6" style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, color: "#F3F4F6", fontSize: "clamp(2.25rem, 5vw, 4rem)", lineHeight: 1.08 }}>
@@ -212,7 +212,7 @@ export default function Masterclass() {
               </p>
               <div className="flex flex-wrap justify-center gap-3 mb-9" style={{ color: "#D1D5DB" }}>
                 <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full" style={{ background: "rgba(255,255,255,0.75)" }}>
-                  <Calendar size={15} /> Last two Saturdays of July
+                  <Calendar size={15} /> Saturdays 23 &amp; 30 January 2027, 2–4pm UK (3–5pm Lagos)
                 </span>
                 <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full" style={{ background: "rgba(255,255,255,0.75)" }}>
                   <Clock size={15} /> Live, hands-on sessions
@@ -234,11 +234,11 @@ export default function Masterclass() {
               {/* Pricing strip */}
               <div className="flex flex-wrap justify-center gap-4 mt-10">
                 <div className="rounded-2xl px-6 py-4 text-center" style={{ background: "rgba(255,255,255,0.9)", boxShadow: "0 10px 28px rgba(0,0,0,0.08)" }}>
-                  <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: "1.5rem", color: "#859D30" }}>₦75,000</div>
+                  <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: "1.5rem", color: "#859D30" }}>₦100,000</div>
                   <div style={{ fontSize: "0.85rem", color: "#9CA3AF" }}>Nigeria</div>
                 </div>
                 <div className="rounded-2xl px-6 py-4 text-center" style={{ background: "rgba(255,255,255,0.9)", boxShadow: "0 10px 28px rgba(0,0,0,0.08)" }}>
-                  <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: "1.5rem", color: "#859D30" }}>£50</div>
+                  <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: "1.5rem", color: "#859D30" }}>£100</div>
                   <div style={{ fontSize: "0.85rem", color: "#9CA3AF" }}>UK / International</div>
                 </div>
               </div>
@@ -252,7 +252,7 @@ export default function Masterclass() {
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "2rem 4rem", alignItems: "center" }}>
               {[
                 { num: "16", label: "Real business struggles we solve" },
-                { num: "10", label: "Hands-on modules across 2 Saturdays" },
+                { num: "10", label: "Hands-on modules across 2 Saturdays, 2 hours each" },
                 { num: "1:1", label: "AI Transformation Consultation included" },
                 { num: "Free", label: "Webinar to try before you invest" },
               ].map((s) => (
@@ -272,7 +272,7 @@ export default function Masterclass() {
               <div className="rounded-2xl overflow-hidden" style={{ border: "2px solid #859D30", boxShadow: "0 12px 40px rgba(133, 157, 48,0.12)" }}>
                 <div style={{ background: "#859D30", padding: "1rem 1.5rem", display: "flex", alignItems: "center", gap: "0.75rem" }}>
                   <div style={{ background: "rgba(255,255,255,0.2)", borderRadius: "8px", padding: "0.4rem 1rem" }}>
-                    <span style={{ fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: "0.8rem", color: "#ffffff", letterSpacing: "0.05em" }}>FREE — Week 3 of July</span>
+                    <span style={{ fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: "0.8rem", color: "#ffffff", letterSpacing: "0.05em" }}>FREE — Before the Master Class</span>
                   </div>
                   <span style={{ fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: "0.95rem", color: "rgba(255,255,255,0.9)" }}>Start here before the Master Class</span>
                 </div>
@@ -388,7 +388,7 @@ export default function Masterclass() {
           <div className="container">
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1.5rem" }}>
               <div>
-                <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#F3F4F6", marginBottom: "0.25rem" }}>Ready to solve these problems — in July?</div>
+                <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#F3F4F6", marginBottom: "0.25rem" }}>Ready to solve these problems this January?</div>
                 <div style={{ fontSize: "0.9rem", color: "#9CA3AF" }}>Join the free webinar first, then decide if the Master Class is right for you.</div>
               </div>
               <ReserveSeatButton
@@ -508,7 +508,7 @@ export default function Masterclass() {
           <div className="container max-w-3xl mx-auto text-center">
             <h2 className="mb-4" style={{ color: "#ffffff" }}>Ready to build your AI-powered business?</h2>
             <p className="mb-8" style={{ color: "rgba(255,255,255,0.85)", fontSize: "1.1rem", lineHeight: 1.7 }}>
-              Reserve your seat for the Master Class — last two Saturdays of July — and get your free 1-on-1 Transformation Session.
+              Reserve your seat for the Master Class — Saturdays 23 and 30 January 2027, 2–4pm UK — and get your free 1-on-1 Transformation Session.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-4">
               <ReserveSeatButton

@@ -1,3 +1,4 @@
+import { syncReachContact } from "../integrations/hostingerReach";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { and, asc, desc, eq, gt, isNotNull, lte } from "drizzle-orm";
@@ -123,7 +124,7 @@ export const siteRouter = router({
     .mutation(async ({ input }) => {
       const database = await db();
       const [product] = await database
-        .select({ id: products.id, waitlistEnabled: products.waitlistEnabled, status: products.status })
+        .select({ id: products.id, name: products.name, waitlistEnabled: products.waitlistEnabled, status: products.status })
         .from(products)
         .where(eq(products.id, input.productId));
       if (!product || product.status !== "published" || !product.waitlistEnabled) {
@@ -133,6 +134,7 @@ export const siteRouter = router({
         .insert(productWaitlist)
         .values({ productId: input.productId, email: input.email.trim().toLowerCase(), name: input.name })
         .onConflictDoNothing();
+      await syncReachContact({ email: input.email, name: input.name, tags: [`Waitlist: ${product.name}`, "Website"] });
       return { success: true };
     }),
 

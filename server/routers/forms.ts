@@ -1,3 +1,4 @@
+import { syncReachContact, toE164 } from "../integrations/hostingerReach";
 /**
  * Forms Router — handles all form submissions and sends email notifications
  * to info@makzeon.com via the notifyOwner helper.
@@ -16,9 +17,18 @@ export const formsRouter = router({
         email: z.string().email("Please enter a valid email address"),
         website: z.string().max(0, "Invalid submission").optional(), // honeypot: real visitors never fill this
         role: z.string().optional(),
+        phone: z.string().max(30).optional().refine(v => !v || toE164(v) !== null, "Please enter your WhatsApp number with its country code, for example +44 7700 900123"), // optional WhatsApp number
       })
     )
     .mutation(async ({ input }) => {
+      // Opted-in newsletter subscribers go to Hostinger Reach for email (and WhatsApp, if a number was given).
+      await syncReachContact({
+        email: input.email,
+        phone: input.phone,
+        name: input.firstName,
+        tags: ["Newsletter", "Website", ...(input.phone ? ["WhatsApp"] : [])],
+        note: input.role ? `Role: ${input.role}` : undefined,
+      });
       const name = input.firstName ? `${input.firstName}` : "New subscriber";
       const role = input.role ? `\nRole: ${input.role}` : "";
 

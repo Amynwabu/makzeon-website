@@ -1,3 +1,4 @@
+import { useLocation } from "wouter";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -54,6 +55,7 @@ export default function Consult() {
   });
   const [honeypot, setHoneypot] = useState("");
   const consultation = trpc.forms.consultation.useMutation();
+  const [, navigate] = useLocation();
 
   const services = [
     {
@@ -158,8 +160,8 @@ export default function Consult() {
         message: [`Preferred date: ${bookingForm.preferredDate}`, bookingForm.message].filter(Boolean).join("\n\n"),
         website: honeypot || undefined,
       });
-      toast.success("Thank you. Your request has been sent and we'll reply within two working days.");
       setShowBookingModal(false);
+      navigate("/thank-you?type=consultation");
       setBookingForm({
         name: user?.name || "",
         email: user?.email || "",

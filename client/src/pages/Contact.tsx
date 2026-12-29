@@ -1,3 +1,4 @@
+import { useLocation } from "wouter";
 import Honeypot from "@/components/Honeypot";
 /**
  * Contact Page — /contact
@@ -102,9 +103,13 @@ export default function Contact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [, navigate] = useLocation();
   const [hp, setHp] = useState("");
   const contactMutation = trpc.forms.contact.useMutation({
-    onSuccess: () => { setSubmitted(true); toast.success("Message sent! We'll be in touch soon."); },
+    onSuccess: () => {
+      // Consultation requests and general messages each get their own confirmation page.
+      navigate("/thank-you?type=contact");
+    },
     onError: (err: { message?: string }) => toast.error(err.message || "Failed to send message. Please try again."),
   });
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);

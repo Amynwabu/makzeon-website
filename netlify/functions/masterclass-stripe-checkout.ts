@@ -1,4 +1,4 @@
-import { json, parseCheckout, siteUrl, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
+import { json, parseCheckout, siteUrl, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
 import { attachProviderSession, createPendingBooking } from "../../server/payments/masterclassBookings";
 
 /** Creates a Stripe Checkout session (GBP), records a pending booking and returns the payment page URL. */
@@ -14,10 +14,11 @@ export const handler = async (event: NetlifyEvent) => {
 
   const checkout = parseCheckout(event);
   if (typeof checkout === "string") return json(400, { message: checkout });
-  const { masterclass, name, email, seats } = checkout;
+  const { masterclass, name, email, phone, seats } = checkout;
 
   try {
-    const booking = await createPendingBooking({ masterclass, name, email, seats, provider: "stripe" });
+    const booking = await createPendingBooking({ masterclass, name, email, phone, seats, provider: "stripe" });
+    await syncBookerToReach(checkout);
     const form = new URLSearchParams({
       mode: "payment",
       customer_email: email,

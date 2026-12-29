@@ -12,18 +12,18 @@ const MASTERCLASS_TITLE = "Build, Brand & Grow with AI";
 const MASTERCLASS_SUBTITLE = "Transform Your Knowledge into a Business, Brand & Revenue Stream";
 const MASTERCLASS_TIME = "2PM – 4PM Europe/London";
 const MASTERCLASS_DURATION = "2-hour live hands-on session";
-const MASTERCLASS_PRICE = "£50 / ₦75,000";
+const MASTERCLASS_PRICE = "£100 / ₦100,000";
 
 const SESSIONS = [
   {
-    label: "Session 1 — Saturday, 18 July 2026",
-    webinarDate: "Saturday, 18 July 2026 - 2PM Europe/London",
-    shortDate: "18 July 2026",
+    label: "Session 1 — Saturday, 23 January 2027",
+    webinarDate: "Saturday, 23 January 2027 - 2PM Europe/London",
+    shortDate: "23 January 2027",
   },
   {
-    label: "Session 2 — Saturday, 25 July 2026",
-    webinarDate: "Saturday, 25 July 2026 - 2PM Europe/London",
-    shortDate: "25 July 2026",
+    label: "Session 2 — Saturday, 30 January 2027",
+    webinarDate: "Saturday, 30 January 2027 - 2PM Europe/London",
+    shortDate: "30 January 2027",
   },
 ];
 
@@ -136,7 +136,7 @@ export default function WebinarRegistration() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: "rgba(133, 157, 48,0.20)", border: "1px solid rgba(133, 157, 48,0.35)" }}>
               <Sparkles size={14} style={{ color: "#859D30" }} />
               <span style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.8rem", fontWeight: 700, color: "#5EEAD4" }}>
-                AI Transformation Master Class — July 2026
+                From Idea to Income Master Class — January 2027
               </span>
             </div>
 
