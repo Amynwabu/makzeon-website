@@ -63,6 +63,7 @@ async function startServer() {
       paypal: "masterclass-paypal-checkout",
       transfer: "masterclass-bank-transfer",
       options: "masterclass-payment-options",
+      issue: "masterclass-payment-issue",
       verify: "masterclass-payment-verify",
     };
     app.all("/api/pay/:name", async (req, res) => {

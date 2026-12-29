@@ -1,5 +1,5 @@
 import { json, parseCheckout, siteUrl, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
-import { createPendingBooking } from "../../server/payments/masterclassBookings";
+import { createPendingBooking, markBookingFailed } from "../../server/payments/masterclassBookings";
 
 /** Starts a Paystack transaction (NGN), records a pending booking and returns the payment page URL. */
 export const handler = async (event: NetlifyEvent) => {
@@ -14,8 +14,10 @@ export const handler = async (event: NetlifyEvent) => {
   if (typeof checkout === "string") return json(400, { message: checkout });
   const { masterclass, name, email, phone, seats } = checkout;
 
+  let reference: string | null = null;
   try {
     const booking = await createPendingBooking({ masterclass, name, email, phone, seats, provider: "paystack" });
+    reference = booking.reference;
     await syncBookerToReach(checkout);
     const response = await fetch("https://api.paystack.co/transaction/initialize", {
       method: "POST",
@@ -36,6 +38,8 @@ export const handler = async (event: NetlifyEvent) => {
     return json(200, { url: data.data.authorization_url, reference: booking.reference });
   } catch (err) {
     console.error("Paystack checkout failed", err);
-    return json(502, { message: "We could not start the naira payment. Please try again or contact info@makzeon.com." });
+    // The registration is kept (marked failed) so the customer can be followed up.
+    if (reference) await markBookingFailed(reference, "failed").catch(() => undefined);
+    return json(502, { message: "We could not start the naira payment. Please try again or contact info@makzeon.com.", reference });
   }
 };

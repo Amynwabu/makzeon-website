@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
+import PaymentIssuePanel from "@/components/makzeon/PaymentIssuePanel";
 
-type Result = { paid?: boolean; masterclass?: string | null; email?: string | null; amount?: number | null; currency?: string | null; message?: string };
+type Result = { paid?: boolean; reference?: string | null; masterclass?: string | null; email?: string | null; amount?: number | null; currency?: string | null; message?: string };
 
 function formatAmount(amount?: number | null, currency?: string | null) {
   if (amount == null || !currency) return null;
@@ -64,6 +65,11 @@ export default function PaymentSuccess() {
                 If money left your account, don't pay again. Email{" "}
                 <a href="mailto:info@makzeon.com" className="text-[#9BB63B] underline">info@makzeon.com</a> with your receipt and we'll sort it out.
               </p>
+              {result.reference && (
+                <div className="mt-6">
+                  <PaymentIssuePanel reference={result.reference} reason="failed" />
+                </div>
+              )}
             </>
           )}
           <div className="mt-10 flex flex-wrap justify-center gap-4">

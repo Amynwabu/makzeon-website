@@ -1,5 +1,5 @@
 import { json, parseCheckout, siteUrl, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
-import { attachProviderSession, createPendingBooking } from "../../server/payments/masterclassBookings";
+import { attachProviderSession, createPendingBooking, markBookingFailed } from "../../server/payments/masterclassBookings";
 import { createPaypalOrder, isPaypalConfigured } from "../../server/payments/paypal";
 
 /** Creates a PayPal order (GBP), records a pending booking and returns PayPal's approval page. */
@@ -13,8 +13,10 @@ export const handler = async (event: NetlifyEvent) => {
   if (typeof checkout === "string") return json(400, { message: checkout });
   const { masterclass, name, email, phone, seats } = checkout;
 
+  let reference: string | null = null;
   try {
     const booking = await createPendingBooking({ masterclass, name, email, phone, seats, provider: "paypal" });
+    reference = booking.reference;
     await syncBookerToReach(checkout);
     const order = await createPaypalOrder({
       reference: booking.reference,
@@ -22,12 +24,14 @@ export const handler = async (event: NetlifyEvent) => {
       unitMinor: masterclass.priceGbp,
       seats,
       returnUrl: `${siteUrl()}/pay/success?provider=paypal`,
-      cancelUrl: `${siteUrl()}/pay?cancelled=1`,
+      cancelUrl: `${siteUrl()}/pay?cancelled=1&reference=${booking.reference}`,
     });
     await attachProviderSession(booking.reference, order.orderId);
     return json(200, { url: order.approveUrl, reference: booking.reference });
   } catch (err) {
     console.error("PayPal checkout failed", err);
-    return json(502, { message: "We could not start the PayPal payment. Please try again or contact info@makzeon.com." });
+    // The registration is kept (marked failed) so the customer can be followed up.
+    if (reference) await markBookingFailed(reference, "failed").catch(() => undefined);
+    return json(502, { message: "We could not start the PayPal payment. Please try again or contact info@makzeon.com.", reference });
   }
 };

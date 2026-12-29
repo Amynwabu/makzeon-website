@@ -44,6 +44,12 @@
   force = true
 
 [[redirects]]
+  from = "/api/pay/issue"
+  to = "/.netlify/functions/masterclass-payment-issue"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/pay/verify"
   to = "/.netlify/functions/masterclass-payment-verify"
   status = 200
