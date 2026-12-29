@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -54,20 +55,12 @@ const SYSTEM_PROMPT =
   "When relevant, mention MakZeon's masterclass, programmes, or community as next steps. " +
   "Keep replies concise and actionable.";
 
+/** Sends visitors to the shared booking page, which records the booking and sends the confirmation email. */
 function ReserveSeatButton({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  const checkout = trpc.checkout.masterclass.useMutation({
-    onSuccess: ({ url }) => { window.location.href = url; },
-    onError: (err) => toast.error(err.message),
-  });
   return (
-    <button
-      onClick={() => checkout.mutate()}
-      disabled={checkout.isPending}
-      className={className}
-      style={style}
-    >
-      {checkout.isPending ? "Redirecting to payment…" : <>Reserve Your Seat — ₦75,000 / £50 <ArrowRight size={18} /></>}
-    </button>
+    <Link href="/pay?masterclass=idea-to-income" className={className} style={style}>
+      Reserve Your Seat — £50 / ₦75,000 <ArrowRight size={18} />
+    </Link>
   );
 }
 

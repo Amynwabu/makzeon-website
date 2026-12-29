@@ -21,6 +21,16 @@ export type Masterclass = {
 
 export const masterclasses: Masterclass[] = [
   {
+    id: "idea-to-income",
+    title: "From Idea to Income",
+    summary: "Build a real business with AI in 10 steps: find your idea, plan it, and create your website and marketing.",
+    duration: "10 modules over 2 Saturdays",
+    format: "Live, hands-on",
+    icon: "Rocket",
+    priceGbp: 5000,
+    priceNgn: 7500000,
+  },
+  {
     id: "ai-made-simple",
     title: "AI Made Simple",
     summary: "Understand AI and start using it confidently in everyday work and life.",

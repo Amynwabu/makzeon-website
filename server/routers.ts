@@ -12,7 +12,6 @@ import { achievementsRouter } from "./routers/achievements";
 import { certificatesRouter } from "./routers/certificates";
 import { blogRouter } from "./routers/blog";
 import { adminRouter } from "./routers/admin";
-import { checkoutRouter } from "./routers/checkout";
 import { aiRouter } from "./routers/ai";
 import { paymentsRouter } from "./routers/payments";
 import { dashboardRouter } from "./routers/dashboard";
@@ -65,7 +64,6 @@ export const appRouter = router({
   dashboard: dashboardRouter,
 
   // Stripe checkout for paid products
-  checkout: checkoutRouter,
 
   // AI chat (backed by invokeLLM / Forge API)
   ai: aiRouter,

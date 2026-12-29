@@ -138,7 +138,7 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading eyebrow="Training & Events" title="Featured training and upcoming events" />
             <h3 className="mb-4 text-lg font-bold text-white">Masterclasses</h3>
-            <div className="grid gap-4 md:grid-cols-3 mb-12">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4 mb-12">
               {masterclasses.map(m => (
                 <article key={m.id} className="flex flex-col rounded-xl border border-[#859D30]/20 bg-[#111118] p-6">
                   <h4 className="font-bold text-white">{m.title}</h4>
