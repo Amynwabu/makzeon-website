@@ -2,7 +2,7 @@ import { isBrevoConfigured, sendBrevoEmail, validateBrevoConfig } from './_core/
 
 // All email goes through Brevo (see server/_core/brevo.ts).
 const EMAIL_CONFIGURED = isBrevoConfigured();
-const SENDER_EMAIL = process.env.EMAIL_FROM_ADDRESS || process.env.BREVO_SENDER_EMAIL || 'info@makzeon.com';
+const SENDER_EMAIL = process.env.EMAIL_FROM_ADDRESS || process.env.BREVO_SENDER_EMAIL || 'office@makzeon.com';
 const SENDER_NAME = process.env.EMAIL_FROM_NAME || 'MakZeon';
 
 type OutgoingMessage = {
