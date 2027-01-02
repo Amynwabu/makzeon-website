@@ -1,4 +1,4 @@
-import { json, type NetlifyEvent } from "../lib/payments";
+import { json, stripeSecret, stripeIsTest, type NetlifyEvent } from "../lib/payments";
 import { findBooking, markBookingPaid } from "../../server/payments/masterclassBookings";
 import { capturePaypalOrder, isPaypalConfigured } from "../../server/payments/paypal";
 import { findMasterclass } from "../../client/src/lib/makzeon/masterclasses";
@@ -13,20 +13,21 @@ export const handler = async (event: NetlifyEvent) => {
 
   try {
     if (q.provider === "stripe" && q.session_id && /^cs_[A-Za-z0-9_]+$/.test(q.session_id)) {
-      const secret = process.env.STRIPE_SECRET_KEY;
+      const secret = stripeSecret();
       if (!secret) return json(503, { message: "Card payments are not set up." });
       const response = await fetch(`https://api.stripe.com/v1/checkout/sessions/${q.session_id}`, {
         headers: { Authorization: `Bearer ${secret}` },
       });
       const s = (await response.json()) as {
         payment_status?: string;
+        livemode?: boolean;
         amount_total?: number;
         currency?: string;
         payment_intent?: string | null;
         customer_details?: { email?: string };
         metadata?: Record<string, string>;
       };
-      if (!response.ok) return json(404, { paid: false, message: "Payment not found." });
+      if (!response.ok || s.livemode !== !stripeIsTest(secret)) return json(404, { paid: false, message: "Payment not found." });
       const reference = s.metadata?.booking_reference;
       const paid = s.payment_status === "paid";
       const result =
@@ -34,7 +35,7 @@ export const handler = async (event: NetlifyEvent) => {
           ? await markBookingPaid({ reference, provider: "stripe", amount: s.amount_total, currency: s.currency, providerPaymentId: s.payment_intent })
           : null;
       return json(200, {
-        paid: paid && result?.status !== "mismatch",
+        paid: Boolean(result && (result.status === "paid" || result.status === "already_paid")),
         reference: reference ?? null,
         masterclass: findMasterclass(s.metadata?.masterclass_id ?? "")?.title ?? null,
         email: s.customer_details?.email ?? null,
@@ -61,7 +62,7 @@ export const handler = async (event: NetlifyEvent) => {
           ? await markBookingPaid({ reference, provider: "paystack", amount: p.data.amount, currency: p.data.currency, providerPaymentId: p.data.id ? String(p.data.id) : null })
           : null;
       return json(200, {
-        paid: paid && result?.status !== "mismatch",
+        paid: Boolean(result && (result.status === "paid" || result.status === "already_paid")),
         reference,
         masterclass: findMasterclass(p.data.metadata?.masterclass_id ?? "")?.title ?? null,
         email: p.data.customer?.email ?? null,

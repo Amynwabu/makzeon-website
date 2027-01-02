@@ -34,7 +34,7 @@ export function renderTransactional(email: TransactionalEmail) {
 ${email.paragraphs.map(p => `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#333">${escape(p)}</p>`).join("")}
 ${rows ? `<table role="presentation" style="margin:8px 0 18px;font-size:14px">${rows}</table>` : ""}
 ${email.cta ? `<p style="margin:20px 0"><a href="${escape(email.cta.url)}" style="background:#859d30;color:#07100b;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;display:inline-block">${escape(email.cta.label)}</a></p>` : ""}
-<p style="margin:24px 0 0;font-size:13px;color:#6b6b74">Questions? Reply to this email or write to info@makzeon.com.</p>
+<p style="margin:24px 0 0;font-size:13px;color:#6b6b74">Questions? Reply to this email or write to office@makzeon.com.</p>
 </td></tr>
 <tr><td style="padding:16px 28px;background:#f7f8f5;font-size:12px;color:#6b6b74">MAKZEON · Transforming intelligence into practical impact.</td></tr>
 </table></td></tr></table></body></html>`;
@@ -45,7 +45,7 @@ ${email.cta ? `<p style="margin:20px 0"><a href="${escape(email.cta.url)}" style
     "",
     ...(email.details ?? []).map(([k, v]) => `${k}: ${v}`),
     email.cta ? `\n${email.cta.label}: ${email.cta.url}` : "",
-    "\nQuestions? Reply to this email or write to info@makzeon.com.",
+    "\nQuestions? Reply to this email or write to office@makzeon.com.",
   ].join("\n");
   return { html, text };
 }

@@ -36,7 +36,7 @@ export const masterclasses: Masterclass[] = [
     title: "AI Masterclass Series 2027",
     headline: "Don't just learn AI. Put it to work.",
     summary: "Practical AI for individuals, professionals and small businesses, led by Dr Amaka Adiuku.",
-    duration: "2 Saturdays, 2 hours each",
+    duration: "2 Saturdays, 2 hours each · price per session",
     format: "Live online",
     icon: "Sparkles",
     priceGbp: 6000,
@@ -105,10 +105,18 @@ export const masterclasses: Masterclass[] = [
   },
 ];
 
+// Keep the series entry for marketing and historical booking records. New registrations select a dated session.
+const series = masterclasses[0];
+export const bookingMasterclasses: Masterclass[] = [
+  { ...series, id: "ai-masterclass-2027-01-23", title: "AI Masterclass Series 2027 – 23 January", duration: "1 Saturday, 2 hours", sessions: [series.sessions[0]], featured: false },
+  { ...series, id: "ai-masterclass-2027-01-30", title: "AI Masterclass Series 2027 – 30 January", duration: "1 Saturday, 2 hours", sessions: [series.sessions[1]], featured: false },
+  ...masterclasses.slice(1),
+];
+
 export const MAX_SEATS = 10;
 
 export function findMasterclass(id: unknown): Masterclass | undefined {
-  return masterclasses.find((m) => m.id === id);
+  return bookingMasterclasses.find((m) => m.id === id) ?? masterclasses.find((m) => m.id === id);
 }
 
 export function formatGbp(pence: number) {

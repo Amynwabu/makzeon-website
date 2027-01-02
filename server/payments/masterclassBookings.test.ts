@@ -9,8 +9,24 @@ vi.mock("../email/transactional", async importOriginal => {
 import { masterclassBookings } from "../../drizzle/schema";
 import { getDb } from "../db";
 import { sendTransactional } from "../email/transactional";
-import { findMasterclass } from "../../client/src/lib/makzeon/masterclasses";
-import { createPendingBooking, markBookingFailed, markBookingPaid } from "./masterclassBookings";
+import { bookingMasterclasses, findMasterclass } from "../../client/src/lib/makzeon/masterclasses";
+import { currencyFor, createPendingBooking, markBookingFailed, markBookingPaid } from "./masterclassBookings";
+
+describe("dated masterclass booking catalogue", () => {
+  it("offers 23 and 30 January independently at the agreed per-session prices", () => {
+    const sessions = bookingMasterclasses.filter(m => m.id.startsWith("ai-masterclass-2027-"));
+    expect(sessions.map(m => m.sessions[0])).toEqual(["2027-01-23T14:00:00Z", "2027-01-30T14:00:00Z"]);
+    expect(sessions.every(m => m.sessions.length === 1 && m.priceGbp === 6000 && m.priceNgn === 10000000)).toBe(true);
+    expect(bookingMasterclasses.some(m => m.id === "ai-masterclass-2027")).toBe(false);
+    expect(findMasterclass("ai-masterclass-2027")?.sessions).toHaveLength(2);
+  });
+  it("stores explicit Stripe currency while preserving other provider behaviour", () => {
+    expect(currencyFor("stripe", "NGN")).toBe("NGN");
+    expect(currencyFor("stripe")).toBe("GBP");
+    expect(currencyFor("paypal", "NGN")).toBe("GBP");
+    expect(currencyFor("paystack", "GBP")).toBe("NGN");
+  });
+});
 
 const hasTestDatabase = process.env.RUN_DATABASE_INTEGRATION_TESTS === "true" && Boolean(process.env.DATABASE_URL);
 const created: string[] = [];
