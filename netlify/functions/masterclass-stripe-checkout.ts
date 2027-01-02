@@ -1,5 +1,5 @@
 import { failBookingAndNotify } from "../../server/payments/paymentIssue";
-import { json, parseCheckout, siteUrl, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
+import { json, parseCheckout, siteUrl, stripeSecret, stripeIsTest, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
 import { attachProviderSession, createPendingBooking } from "../../server/payments/masterclassBookings";
 
 /** Creates a Stripe Checkout session (GBP or NGN), records a pending booking and returns the payment page URL. */
@@ -8,20 +8,22 @@ export const handler = async (event: NetlifyEvent) => {
   const limited = tooManyCheckouts(event);
   if (limited) return limited;
 
-  const secret = process.env.STRIPE_SECRET_KEY;
+  const secret = stripeSecret();
   if (!secret) {
-    return json(503, { message: "Card payments are not set up yet. Please contact info@makzeon.com." });
+    return json(503, { message: "Card payments are not set up yet. Please contact office@makzeon.com." });
   }
 
   const checkout = parseCheckout(event);
   if (typeof checkout === "string") return json(400, { message: checkout });
   const { masterclass, name, email, phone, seats, currency } = checkout;
+  const testMode = stripeIsTest(secret);
+  if (testMode && email.toLowerCase() !== "office@makzeon.com") return json(403, { message: "This checkout preview is restricted to the Makzeon office test mailbox." });
 
   let reference: string | null = null;
   try {
     const booking = await createPendingBooking({ masterclass, name, email, phone, seats, provider: "stripe", currency });
     reference = booking.reference;
-    await syncBookerToReach(checkout);
+    if (!testMode) await syncBookerToReach(checkout);
     const form = new URLSearchParams({
       mode: "payment",
       customer_email: email,
@@ -57,6 +59,6 @@ export const handler = async (event: NetlifyEvent) => {
     console.error("Stripe checkout failed", err);
     // The registration is kept (marked failed) so the customer can be followed up.
     if (reference) await failBookingAndNotify(reference, "failed", "checkout_error").catch(() => undefined);
-    return json(502, { message: "We could not start the card payment. Please try again or contact info@makzeon.com.", reference });
+    return json(502, { message: "We could not start the card payment. Please try again or contact office@makzeon.com.", reference });
   }
 };
