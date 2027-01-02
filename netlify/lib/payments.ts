@@ -110,9 +110,25 @@ export function bankDetails(currency: "GBP" | "NGN"): BankDetails | null {
 }
 
 /** Which payment methods are switched on, so the booking page only offers those. */
+/** Stripe test credentials are accepted only with an isolated preview callback and database. */
+export function stripeIsTest(secret: string) {
+  return /^(sk|rk)_test_/.test(secret);
+}
+
+export function stripeSecret(): string | undefined {
+  const secret = process.env.STRIPE_SECRET_KEY;
+  const preview = /^https:\/\/deploy-preview-\d+--squareescpae\.netlify\.app\/?$/.test(process.env.PAYMENT_RETURN_URL || "");
+  if (!secret) return undefined;
+  if (stripeIsTest(secret)) {
+    return preview && process.env.DATABASE_URL && process.env.CONTEXT !== "production" ? secret : undefined;
+  }
+  if (!/^(sk|rk)_live_/.test(secret) || preview || (process.env.CONTEXT && process.env.CONTEXT !== "production")) return undefined;
+  return secret;
+}
+
 export function paymentOptions() {
   return {
-    stripe: Boolean(process.env.STRIPE_SECRET_KEY),
+    stripe: Boolean(stripeSecret()),
     paystack: Boolean(process.env.PAYSTACK_SECRET_KEY),
     paypal: Boolean(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET),
     transferGbp: bankDetails("GBP") !== null,
