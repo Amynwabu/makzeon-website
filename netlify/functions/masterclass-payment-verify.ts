@@ -34,7 +34,7 @@ export const handler = async (event: NetlifyEvent) => {
           ? await markBookingPaid({ reference, provider: "stripe", amount: s.amount_total, currency: s.currency, providerPaymentId: s.payment_intent })
           : null;
       return json(200, {
-        paid: paid && result?.status !== "mismatch",
+        paid: Boolean(result && (result.status === "paid" || result.status === "already_paid")),
         reference: reference ?? null,
         masterclass: findMasterclass(s.metadata?.masterclass_id ?? "")?.title ?? null,
         email: s.customer_details?.email ?? null,
