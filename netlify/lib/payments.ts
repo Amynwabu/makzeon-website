@@ -1,6 +1,6 @@
 import { clientIp, hit, RATE_LIMITS, TOO_MANY } from "../../server/_core/rateLimit";
 import { syncReachContact, toE164 } from "../../server/integrations/hostingerReach";
-import { findMasterclass, MAX_SEATS, type Masterclass } from "../../client/src/lib/makzeon/masterclasses";
+import { bookingMasterclasses, MAX_SEATS, type Masterclass } from "../../client/src/lib/makzeon/masterclasses";
 
 export type NetlifyEvent = {
   httpMethod: string;
@@ -22,6 +22,7 @@ export type CheckoutRequest = {
   phone: string | null;
   marketingOptIn: boolean;
   seats: number;
+  currency: "GBP" | "NGN";
 };
 
 export function json(statusCode: number, body: Record<string, unknown>) {
@@ -45,7 +46,7 @@ export function parseCheckout(event: NetlifyEvent): CheckoutRequest | string {
   } catch {
     return "Invalid request.";
   }
-  const masterclass = findMasterclass(payload.masterclassId);
+  const masterclass = bookingMasterclasses.find((m) => m.id === payload.masterclassId);
   if (!masterclass) return "Please choose a masterclass.";
   const name = typeof payload.name === "string" ? payload.name.trim().slice(0, 120) : "";
   if (name.length < 2) return "Please enter your full name.";
@@ -57,7 +58,9 @@ export function parseCheckout(event: NetlifyEvent): CheckoutRequest | string {
   const phone = rawPhone ? toE164(rawPhone) : null;
   if (rawPhone && !phone) return "Please enter your WhatsApp number with its country code, for example +44 7700 900123.";
   const marketingOptIn = payload.marketingOptIn === true;
-  return { masterclass, name, email, phone, marketingOptIn, seats };
+  if (payload.currency !== undefined && payload.currency !== "GBP" && payload.currency !== "NGN") return "Please choose a valid payment currency.";
+  const currency = payload.currency === "NGN" ? "NGN" : "GBP";
+  return { masterclass, name, email, phone, marketingOptIn, seats, currency };
 }
 
 /** Adds a booker who ticked the marketing box to Hostinger Reach (email, plus WhatsApp if they gave a number). */
