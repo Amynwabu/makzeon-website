@@ -2,7 +2,7 @@ import { failBookingAndNotify } from "../../server/payments/paymentIssue";
 import { json, parseCheckout, siteUrl, syncBookerToReach, tooManyCheckouts, type NetlifyEvent } from "../lib/payments";
 import { attachProviderSession, createPendingBooking } from "../../server/payments/masterclassBookings";
 
-/** Creates a Stripe Checkout session (GBP), records a pending booking and returns the payment page URL. */
+/** Creates a Stripe Checkout session (GBP or NGN), records a pending booking and returns the payment page URL. */
 export const handler = async (event: NetlifyEvent) => {
   if (event.httpMethod !== "POST") return json(405, { message: "Method not allowed" });
   const limited = tooManyCheckouts(event);
@@ -15,11 +15,11 @@ export const handler = async (event: NetlifyEvent) => {
 
   const checkout = parseCheckout(event);
   if (typeof checkout === "string") return json(400, { message: checkout });
-  const { masterclass, name, email, phone, seats } = checkout;
+  const { masterclass, name, email, phone, seats, currency } = checkout;
 
   let reference: string | null = null;
   try {
-    const booking = await createPendingBooking({ masterclass, name, email, phone, seats, provider: "stripe" });
+    const booking = await createPendingBooking({ masterclass, name, email, phone, seats, provider: "stripe", currency });
     reference = booking.reference;
     await syncBookerToReach(checkout);
     const form = new URLSearchParams({
@@ -29,8 +29,8 @@ export const handler = async (event: NetlifyEvent) => {
       success_url: `${siteUrl()}/pay/success?provider=stripe&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl()}/pay?cancelled=1&reference=${booking.reference}`,
       "line_items[0][quantity]": String(seats),
-      "line_items[0][price_data][currency]": "gbp",
-      "line_items[0][price_data][unit_amount]": String(masterclass.priceGbp),
+      "line_items[0][price_data][currency]": booking.currency.toLowerCase(),
+      "line_items[0][price_data][unit_amount]": String(booking.amount / seats),
       "line_items[0][price_data][product_data][name]": `MakZeon Masterclass: ${masterclass.title}`,
       "line_items[0][price_data][product_data][description]": `${masterclass.duration} · ${masterclass.format}`,
       "metadata[booking_reference]": booking.reference,
