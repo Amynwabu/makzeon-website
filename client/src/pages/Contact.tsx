@@ -321,7 +321,7 @@ export default function Contact() {
 
               {/* Quick contact info */}
               <div className="space-y-3">
-                <a href="mailto:info@makzeon.com"
+                <a href="mailto:office@makzeon.com"
                   className="flex items-center gap-3 p-4 rounded-xl border transition-all hover:shadow-md group"
                   style={{ borderColor: "#1F2937" }}>
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -330,7 +330,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-xs font-semibold" style={{ color: "#888" }}>Email</p>
-                    <p className="text-sm font-medium" style={{ color: "#F3F4F6" }}>info@makzeon.com</p>
+                    <p className="text-sm font-medium" style={{ color: "#F3F4F6" }}>office@makzeon.com</p>
                   </div>
                   <ArrowRight size={14} className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "#859D30" }} />
                 </a>
@@ -502,8 +502,8 @@ export default function Contact() {
               {
                 icon: Mail,
                 label: "Email",
-                value: "info@makzeon.com",
-                href: "mailto:info@makzeon.com",
+                value: "office@makzeon.com",
+                href: "mailto:office@makzeon.com",
                 color: "#859D30",
               },
               {
