@@ -8,10 +8,10 @@ import { formatMoney, sendTransactional, siteUrl } from "../email/transactional"
 export type Provider = "stripe" | "paystack" | "paypal" | "bank_transfer";
 export type Currency = "GBP" | "NGN";
 
-/** Stripe and PayPal charge in pounds, Paystack in naira; a bank transfer can be either. */
+/** Stripe and bank transfer can charge either currency; PayPal is GBP and Paystack is NGN. */
 export function currencyFor(provider: Provider, requested?: Currency): Currency {
   if (provider === "paystack") return "NGN";
-  if (provider === "bank_transfer") return requested ?? "GBP";
+  if (provider === "bank_transfer" || provider === "stripe") return requested ?? "GBP";
   return "GBP";
 }
 
