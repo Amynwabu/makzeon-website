@@ -5,13 +5,14 @@ import PageHero from "@/components/makzeon/PageHero";
 import PaymentIssuePanel from "@/components/makzeon/PaymentIssuePanel";
 import FadeUp from "@/components/makzeon/FadeUp";
 import { getIcon } from "@/lib/makzeon/icons";
-import { formatGbp, formatNgn, formatSessionDates, formatSessionTime, masterclasses, MAX_SEATS } from "@/lib/makzeon/masterclasses";
+import { formatGbp, formatNgn, formatSessionDates, formatSessionTime, bookingMasterclasses as masterclasses, MAX_SEATS } from "@/lib/makzeon/masterclasses";
 
-type Method = "stripe" | "paystack" | "paypal" | "transfer-gbp" | "transfer-ngn";
+type Method = "stripe" | "stripe-ngn" | "paystack" | "paypal" | "transfer-gbp" | "transfer-ngn";
 type Options = { stripe: boolean; paystack: boolean; paypal: boolean; transferGbp: boolean; transferNgn: boolean };
 
 const methods: { id: Method; label: string; detail: string; icon: typeof CreditCard; currency: "GBP" | "NGN"; option: keyof Options }[] = [
   { id: "stripe", label: "Card in GBP (£)", detail: "Card, Apple Pay or Google Pay via Stripe", icon: CreditCard, currency: "GBP", option: "stripe" },
+  { id: "stripe-ngn", label: "Card in NGN (₦)", detail: "Card via Stripe", icon: CreditCard, currency: "NGN", option: "stripe" },
   { id: "paypal", label: "PayPal (£)", detail: "Pay with your PayPal account or a card through PayPal", icon: Wallet, currency: "GBP", option: "paypal" },
   { id: "paystack", label: "Pay in Naira (₦)", detail: "Card, bank transfer or USSD via Paystack", icon: Landmark, currency: "NGN", option: "paystack" },
   { id: "transfer-gbp", label: "Bank transfer (UK bank)", detail: "Reserve now; we'll give you our bank details and a reference to quote", icon: Building, currency: "GBP", option: "transferGbp" },
@@ -20,6 +21,7 @@ const methods: { id: Method; label: string; detail: string; icon: typeof CreditC
 
 const finishText: Record<Method, string> = {
   stripe: "You'll finish paying on Stripe's secure page. MakZeon never sees your card details.",
+  "stripe-ngn": "You'll finish paying on Stripe's secure page in naira. MakZeon never sees your card details.",
   paypal: "You'll finish paying on PayPal's secure page.",
   paystack: "You'll finish paying on Paystack's secure page. MakZeon never sees your card details.",
   "transfer-gbp": "Your seat is held while we wait for the transfer. We'll email you your payment reference and our bank details.",
@@ -75,9 +77,10 @@ export default function Payment() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Please enter a valid email address.");
     if (phone.trim() && !/^\+?[0-9 ()-]{7,20}$/.test(phone.trim())) return setError("Please enter your WhatsApp number with its country code, for example +44 7700 900123.");
 
+    if (!available.some((m) => m.id === method)) return setError("Please select a payment method for your chosen currency.");
     setBusy(true);
     try {
-      const endpoint = isTransfer ? "transfer" : method;
+      const endpoint = isTransfer ? "transfer" : method === "stripe-ngn" ? "stripe" : method;
       const response = await fetch(`/api/pay/${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -88,7 +91,7 @@ export default function Payment() {
           phone: phone.trim() || undefined,
           marketingOptIn,
           seats,
-          ...(isTransfer ? { currency: current.currency } : {}),
+          currency: current.currency,
         }),
       });
       const data = (await response.json().catch(() => ({}))) as { url?: string; message?: string; reference?: string | null };
@@ -111,7 +114,7 @@ export default function Payment() {
             Reserve your seat. <span className="text-gradient">Pay securely.</span>
           </>
         }
-        intro="Choose a masterclass, then pay by card, PayPal or bank transfer, in pounds or naira. We'll email your confirmation and joining details before the session."
+        intro="Choose an individual masterclass session, then pay by card, PayPal or bank transfer, in pounds or naira. We'll email your confirmation and joining details before the session."
       />
 
       <section className="pb-24">
